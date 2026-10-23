@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "controller", "templatev1\li
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestController", "TestController\TestController.csproj", "{73DE4ED1-0F28-41D7-ADC6-9EDAEFF36BBE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Warehouse.Tools", "Warehouse.Tools\Warehouse.Tools.csproj", "{1CE669E2-C807-4A6A-9E78-A41632C1F09D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,6 +19,14 @@ Global
 		Release|x64 = Release|x64
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Debug|x64.Build.0 = Debug|Any CPU
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Release|x64.ActiveCfg = Release|Any CPU
+		{1CE669E2-C807-4A6A-9E78-A41632C1F09D}.Release|x64.Build.0 = Release|Any CPU
 		{593CA109-A5B5-4855-94E6-1A87E3A713C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{593CA109-A5B5-4855-94E6-1A87E3A713C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{593CA109-A5B5-4855-94E6-1A87E3A713C7}.Debug|x64.ActiveCfg = Debug|x64

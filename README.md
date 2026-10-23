@@ -121,6 +121,8 @@ For detailed setup and workflow documentation, use the Docker wiki as the active
 
 For local developer shortcuts, diagnostics, console, and logging settings, see [Local configuration](docs/configuration.md).
 
+For a separate database with synthetic accounts, products, orders, and stock, see [Demo data](docs/demo-data.md). Preview its contents with `./scripts/seed-demo.ps1 -Preview`; initialization is explicit and preserves an already initialized demo database.
+
 ## Testing
 
 On Windows, run the native validation script from PowerShell to restore NuGet packages, build the full solution with Visual Studio MSBuild, run every xUnit test, and save a TRX result:

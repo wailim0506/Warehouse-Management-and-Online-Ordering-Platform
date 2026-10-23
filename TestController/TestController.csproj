@@ -192,6 +192,10 @@
             <Project>{795b0300-8375-4599-a4af-38a88eab2f07}</Project>
             <Name>controller</Name>
         </ProjectReference>
+        <ProjectReference Include="..\Warehouse.Tools\Warehouse.Tools.csproj">
+            <Project>{1CE669E2-C807-4A6A-9E78-A41632C1F09D}</Project>
+            <Name>Warehouse.Tools</Name>
+        </ProjectReference>
         <ProjectReference Include="..\templatev1\LMCIS-1DG4.csproj">
             <Project>{593ca109-a5b5-4855-94e6-1a87e3a713c7}</Project>
             <Name>LMCIS-1DG4</Name>

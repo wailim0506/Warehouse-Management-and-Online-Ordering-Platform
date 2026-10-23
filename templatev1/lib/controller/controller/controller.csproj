@@ -188,6 +188,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="abstractController.cs" />
+    <Compile Include="Development\DemoDataSet.cs" />
+    <Compile Include="Development\DemoDatabaseSeeder.cs" />
     <Compile Include="AccountController.cs" />
     <Compile Include="addPartToOrderController.cs" />
     <Compile Include="cartController.cs" />
@@ -235,6 +237,16 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\..\..\docker\demo\schema.sql">
+      <Link>Development\schema.sql</Link>
+      <LogicalName>LMCIS.controller.Demo.schema.sql</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\..\..\..\docker\demo\data.json">
+      <Link>Development\data.json</Link>
+      <LogicalName>LMCIS.controller.Demo.data.json</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Entities\" />

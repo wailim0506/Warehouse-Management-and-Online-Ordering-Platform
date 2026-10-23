@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "accounts": [
+    {
+      "role": "Customer",
+      "userId": "LMC00001",
+      "accountId": "CA00001"
+    },
+    {
+      "role": "LmCustomer",
+      "userId": "LMC00002",
+      "accountId": "CA00002"
+    },
+    {
+      "role": "SalesManager",
+      "userId": "LMS00001",
+      "accountId": "SA00001"
+    },
+    {
+      "role": "Storeman",
+      "userId": "LMS00002",
+      "accountId": "SA00002"
+    },
+    {
+      "role": "DepartmentManager",
+      "userId": "LMS00003",
+      "accountId": "SA00003"
+    },
+    {
+      "role": "Delivery",
+      "userId": "LMS00004",
+      "accountId": "SA00004"
+    },
+    {
+      "role": "GoodsInward",
+      "userId": "LMS00005",
+      "accountId": "SA00005"
+    },
+    {
+      "role": "OrderClerk",
+      "userId": "LMS00006",
+      "accountId": "SA00006"
+    }
+  ],
+  "tables": {
+    "countries": [
+      {
+        "country": "United States",
+        "abbreviation": "US"
+      }
+    ],
+    "customer": [
+      {
+        "customerID": "LMC00001",
+        "firstName": "Alex",
+        "lastName": "Morgan",
+        "sex": "X",
+        "emailAddress": "customer@example.test",
+        "company": "Northstar Auto Parts",
+        "phoneNumber": "15550100001",
+        "province": "Taipei",
+        "city": "Taipei",
+        "companyAddress": "10 Demo Road",
+        "warehouseAddress": "12 Sample Street",
+        "joinDate": "$today-3",
+        "paymentMethod": "Wire",
+        "imageID": null,
+        "dateOfBirth": "1990-01-01",
+        "warehouseAddress2": null
+      },
+      {
+        "customerID": "LMC00002",
+        "firstName": "Jamie",
+        "lastName": "Lin",
+        "sex": "X",
+        "emailAddress": "lmcustomer@example.test",
+        "company": "LM Demo Operations",
+        "phoneNumber": "15550100002",
+        "province": "Taipei",
+        "city": "Taipei",
+        "companyAddress": "20 Demo Road",
+        "warehouseAddress": "22 Sample Street",
+        "joinDate": "$today-3",
+        "paymentMethod": "Wire",
+        "imageID": null,
+        "dateOfBirth": "1990-01-01",
+        "warehouseAddress2": null
+      }
+    ],
+    "department": [
+      {
+        "deptID": "LMD01",
+        "name": "Sales"
+      },
+      {
+        "deptID": "LMD02",
+        "name": "Warehouse"
+      },
+      {
+        "deptID": "LMD03",
+        "name": "Management"
+      },
+      {
+        "deptID": "LMD04",
+        "name": "Delivery"
+      }
+    ],
+    "permission": [
+      {
+        "permissionID": "MP01",
+        "Name": "Sales Manager"
+      },
+      {
+        "permissionID": "MP02",
+        "Name": "Storeman"
+      },
+      {
+        "permissionID": "MP03",
+        "Name": "Manager"
+      },
+      {
+        "permissionID": "MP04",
+        "Name": "Deliverman"
+      },
+      {
+        "permissionID": "MP05",
+        "Name": "Goods Inward Staff"
+      },
+      {
+        "permissionID": "MP06",
+        "Name": "Order Processing Clerk"
+      }
+    ],
+    "jobtitle": [
+      {
+        "jobTitle": "Sales Manager",
+        "department": "LMD01",
+        "permissionID": "MP01"
+      },
+      {
+        "jobTitle": "Storeman",
+        "department": "LMD02",
+        "permissionID": "MP02"
+      },
+      {
+        "jobTitle": "Manager",
+        "department": "LMD03",
+        "permissionID": "MP03"
+      },
+      {
+        "jobTitle": "Deliverman",
+        "department": "LMD04",
+        "permissionID": "MP04"
+      },
+      {
+        "jobTitle": "Goods Inward Staff",
+        "department": "LMD02",
+        "permissionID": "MP05"
+      },
+      {
+        "jobTitle": "Order Processing Clerk",
+        "department": "LMD01",
+        "permissionID": "MP06"
+      }
+    ],
+    "supplier": [
+      {
+        "supplierID": "SIDDM00001",
+        "name": "Demo Components Ltd",
+        "phone": "15550101000",
+        "address": "1 Supplier Way",
+        "country": "United States",
+        "status": "Enable"
+      }
+    ],
+    "category": [
+      {
+        "categoryID": "A",
+        "type": "Sheet Metal"
+      },
+      {
+        "categoryID": "B",
+        "type": "Major Assemblies"
+      },
+      {
+        "categoryID": "D",
+        "type": "Accessories"
+      }
+    ],
+    "customer_account": [
+      {
+        "customerAccountID": "CA00001",
+        "customerID": "LMC00001",
+        "isLM": "N",
+        "Status": "active",
+        "Password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      },
+      {
+        "customerAccountID": "CA00002",
+        "customerID": "LMC00002",
+        "isLM": "Y",
+        "Status": "active",
+        "Password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      }
+    ],
+    "customer_dfadd": [
+      {
+        "customerID": "LMC00001",
+        "dfadd": 1
+      },
+      {
+        "customerID": "LMC00002",
+        "dfadd": 1
+      }
+    ],
+    "customer_login_history": [
+      {
+        "customerAccountID": "CA00001",
+        "loginDate": "$today"
+      },
+      {
+        "customerAccountID": "CA00002",
+        "loginDate": "$today"
+      }
+    ],
+    "cart": [
+      {
+        "cartID": "LMSC0001",
+        "customerAccountID": "CA00001"
+      },
+      {
+        "cartID": "LMSC0002",
+        "customerAccountID": "CA00002"
+      }
+    ],
+    "staff": [
+      {
+        "staffID": "LMS00001",
+        "deptID": "LMD01",
+        "firstName": "Riley",
+        "lastName": "Park",
+        "sex": "X",
+        "emailAddress": "sales@example.test",
+        "phoneNumber": "15550102001",
+        "dateOfBirth": "1990-01-01",
+        "jobTitle": "Sales Manager",
+        "delivermanID": null,
+        "imageID": null
+      },
+      {
+        "staffID": "LMS00002",
+        "deptID": "LMD02",
+        "firstName": "Casey",
+        "lastName": "Reed",
+        "sex": "X",
+        "emailAddress": "storeman@example.test",
+        "phoneNumber": "15550102002",
+        "dateOfBirth": "1990-01-01",
+        "jobTitle": "Storeman",
+        "delivermanID": null,
+        "imageID": null
+      },
+      {
+        "staffID": "LMS00003",
+        "deptID": "LMD03",
+        "firstName": "Taylor",
+        "lastName": "Ng",
+        "sex": "X",
+        "emailAddress": "manager@example.test",
+        "phoneNumber": "15550102003",
+        "dateOfBirth": "1990-01-01",
+        "jobTitle": "Manager",
+        "delivermanID": null,
+        "imageID": null
+      },
+      {
+        "staffID": "LMS00004",
+        "deptID": "LMD04",
+        "firstName": "Jordan",
+        "lastName": "Wong",
+        "sex": "X",
+        "emailAddress": "delivery@example.test",
+        "phoneNumber": "15550102004",
+        "dateOfBirth": "1990-01-01",
+        "jobTitle": "Deliverman",
+        "delivermanID": null,
+        "imageID": null
+      },
+      {
+        "staffID": "LMS00005",
+        "deptID": "LMD02",
+        "firstName": "Avery",
+        "lastName": "Chen",
+        "sex": "X",
+        "emailAddress": "goodsin@example.test",
+        "phoneNumber": "15550102005",
+        "dateOfBirth": "1990-01-01",
+        "jobTitle": "Goods Inward Staff",
+        "delivermanID": null,
+        "imageID": null
+      },
+      {
+        "staffID": "LMS00006",
+        "deptID": "LMD01",
+        "firstName": "Morgan",
+        "lastName": "Lee",
+        "sex": "X",
+        "emailAddress": "orders@example.test",
+        "phoneNumber": "15550102006",
+        "dateOfBirth": "1990-01-01",
+        "jobTitle": "Order Processing Clerk",
+        "delivermanID": null,
+        "imageID": null
+      }
+    ],
+    "staff_account": [
+      {
+        "staffAccountID": "SA00001",
+        "staffID": "LMS00001",
+        "status": "active",
+        "password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      },
+      {
+        "staffAccountID": "SA00002",
+        "staffID": "LMS00002",
+        "status": "active",
+        "password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      },
+      {
+        "staffAccountID": "SA00003",
+        "staffID": "LMS00003",
+        "status": "active",
+        "password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      },
+      {
+        "staffAccountID": "SA00004",
+        "staffID": "LMS00004",
+        "status": "active",
+        "password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      },
+      {
+        "staffAccountID": "SA00005",
+        "staffID": "LMS00005",
+        "status": "active",
+        "password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      },
+      {
+        "staffAccountID": "SA00006",
+        "staffID": "LMS00006",
+        "status": "active",
+        "password": "$passwordHash",
+        "createDate": "$today-3",
+        "pwdChangeDate": "$today-3"
+      }
+    ],
+    "staff_account_permission": [
+      {
+        "staffAccountID": "SA00001",
+        "permissionID": "MP01"
+      },
+      {
+        "staffAccountID": "SA00002",
+        "permissionID": "MP02"
+      },
+      {
+        "staffAccountID": "SA00003",
+        "permissionID": "MP03"
+      },
+      {
+        "staffAccountID": "SA00004",
+        "permissionID": "MP04"
+      },
+      {
+        "staffAccountID": "SA00005",
+        "permissionID": "MP05"
+      },
+      {
+        "staffAccountID": "SA00006",
+        "permissionID": "MP06"
+      }
+    ],
+    "staff_login_history": [
+      {
+        "staffAccountID": "SA00001",
+        "loginDate": "$today"
+      },
+      {
+        "staffAccountID": "SA00002",
+        "loginDate": "$today"
+      },
+      {
+        "staffAccountID": "SA00003",
+        "loginDate": "$today"
+      },
+      {
+        "staffAccountID": "SA00004",
+        "loginDate": "$today"
+      },
+      {
+        "staffAccountID": "SA00005",
+        "loginDate": "$today"
+      },
+      {
+        "staffAccountID": "SA00006",
+        "loginDate": "$today"
+      }
+    ],
+    "deliverman": [
+      {
+        "delivermanID": "DM0001",
+        "staffID": "LMS00004"
+      }
+    ],
+    "deliveryrelay": [
+      {
+        "RelayID": 1,
+        "RelayName": "Demo Taipei Relay",
+        "province": "Taipei",
+        "city": "Taipei",
+        "latitude": 25.033,
+        "longitude": 121.5654
+      }
+    ],
+    "discount": [
+      {
+        "discountID": "DS000001",
+        "percentage": 10,
+        "discountRange": 100,
+        "endDate": "$today",
+        "createDate": "$today-3"
+      }
+    ],
+    "spare_part": [
+      {
+        "partNumber": "A00001",
+        "supplierID": "SIDDM00001",
+        "categoryID": "A",
+        "name": "Demo steel panel",
+        "reorderLevel": 10,
+        "dangerLevel": 3,
+        "quantity": 24,
+        "status": "Enable",
+        "lastModified": "LMS00002"
+      },
+      {
+        "partNumber": "B00001",
+        "supplierID": "SIDDM00001",
+        "categoryID": "B",
+        "name": "Demo engine mount",
+        "reorderLevel": 8,
+        "dangerLevel": 2,
+        "quantity": 5,
+        "status": "Enable",
+        "lastModified": "LMS00002"
+      },
+      {
+        "partNumber": "D00001",
+        "supplierID": "SIDDM00001",
+        "categoryID": "D",
+        "name": "Demo service kit",
+        "reorderLevel": 6,
+        "dangerLevel": 2,
+        "quantity": 0,
+        "status": "Enable",
+        "lastModified": "LMS00005"
+      }
+    ],
+    "product": [
+      {
+        "itemID": "LMP00001",
+        "category": "A",
+        "partNumber": "A00001",
+        "onSaleQty": 4,
+        "LM_onSaleQty": 2,
+        "description": "Synthetic steel panel for demo orders",
+        "price": 125,
+        "imageID": null,
+        "lastModified": "LMS00001",
+        "status": "Enable",
+        "onShelvesDate": "$today-3"
+      },
+      {
+        "itemID": "LMP00002",
+        "category": "B",
+        "partNumber": "B00001",
+        "onSaleQty": 2,
+        "LM_onSaleQty": 1,
+        "description": "Synthetic engine mount",
+        "price": 89,
+        "imageID": null,
+        "lastModified": "LMS00001",
+        "status": "Enable",
+        "onShelvesDate": "$today-3"
+      },
+      {
+        "itemID": "LMP00003",
+        "category": "D",
+        "partNumber": "D00001",
+        "onSaleQty": 0,
+        "LM_onSaleQty": 0,
+        "description": "Synthetic service kit currently unavailable",
+        "price": 42,
+        "imageID": null,
+        "lastModified": "LMS00005",
+        "status": "Enable",
+        "onShelvesDate": "$today-3"
+      }
+    ],
+    "reorder_request": [
+      {
+        "reorderID": "RR00001",
+        "partNumber": "D00001",
+        "senderID": "LMS00005",
+        "date": "$today",
+        "quantity": 20,
+        "status": "processing"
+      }
+    ],
+    "order_": [
+      {
+        "orderID": "OD2600001",
+        "customerAccountID": "CA00001",
+        "staffAccountID": "SA00006",
+        "orderSerialNumber": "SN000001",
+        "orderDate": "$today-3",
+        "discountID": "DS000001",
+        "status": "Pending",
+        "comment": "Synthetic demo order awaiting fulfillment",
+        "feedbackID": null,
+        "DeliveryRelayID": 1
+      },
+      {
+        "orderID": "OD2600002",
+        "customerAccountID": "CA00002",
+        "staffAccountID": "SA00006",
+        "orderSerialNumber": "SN000002",
+        "orderDate": "$today",
+        "discountID": null,
+        "status": "Ready to Ship",
+        "comment": "Synthetic demo order ready to ship",
+        "feedbackID": null,
+        "DeliveryRelayID": 1
+      },
+      {
+        "orderID": "OD2600003",
+        "customerAccountID": "CA00002",
+        "staffAccountID": "SA00001",
+        "orderSerialNumber": "SN000003",
+        "orderDate": "$today",
+        "discountID": null,
+        "status": "Shipped",
+        "comment": "Synthetic shipped demo order",
+        "feedbackID": null,
+        "DeliveryRelayID": 1
+      }
+    ],
+    "order_line": [
+      {
+        "partNumber": "A00001",
+        "orderID": "OD2600001",
+        "quantity": 2,
+        "orderUnitPrice": 125
+      },
+      {
+        "partNumber": "B00001",
+        "orderID": "OD2600001",
+        "quantity": 1,
+        "orderUnitPrice": 89
+      },
+      {
+        "partNumber": "A00001",
+        "orderID": "OD2600002",
+        "quantity": 1,
+        "orderUnitPrice": 125
+      },
+      {
+        "partNumber": "A00001",
+        "orderID": "OD2600003",
+        "quantity": 1,
+        "orderUnitPrice": 125
+      }
+    ],
+    "invoice": [
+      {
+        "customerAccountID": "CA00001",
+        "orderID": "OD2600001",
+        "invoiceNumber": "INV000001",
+        "status": "Unpaid"
+      },
+      {
+        "customerAccountID": "CA00002",
+        "orderID": "OD2600002",
+        "invoiceNumber": "INV000002",
+        "status": "Unpaid"
+      },
+      {
+        "customerAccountID": "CA00002",
+        "orderID": "OD2600003",
+        "invoiceNumber": "INV000003",
+        "status": "Paid"
+      }
+    ],
+    "shipping_detail": [
+      {
+        "orderID": "OD2600002",
+        "delivermanID": "DM0001",
+        "shippingDate": "$today",
+        "remark": "Demo parcel ready for dispatch",
+        "expressNumber": "DEMO000002",
+        "shippingAddress": "22 Sample Street"
+      },
+      {
+        "orderID": "OD2600003",
+        "delivermanID": "DM0001",
+        "shippingDate": "$today",
+        "remark": "Demo parcel shipped",
+        "expressNumber": "DEMO000003",
+        "shippingAddress": "22 Sample Street"
+      }
+    ],
+    "feedback": [
+      {
+        "feedbackID": "$feedbackId",
+        "customerID": "LMC00002",
+        "orderID": "OD2600003",
+        "content": "Synthetic demo feedback",
+        "feedbackDate": "$today",
+        "staffID": "LMS00001"
+      }
+    ],
+    "instruction": [
+      {
+        "orderID": "OD2600001",
+        "content": "Synthetic demo handling instructions"
+      }
+    ],
+    "favourite": [
+      {
+        "customerID": "LMC00001",
+        "itemID": "LMP00001"
+      }
+    ],
+    "product_in_cart": [
+      {
+        "cartID": "LMSC0001",
+        "itemID": "LMP00002",
+        "quantity": 1,
+        "inCartDate": "$today"
+      }
+    ],
+    "location": [
+      {
+        "province": "Taipei",
+        "city": "Taipei"
+      }
+    ],
+    "message": [
+      {
+        "msgID": "MSG01",
+        "content": "Low stock: [SP] ([Qty] units)."
+      },
+      {
+        "msgID": "MSG02",
+        "content": "Order [OID] status: [S]."
+      },
+      {
+        "msgID": "MSG03",
+        "content": "Order [OID] placed on [OD]."
+      },
+      {
+        "msgID": "MSG04",
+        "content": "Reorder [OID] for [PN], quantity [Qty]."
+      },
+      {
+        "msgID": "MSG05",
+        "content": "[NS] staff and [NC] customers."
+      },
+      {
+        "msgID": "MSG06",
+        "content": "Deliver order [OID] to [SA]."
+      },
+      {
+        "msgID": "MSG07",
+        "content": "Product [IID] has no sale quantity."
+      }
+    ],
+    "resource": []
+  }
+}
