@@ -6,15 +6,12 @@ namespace LMCIS.controller
 {
     public class orderListController : abstractController
     {
-        string sqlCmd;
-        private Database _db;
         private AccountController _ac;
 
         public orderListController(Database db = null)
         {
             _db = db ?? new Database();
             _ac = new AccountController();
-            sqlCmd = "";
         }
 
         public string GetCustomerAccountId(string id) //id = customerID

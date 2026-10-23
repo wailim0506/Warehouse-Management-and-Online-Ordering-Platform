@@ -530,8 +530,6 @@ namespace LMCIS.Order_Management
 
         private System.Windows.Forms.Label lblOrderID;
 
-        private System.Windows.Forms.Label label1;
-
         private System.Windows.Forms.PictureBox DeliverayImage;
 
         #endregion

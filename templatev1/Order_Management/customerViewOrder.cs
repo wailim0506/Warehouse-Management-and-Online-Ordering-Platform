@@ -8,7 +8,6 @@ using LMCIS.controller.Utilities;
 using LMCIS.On_Sale_Product_Manag;
 using LMCIS.Online_Ordering_Platform;
 using LMCIS.Profile;
-using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
@@ -23,7 +22,7 @@ namespace LMCIS.Order_Management
         AccountController _accountController;
         UIController _uiController;
         viewOrderController _controller;
-        private string _uName, _uid;
+        private string _uid;
         string _orderId;
         string _shipDate;
         private Boolean _isLm;

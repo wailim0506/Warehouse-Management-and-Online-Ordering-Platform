@@ -932,8 +932,6 @@
         private System.Windows.Forms.TextBox tbSearch;
         private System.Windows.Forms.Label UserID;
 
-        private System.Windows.Forms.ComboBox comboBox1;
-
         private System.Windows.Forms.GroupBox grpContact;
         private System.Windows.Forms.Label lblTitName;
         private System.Windows.Forms.Label lblTitDefaultAdd;

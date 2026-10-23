@@ -11,13 +11,12 @@ using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
-using LMCIS.Properties;
 
 namespace LMCIS.Online_Ordering_Platform
 {
     public partial class viewSparePart : Form
     {
-        private string uName, UID;
+        private string UID;
         private Boolean isLM;
         AccountController accountController;
         UIController UIController;

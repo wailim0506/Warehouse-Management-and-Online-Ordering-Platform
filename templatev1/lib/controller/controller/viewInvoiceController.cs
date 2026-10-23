@@ -8,7 +8,6 @@ namespace LMCIS.controller
 {
     public class viewInvoiceController : abstractController
     {
-        private Database _db;
 
         public viewInvoiceController(Database db = null)
         {

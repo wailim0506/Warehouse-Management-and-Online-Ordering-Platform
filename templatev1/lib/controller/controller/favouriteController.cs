@@ -49,7 +49,7 @@ namespace LMCIS.controller
             {
                 _database.ExecuteNonQueryCommand(sqlCmd, parameters);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return false;
             }

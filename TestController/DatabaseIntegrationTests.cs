@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using LMCIS.controller;
@@ -96,6 +97,51 @@ namespace TestController
         }
 
         [DatabaseFact]
+        public async Task ReturningOrderQuantityCompletesWithoutSchedulingDatabaseWork()
+        {
+            using (var fixture = new TestDatabase())
+            {
+                fixture.Execute("INSERT INTO spare_part VALUES ('A00001', 10)");
+                var controller = new viewOrderController(fixture.Database);
+
+                var result = controller.AddBackToSparePartQty("A00001", 3);
+
+                Assert.True(result.IsCompleted);
+                Assert.True(await result);
+                Assert.Equal(13, fixture.IntValue("SELECT quantity FROM spare_part WHERE partNumber = 'A00001'"));
+            }
+        }
+
+        [DatabaseFact]
+        public async Task ReturningOrderQuantityReportsAnUpdateFailureAsFalse()
+        {
+            using (var fixture = new TestDatabase())
+            {
+                fixture.Execute("INSERT INTO spare_part VALUES ('A00001', 10)");
+                fixture.Execute("CREATE TRIGGER reject_quantity_return BEFORE UPDATE ON spare_part " +
+                    "FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Injected quantity failure'");
+
+                Assert.False(await new viewOrderController(fixture.Database).AddBackToSparePartQty("A00001", 3));
+                Assert.Equal(10, fixture.IntValue("SELECT quantity FROM spare_part WHERE partNumber = 'A00001'"));
+            }
+        }
+
+        [DatabaseFact]
+        public async Task ReturningOrderQuantityReportsAReadFailureThroughTheTask()
+        {
+            using (var fixture = new TestDatabase())
+            {
+                fixture.Execute("DROP TABLE spare_part");
+                var controller = new viewOrderController(fixture.Database);
+
+                var result = controller.AddBackToSparePartQty("A00001", 3);
+
+                Assert.True(result.IsFaulted);
+                await Assert.ThrowsAsync<InvalidOperationException>(() => result);
+            }
+        }
+
+        [DatabaseFact]
         public void ConcurrentShippingRequestsDeductStockOnlyOnce()
         {
             using (var fixture = new TestDatabase())
@@ -177,6 +223,42 @@ namespace TestController
                 var controller = new feedbackController(fixture.Database);
 
                 Assert.Equal("FB" + year + "004", controller.FeedBackIdGenerator());
+            }
+        }
+
+        [DatabaseFact]
+        public void ShippedOrderReportIncludesAllReportFieldsForMonthlyRange()
+        {
+            using (var fixture = new TestDatabase())
+            {
+                fixture.Execute("CREATE TABLE shippedordertotals (" +
+                    "orderID CHAR(10), CustomerAccountID CHAR(8), CustomerID CHAR(8), " +
+                    "CustomerName VARCHAR(41), orderDate DATE, OrderStatus VARCHAR(20), " +
+                    "orderTotal DECIMAL(56,2)) ENGINE=InnoDB; " +
+                    "INSERT INTO shippedordertotals VALUES " +
+                    "('OD00000042', 'CA000042', 'LMC00042', 'Ada Lovelace', " +
+                    "'2026-06-15', 'Shipped', 1234.50)");
+
+                var report = new OrderAnalysisReportController(fixture.Database).GenerateReport(
+                    "monthly", new DateTime(2026, 6, 1), new DateTime(2026, 6, 30));
+
+                var expectedColumns = new[]
+                {
+                    "orderID", "CustomerAccountID", "CustomerID", "CustomerName",
+                    "orderDate", "OrderStatus", "orderTotal"
+                };
+                Assert.Equal(expectedColumns.Length, report.Columns.Count);
+                foreach (var column in expectedColumns)
+                    Assert.True(report.Columns.Contains(column), "Missing report column: " + column);
+
+                var row = Assert.Single(report.Rows.Cast<System.Data.DataRow>());
+                Assert.Equal("OD00000042", row["orderID"].ToString());
+                Assert.Equal("CA000042", row["CustomerAccountID"].ToString());
+                Assert.Equal("LMC00042", row["CustomerID"].ToString());
+                Assert.Equal("Ada Lovelace", row["CustomerName"].ToString());
+                Assert.Equal(new DateTime(2026, 6, 15), Convert.ToDateTime(row["orderDate"]));
+                Assert.Equal("Shipped", row["OrderStatus"].ToString());
+                Assert.Equal(1234.50m, Convert.ToDecimal(row["orderTotal"]));
             }
         }
 

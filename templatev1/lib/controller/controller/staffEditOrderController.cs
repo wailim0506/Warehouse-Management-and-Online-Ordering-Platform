@@ -9,7 +9,6 @@ namespace LMCIS.controller
     {
         string sqlCmd;
         viewOrderController c;
-        private readonly Database _db;
 
         public staffEditOrderController(Database database = null)
         {
@@ -103,7 +102,7 @@ namespace LMCIS.controller
                     "UPDATE spare_part SET quantity = @qty WHERE partNumber = @num",
                     new Dictionary<string, object> { { "@qty", partQtyInSparePart }, { "@num", num } });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
@@ -151,7 +150,7 @@ namespace LMCIS.controller
                     "UPDATE order_line SET quantity = @qty WHERE partNumber = @num AND orderID = @id",
                     new Dictionary<string, object> { { "@qty", qty }, { "@num", num }, { "@id", id } });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
@@ -166,7 +165,7 @@ namespace LMCIS.controller
                 _db.ExecuteNonQueryCommand("DELETE FROM order_line WHERE partNumber = @num AND orderID = @id",
                     new Dictionary<string, object> { { "@num", num }, { "@id", id } });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }

@@ -20,7 +20,6 @@ namespace LMCIS.On_Sale_Product_Manag
         private string uName, UID;
         dynamic sparePartInfo, newItemInfo;
         Bitmap IMG;
-        bool IMGUploaded;
         AccountController accountController;
         OnSaleProductController onSaleProductController;
         UIController UIController;
@@ -296,7 +295,6 @@ namespace LMCIS.On_Sale_Product_Manag
                             MessageBox.Show("File too large! Maximum 1MB.", "System message", MessageBoxButtons.OK,
                                 MessageBoxIcon.Warning);
                             //MessageBox.Show("File too large! Maximum 1MB.");
-                            IMGUploaded = false;
                         }
                         else
                         {
@@ -311,7 +309,6 @@ namespace LMCIS.On_Sale_Product_Manag
             {
                 MessageBox.Show("Illegal operation, please retry.", "System error", MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
-                IMGUploaded = false;
             }
         }
 

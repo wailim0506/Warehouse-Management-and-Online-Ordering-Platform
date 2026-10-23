@@ -28,16 +28,9 @@ namespace LMCIS.controller.Utilities
             }
         }
         private static readonly string EmailRegex = @"^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$";
-
-        private static readonly string PasswordRegex =
-            @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$";
-
-        private static readonly string NameRegex = @"^[a-zA-Z]+$";
         private static readonly string PhoneNumberRegex = @"^([0-9]{11})$";
         private static readonly string PhoneNumberRegex2 = @"^([0-9]{8})$";
         private static readonly string UsernameRegex = @"^(LMS|LMC)\d{5}$";
-        private static readonly string EnglishAddressRegex = @"^[a-zA-Z0-9\s]+$";
-        private static readonly string ChineseAddressRegex = @"^[\u4e00-\u9fa5]+$";
 
 
         // check if the orderId is valid
@@ -74,7 +67,6 @@ namespace LMCIS.controller.Utilities
         
         public bool IsValidPassword(string inputPassword)
         {
-            // return Regex.IsMatch(inputPassword, PasswordRegex) && !IsPotentialSqlInjection(inputPassword);
             return !string.IsNullOrEmpty(inputPassword) && !IsPotentialSqlInjection(inputPassword);
         }
 

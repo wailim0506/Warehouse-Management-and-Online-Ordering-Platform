@@ -6,7 +6,6 @@ namespace LMCIS.controller
 {
     public class staffOrderListController : abstractController
     {
-        private readonly Database _db;
 
         public staffOrderListController(Database database = null)
         {

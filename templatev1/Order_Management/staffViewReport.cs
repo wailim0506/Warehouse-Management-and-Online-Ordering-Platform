@@ -25,24 +25,20 @@ namespace LMCIS.Order_Management
     {
         readonly AccountController _accountController;
         readonly UIController _uiController;
-        private string uName, UID;
-        string orderID;
-        string shipDate;
+        private string UID;
         bool isManager;
-        viewInvoiceController controller;
-        private bool _comeFromInvoiceList;
         readonly OrderAnalysisReportController _ordereportController;
         private string period;
-        private DateTime startDate;
-        private DateTime endDate;
 
-        public staffViewReport()
+        public staffViewReport() : this(new OrderAnalysisReportController())
         {
-            InitializeComponent();
-            controller = new viewInvoiceController();
-            _ordereportController = new OrderAnalysisReportController();
         }
 
+        internal staffViewReport(OrderAnalysisReportController reportController)
+        {
+            InitializeComponent();
+            _ordereportController = reportController ?? throw new ArgumentNullException(nameof(reportController));
+        }
 
         public staffViewReport(AccountController accountController,
             UIController UIController)
@@ -50,8 +46,6 @@ namespace LMCIS.Order_Management
             InitializeComponent();
             _accountController = accountController;
             _uiController = UIController;
-            controller = new viewInvoiceController();
-            shipDate = "";
             UID = _accountController.GetUid();
             lblUid.Text = $"Uid: {UID}";
             isManager = accountController.CheckIsManager();
@@ -139,40 +133,6 @@ namespace LMCIS.Order_Management
             cbxFileFormat.Visible = true;
         }
 
-        private void GenerateReportDocument(DataTable reportData, string reportFormat, string outputPath)
-        {
-            try
-            {
-                Directory.CreateDirectory(outputPath);
-                LogMessage(LogLevel.Information, "OrderAnalysisReportController",
-                    $"Output path created at {outputPath}");
-
-                string currentDate = DateTime.Now.ToString("yyyy-MM-dd");
-                ReportDataSource dataSource = new ReportDataSource("OrderSet", reportData); //reportData);
-                rvReport.LocalReport.DataSources.Clear();
-                rvReport.LocalReport.DataSources.Add(dataSource);
-                string reportPath = "OrderAnalysisReport.rdlc";
-                if (!File.Exists(reportPath))
-                {
-                    throw new ArgumentException($"Report RDLC file does not exist at {reportPath}");
-                }
-                
-                ReportViewer viewer = new ReportViewer();
-                viewer.LocalReport.ReportPath = reportPath;
-
-                var formatDetails = _ordereportController.GetFormatDetails(reportFormat.ToLower());
-
-                string outputFile = $"{outputPath}\\OrderReport-{currentDate}{formatDetails.Extension}";
-                byte[] bytes = viewer.LocalReport.Render(formatDetails.Encoding, null, out string mimeTypeOut, out _, out _,
-                    out _, out _);
-                File.WriteAllBytes(outputFile, bytes);
-            }catch(Exception ex)
-            {
-                LogMessage(LogLevel.Error, "staffViewReport", $"Could not generate report: {ex.Message}");
-                MessageBox.Show($"Could not generate report: {ex.Message}");
-            }
-        }
-
         private void btnReturn_Click(object sender, EventArgs e)
         {
             Form home = new Home(_accountController, _uiController);
@@ -211,53 +171,40 @@ namespace LMCIS.Order_Management
         {
             try
             {
-                // Create the output directory if it doesn't exist
                 string outputPath =
                     $"{Directory.GetCurrentDirectory()}/report/report-{DateTime.Now.ToString("yyyy-MM-dd")}";
                 string reportFormat = cbxFileFormat.Text ?? throw new ArgumentNullException(nameof(cbxFileFormat));
-                string reportData  = _ordereportController.GenerateReport(period, startDate, endDate).ToString();
-
-                if (!Directory.Exists(outputPath))
-                {
-                    Directory.CreateDirectory(outputPath);
-                    LogMessage(LogLevel.Information, "OrderAnalysisReportController", $"Output path created at {outputPath}");
-                }
-                
-                
-                Directory.CreateDirectory(outputPath);
-                LogMessage(LogLevel.Information, "OrderAnalysisReportController", $"Output path created at {outputPath}");
-
-                string currentDate = DateTime.Now.ToString("yyyy-MM-dd");
-        
-                // Create the ReportDataSource
-                ReportDataSource dataSource = new ReportDataSource("OrderSet", reportData);
-        
-                // Initialize the ReportViewer only if the report path is valid
-                string reportPath = "OrderAnalysisReport.rdlc";
-                if (!File.Exists(reportPath))
-                {
-                    throw new ArgumentException($"Report RDLC file does not exist at {reportPath}");
-                }
-
-                ReportViewer viewer = new ReportViewer();
-                viewer.LocalReport.ReportPath = reportPath;
-                viewer.LocalReport.DataSources.Clear();
-                viewer.LocalReport.DataSources.Add(dataSource);
-
-                var formatDetails = _ordereportController.GetFormatDetails(reportFormat.ToLower());
-
-                string outputFile = $"{outputPath}\\OrderReport-{currentDate}{formatDetails.Extension}";
-        
-                byte[] bytes = viewer.LocalReport.Render(formatDetails.Encoding, null, out string mimeTypeOut, out _, out _, out _, out _);
-                File.WriteAllBytes(outputFile, bytes);
-        
-                LogMessage(LogLevel.Information, "OrderAnalysisReportController", $"Report successfully generated at {outputFile}");
+                ExportReport(reportFormat, outputPath);
             }
             catch (Exception ex)
             {
                 LogMessage(LogLevel.Error, "OrderAnalysisReportController", $"Could not generate report: {ex.Message}");
                 MessageBox.Show($"Could not generate report: {ex.Message}");
             }
+        }
+
+        internal string ExportReport(string reportFormat, string outputPath)
+        {
+            ReportDataSource previewDataSource = rvReport.LocalReport.DataSources["OrderSet"];
+            if (previewDataSource == null || !(previewDataSource.Value is DataTable))
+            {
+                throw new InvalidOperationException("Cannot export report because no OrderSet preview DataTable is available.");
+            }
+
+            var formatDetails = _ordereportController.GetFormatDetails(reportFormat.ToLower());
+
+            Directory.CreateDirectory(outputPath);
+            LogMessage(LogLevel.Information, "OrderAnalysisReportController", $"Output path created at {outputPath}");
+
+            string currentDate = DateTime.Now.ToString("yyyy-MM-dd");
+
+            string outputFile = Path.Combine(outputPath, $"OrderReport-{currentDate}{formatDetails.Extension}");
+
+            byte[] bytes = rvReport.LocalReport.Render(formatDetails.Encoding, null, out string mimeTypeOut, out _, out _, out _, out _);
+            File.WriteAllBytes(outputFile, bytes);
+
+            LogMessage(LogLevel.Information, "OrderAnalysisReportController", $"Report successfully generated at {outputFile}");
+            return outputFile;
         }
 
         private void PreviewInvoiceInBrowser(string filePath)
@@ -270,7 +217,7 @@ namespace LMCIS.Order_Management
                     UseShellExecute = true
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }
@@ -287,7 +234,7 @@ namespace LMCIS.Order_Management
                 panelBitmap.Save(stream, ImageFormat.Png);
                 stream.Position = 0;
                 XImage image = XImage.FromStream(stream);
-                gfx.DrawImage(image, 0, 0, page.Width, page.Height);
+                gfx.DrawImage(image, 0, 0, page.Width.Point, page.Height.Point);
             }
 
             document.Save(filePath);

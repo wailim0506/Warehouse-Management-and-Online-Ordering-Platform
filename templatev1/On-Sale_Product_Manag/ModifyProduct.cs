@@ -17,9 +17,7 @@ namespace LMCIS.On_Sale_Product_Manag
     public partial class OnSaleModify : Form
     {
         private string uName, UID;
-        private int index;
         Bitmap IMG;
-        bool IMGUploaded;
         dynamic placeholder, update;
         AccountController accountController;
         UIController UIController;
@@ -309,7 +307,6 @@ namespace LMCIS.On_Sale_Product_Manag
                             MessageBox.Show("File too large! Maximum 1MB.", "System message", MessageBoxButtons.OK,
                                 MessageBoxIcon.Warning);
                             //MessageBox.Show("File too large! Maximum 1MB.");
-                            IMGUploaded = false;
                         }
                         else
                         {
@@ -324,7 +321,6 @@ namespace LMCIS.On_Sale_Product_Manag
             {
                 MessageBox.Show("Illegal operation, please retry.", "System error", MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
-                IMGUploaded = false;
             }
         }
 

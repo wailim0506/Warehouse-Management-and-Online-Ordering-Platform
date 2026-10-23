@@ -12,13 +12,12 @@ using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
-using LMCIS.Properties;
 
 namespace LMCIS.Online_Ordering_Platform
 {
     public partial class favourite : Form
     {
-        private string uName, UID;
+        private string UID;
         AccountController accountController;
         UIController UIController;
         favouriteController controller;
@@ -203,8 +202,6 @@ namespace LMCIS.Online_Ordering_Platform
 
         private void viewPart(object sender, EventArgs e)
         {
-            string partNum = "";
-
             if (sender is Button clickedButton)
             {
                 string buttonName = clickedButton.Name;
@@ -234,8 +231,6 @@ namespace LMCIS.Online_Ordering_Platform
 
         private void removeFavourite(object sender, EventArgs e)
         {
-            string partNum = "";
-            string qty = "";
             if (sender is Button clickedButton)
             {
                 string buttonName = clickedButton.Name;

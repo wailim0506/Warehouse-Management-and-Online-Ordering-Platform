@@ -21,7 +21,7 @@ namespace LMCIS.Order_Management
         AccountController accountController;
         UIController UIController;
         staffEditOrderController controller;
-        private string uName, UID;
+        private string UID;
         string orderID;
         private Boolean isLMOrder;
 

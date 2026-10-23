@@ -278,7 +278,7 @@ namespace LMCIS.controller
                     "UPDATE order_ SET status = @status WHERE orderID = @id",
                     new Dictionary<string, object> { { "@status", "Processing" }, { "@id", orderID } });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }

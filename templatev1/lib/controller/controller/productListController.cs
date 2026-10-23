@@ -6,7 +6,6 @@ namespace LMCIS.controller
 {
     public class productListController : abstractController
     {
-        private readonly Database _db;
 
         public productListController(Database database = null)
         {

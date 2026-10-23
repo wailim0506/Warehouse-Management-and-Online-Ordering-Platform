@@ -10,7 +10,6 @@ using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
-using LMCIS.Properties;
 using Microsoft.Extensions.Logging;
 
 namespace LMCIS.Profile

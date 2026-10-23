@@ -20,10 +20,9 @@ namespace LMCIS.Order_Management
         AccountController accountController;
         UIController UIController;
         staffViewOrderController controller;
-        private string uName, UID;
+        private string UID;
         string orderID;
         string shipDate;
-        bool isLMOrder;
         bool isManager;
         bool isStoreman;
 

@@ -15,7 +15,7 @@ namespace LMCIS.Online_Ordering_Platform
 {
     public partial class giveFeedback : Form
     {
-        private string uName, UID;
+        private string UID;
         AccountController accountController;
         UIController UIController;
         private feedbackController feedbackRepository;

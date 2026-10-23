@@ -14,7 +14,6 @@ namespace LMCIS.controller
         private readonly Database db;
         private string sqlStr, ToModifyItemID;
         private DataTable dt;
-        private Database _db;
 
         public OnSaleProductController(AccountController accountController, Database db = null)
         {

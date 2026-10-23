@@ -9,9 +9,8 @@ namespace LMCIS.controller
     public class cartController : abstractController
     {
         string sqlCmd;
-        private readonly Database _db;
 
-        public cartController(Database database = null)
+        public cartController(IDatabase database = null)
         {
             sqlCmd = "";
             _db = database ?? new Database();
@@ -176,7 +175,7 @@ namespace LMCIS.controller
                     { "@num", num }
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }

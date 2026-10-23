@@ -9,7 +9,6 @@ using LMCIS.controller.Utilities;
 using LMCIS.On_Sale_Product_Manag;
 using LMCIS.Online_Ordering_Platform;
 using LMCIS.Profile;
-using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
@@ -164,7 +163,7 @@ namespace LMCIS.Order_Management
                 panelBitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
                 stream.Position = 0;
                 XImage image = XImage.FromStream(stream);
-                gfx.DrawImage(image, 0, 0, page.Width, page.Height);
+                gfx.DrawImage(image, 0, 0, page.Width.Point, page.Height.Point);
             }
 
             document.Save(filePath);

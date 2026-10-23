@@ -27,7 +27,6 @@ namespace LMCIS.User_Manag
         proFileController UserInfo;
         Bitmap IMG;
         dynamic placeholder, update;
-        bool IMGUploaded;
 
         public UserModify(AccountController accountController, UIController UIController, string modifyUserUID)
         {
@@ -430,7 +429,6 @@ namespace LMCIS.User_Manag
                             MessageBox.Show("File too large! Maximum 1MB.", "System message", MessageBoxButtons.OK,
                                 MessageBoxIcon.Warning);
                             //MessageBox.Show("File too large! Maximum 1MB.");
-                            IMGUploaded = false;
                         }
                         else
                         {
@@ -446,7 +444,6 @@ namespace LMCIS.User_Manag
                 Log.LogMessage(LogLevel.Critical, "[View] User Modify", $"User: {UID} tried to upload an image, but failed.");
                 MessageBox.Show("Illegal operation, please retry.", "System error", MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
-                IMGUploaded = false;
             }
         }
 

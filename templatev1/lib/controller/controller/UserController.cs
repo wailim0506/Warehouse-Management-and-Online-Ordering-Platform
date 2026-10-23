@@ -35,7 +35,7 @@ namespace LMCIS.controller
                 MessageBox.Show("Operation successful!", "System message", MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 MessageBox.Show("System Error! Please Contact The Help Desk.", "System error", MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);

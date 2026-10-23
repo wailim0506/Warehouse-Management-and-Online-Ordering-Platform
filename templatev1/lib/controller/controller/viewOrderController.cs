@@ -10,9 +10,8 @@ namespace LMCIS.controller
     public class viewOrderController : abstractController
     {
         string _sqlCmd;
-        Database _db;
 
-        public viewOrderController(Database database = null)
+        public viewOrderController(IDatabase database = null)
         {
             _sqlCmd = "";
             _db = database ?? new Database();
@@ -208,25 +207,33 @@ namespace LMCIS.controller
             c.AddQtyBackToSparePart(partNum, id, qtyInOrder);
         }
 
-        public async Task<bool> AddBackToSparePartQty(string num, int qtyInOrder)
+        public Task<bool> AddBackToSparePartQty(string num, int qtyInOrder)
         {
-            //get the qty in db first
-            int qtyInSpare_Part = GetSpareQtyInDb(num);
+            int qtyInSpare_Part;
+            try
+            {
+                //get the qty in db first
+                qtyInSpare_Part = GetSpareQtyInDb(num);
 
-            //add db qty with cart qty
-            qtyInSpare_Part += qtyInOrder;
+                //add db qty with cart qty
+                qtyInSpare_Part += qtyInOrder;
+            }
+            catch (Exception exception)
+            {
+                return Task.FromException<bool>(exception);
+            }
 
             try
             {
                 _db.ExecuteNonQueryCommand("UPDATE spare_part SET quantity = @qty WHERE partNumber = @num",
                     new Dictionary<string, object> { { "@qty", qtyInSpare_Part }, { "@num", num } });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                return false;
+                return Task.FromResult(false);
             }
 
-            return true;
+            return Task.FromResult(true);
         }
 
         public int GetSpareQtyInDb(string num)
@@ -260,7 +267,7 @@ namespace LMCIS.controller
                 _db.ExecuteNonQueryCommand("DELETE FROM product_in_cart WHERE cartID = @cartID",
                     new Dictionary<string, object> { { "@cartID", cartID } });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
@@ -336,7 +343,7 @@ namespace LMCIS.controller
                     "UPDATE order_ SET status = @status WHERE orderID = @id",
                     new Dictionary<string, object> { { "@status", "Shipped" }, { "@id", id } });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }

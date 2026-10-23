@@ -7,7 +7,6 @@ using LMCIS.controller.Utilities;
 using LMCIS.On_Sale_Product_Manag;
 using LMCIS.Online_Ordering_Platform;
 using LMCIS.Profile;
-using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
@@ -22,7 +21,7 @@ namespace LMCIS.Order_Management
         AccountController accountController;
         UIController UIController;
         editOrderController controller;
-        private string uName, UID;
+        private string UID;
         string orderID;
         private Boolean isLM;
 

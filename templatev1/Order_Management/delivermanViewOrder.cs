@@ -19,7 +19,7 @@ namespace LMCIS.Order_Management
         AccountController accountController;
         UIController UIController;
         viewOrderController controller;
-        private string uName, UID;
+        private string UID;
         string orderID;
         string shipDate;
 

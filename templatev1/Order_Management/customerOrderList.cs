@@ -7,7 +7,6 @@ using LMCIS.controller.Utilities;
 using LMCIS.On_Sale_Product_Manag;
 using LMCIS.Online_Ordering_Platform;
 using LMCIS.Profile;
-using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
@@ -18,8 +17,8 @@ namespace LMCIS.Order_Management
 {
     public partial class customerOrderList : Form
     {
-        DataTable dtOrder, dtStaff;
-        private string uName, UID;
+        DataTable dtOrder;
+        private string UID;
         AccountController accountController;
         UIController UIController;
         orderListController controller;

@@ -6,7 +6,6 @@ namespace LMCIS.controller
 {
     public class didListController : abstractController
     {
-        private readonly Database _db;
 
         public didListController(Database database = null)
         {

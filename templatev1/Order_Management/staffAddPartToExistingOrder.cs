@@ -18,11 +18,10 @@ namespace LMCIS.Order_Management
     public partial class staffAddPartToExistingOrder : Form
     {
         private dateHandler handler;
-        int index;
         AccountController accountController;
         UIController UIController;
         addPartToOrderController controller;
-        private string uName, UID;
+        private string UID;
         string orderID;
         private Boolean isLMOrder;
 

@@ -110,7 +110,7 @@ namespace LMCIS.controller
                     isLM = true;
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 //if it is a staff account, it will not have data on dt.Rows[0][0]
                 //ignore it

@@ -18,7 +18,7 @@ namespace LMCIS.Order_Management
         private readonly AccountController _accountController;
         private readonly UIController _uiController;
         private readonly viewOrderController _viewController;
-        private string uName, UID;
+        private string UID;
         readonly string _orderId;
         public DeliveryController DeliveryController;
 

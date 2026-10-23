@@ -14,13 +14,12 @@ using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
-using LMCIS.Properties;
 
 namespace LMCIS.Online_Ordering_Platform
 {
     public partial class sparePartList : Form
     {
-        private string uName, UID;
+        private string UID;
         private Boolean isLM;
         AccountController accountController;
         UIController UIController;
@@ -278,8 +277,6 @@ namespace LMCIS.Online_Ordering_Platform
 
         private void viewPart(object sender, EventArgs e)
         {
-            string partNum = "";
-
             if (sender is Button clickedButton)
             {
                 string buttonName = clickedButton.Name;
@@ -380,9 +377,6 @@ namespace LMCIS.Online_Ordering_Platform
 
                 i++;
             }
-
-            int x = -1;
-            return x;
         }
 
         private int getAddCartIndex(string btnName)
@@ -397,9 +391,6 @@ namespace LMCIS.Online_Ordering_Platform
 
                 i++;
             }
-
-            int x = -1;
-            return x;
         }
 
         private void tbKW_TextChanged(object sender, EventArgs e)

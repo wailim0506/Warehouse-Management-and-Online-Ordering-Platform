@@ -21,9 +21,8 @@ namespace LMCIS.Order_Management
         AccountController accountController;
         UIController UIController;
         viewInvoiceController controller;
-        private string uName, UID;
+        private string UID;
         string orderID;
-        string shipDate;
         bool isManager;
         private bool comeFromInvoiceList;
 
@@ -44,7 +43,6 @@ namespace LMCIS.Order_Management
             this.UIController = UIController;
             this.comeFromInvoiceList = comeFromInvoiceList;
             controller = new viewInvoiceController();
-            shipDate = "";
             UID = this.accountController.GetUid();
             lblUid.Text = $"Uid: {UID}";
             isManager = accountController.CheckIsManager();
@@ -201,7 +199,7 @@ namespace LMCIS.Order_Management
                 panelBitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
                 stream.Position = 0;
                 XImage image = XImage.FromStream(stream);
-                gfx.DrawImage(image, 0, 0, page.Width, page.Height);
+                gfx.DrawImage(image, 0, 0, page.Width.Point, page.Height.Point);
             }
 
             document.Save(filePath);

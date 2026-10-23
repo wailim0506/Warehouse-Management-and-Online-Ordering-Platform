@@ -14,7 +14,7 @@ namespace LMCIS.Order_Management
 {
     public partial class staffOrderList : Form
     {
-        private string uName, UID;
+        private string UID;
         AccountController accountController;
         UIController UIController;
         staffOrderListController controller;

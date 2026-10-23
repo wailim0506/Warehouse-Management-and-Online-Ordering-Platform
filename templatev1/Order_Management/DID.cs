@@ -22,7 +22,7 @@ namespace LMCIS.Order_Management
         AccountController accountController;
         UIController UIController;
         didController controller;
-        private string uName, UID;
+        private string UID;
         string orderID;
         string partNum;
         bool isManager;
@@ -83,7 +83,7 @@ namespace LMCIS.Order_Management
                 panelBitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
                 stream.Position = 0;
                 XImage image = XImage.FromStream(stream);
-                gfx.DrawImage(image, 0, 0, page.Width, page.Height);
+                gfx.DrawImage(image, 0, 0, page.Width.Point, page.Height.Point);
             }
 
             document.Save(filePath);

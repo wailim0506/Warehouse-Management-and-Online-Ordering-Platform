@@ -17,7 +17,7 @@ namespace LMCIS.Order_Management
         AccountController accountController;
         UIController UIController;
         delivermanOrderListController controller;
-        private string uName, UID;
+        private string UID;
 
         public deliverman()
         {
