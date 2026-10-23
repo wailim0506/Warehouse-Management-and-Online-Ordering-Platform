@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Diagnostics;
+using ConfigurationManager = System.Configuration.ConfigurationManager;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -58,6 +59,7 @@ namespace LMCIS.System_page
             tbPassword.PasswordChar = '*';
             rememberMe();
             grpDevTools.Visible = Configuration.IsDevMode();
+            ConfigureDevelopmentShortcuts();
             if (Configuration.IsDevMode())
                 Log.LogMessage(LogLevel.Information, "[View] Login", "Development mode is enabled.");
             Log.LogMessage(LogLevel.Information, "[View] Login", "Guest user is Loaded the login page.");
@@ -248,44 +250,37 @@ namespace LMCIS.System_page
         //Development Tools
         private void btnTest1_Click(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMC00001";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("Customer");
         }
 
         private void btnTest2_Click(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMS00001";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("SalesManager");
         }
 
         private void btnTest3_Click(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMS00006";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("OrderClerk");
         }
 
         private void btnTest4_Click_1(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMS00003";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("Storeman");
         }
 
         private void btnTest5_Click_1(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMS00004";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("DepartmentManager");
         }
 
         private void btnTest6_Click_1(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMS00009";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("Delivery");
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMC00002";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("LmCustomer");
         }
 
         private void tbPassword_KeyDown(object sender, KeyEventArgs e)
@@ -311,6 +306,7 @@ namespace LMCIS.System_page
 
         private void btnText7_Click(object sender, EventArgs e)
         {
+            if (!Configuration.IsDevMode()) return;
             Log.LogMessage(LogLevel.Information, "[View] Login", "Developer tool is loaded.");
             //Redirect to test tools
             Form DevTool = new DevTool();
@@ -324,8 +320,37 @@ namespace LMCIS.System_page
 
         private void button2_Click(object sender, EventArgs e)
         {
-            tbUsername.Text = "LMS00012";
-            tbPassword.Text = "password123";
+            SetDevelopmentLogin("GoodsInward");
+        }
+
+        private void ConfigureDevelopmentShortcuts()
+        {
+            btnTest1.Enabled = HasDevelopmentLogin("Customer");
+            button1.Enabled = HasDevelopmentLogin("LmCustomer");
+            btnTest2.Enabled = HasDevelopmentLogin("SalesManager");
+            btnTest3.Enabled = HasDevelopmentLogin("OrderClerk");
+            btnTest4.Enabled = HasDevelopmentLogin("Storeman");
+            btnTest5.Enabled = HasDevelopmentLogin("DepartmentManager");
+            btnTest6.Enabled = HasDevelopmentLogin("Delivery");
+            button2.Enabled = HasDevelopmentLogin("GoodsInward");
+        }
+
+        private bool HasDevelopmentLogin(string role)
+        {
+            DevelopmentLogin login;
+            return DevelopmentAccounts.TryGetLogin(ConfigurationManager.AppSettings, role,
+                Configuration.IsDevMode(), out login);
+        }
+
+        private void SetDevelopmentLogin(string role)
+        {
+            DevelopmentLogin login;
+            if (!DevelopmentAccounts.TryGetLogin(ConfigurationManager.AppSettings, role,
+                    Configuration.IsDevMode(), out login))
+                return;
+
+            tbUsername.Text = login.UserId;
+            tbPassword.Text = login.Password;
         }
     }
 }

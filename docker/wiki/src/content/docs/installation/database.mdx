@@ -15,7 +15,7 @@ Use this page for the active local database path. Docker is the supported setup 
 2. From repository root, start local services:
 
 ```bash
-docker compose -f docker/Docker-compose.yml up --build
+docker compose --env-file docker/.env -f docker/Docker-compose.yml up --build
 ```
 
 3. Wait for containers to become healthy.

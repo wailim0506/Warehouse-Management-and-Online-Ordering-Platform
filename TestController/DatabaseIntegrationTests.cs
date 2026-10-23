@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using LMCIS.controller;
@@ -165,6 +166,21 @@ namespace TestController
         }
 
         [DatabaseFact]
+        public void FeedbackIdGeneratorSkipsGapsInCurrentYearSequence()
+        {
+            using (var fixture = new TestDatabase())
+            {
+                var year = DateTime.Now.ToString("yy", System.Globalization.CultureInfo.InvariantCulture);
+                fixture.Execute("CREATE TABLE feedback (feedbackID CHAR(7) NOT NULL PRIMARY KEY) ENGINE=InnoDB; " +
+                    "INSERT INTO feedback (feedbackID) VALUES ('FB" + year + "001'), ('FB" + year + "003')");
+
+                var controller = new feedbackController(fixture.Database);
+
+                Assert.Equal("FB" + year + "004", controller.FeedBackIdGenerator());
+            }
+        }
+
+        [DatabaseFact]
         public void ConcurrentOrderAdditionsCannotOversellProductInventory()
         {
             using (var fixture = new TestDatabase())
@@ -179,6 +195,68 @@ namespace TestController
                 Assert.NotEqual(first.Result, second.Result);
                 Assert.Equal(1, fixture.IntValue("SELECT onSaleQty FROM product"));
                 Assert.Equal(2, fixture.IntValue("SELECT SUM(quantity) FROM order_line"));
+            }
+        }
+
+        [DatabaseFact]
+        public void AvatarUploadCommitsGeneratedResourceAndCustomerAssignment()
+        {
+            VerifyAvatarUpload(false);
+        }
+
+        [DatabaseFact]
+        public void AvatarAssignmentFailureRollsBackResourceAndRemovesOnlyTheCopy()
+        {
+            VerifyAvatarUpload(true);
+        }
+
+        private static void VerifyAvatarUpload(bool rejectAssignment)
+        {
+            using (var fixture = new TestDatabase())
+            {
+                fixture.Execute("CREATE TABLE resource (id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255), type VARCHAR(255), path VARCHAR(255)) ENGINE=InnoDB; " +
+                    "CREATE TABLE customer (customerID CHAR(8) PRIMARY KEY, imageID CHAR(8) NULL) ENGINE=InnoDB; " +
+                    "INSERT INTO customer VALUES ('LMC00999', NULL)");
+                if (rejectAssignment)
+                    fixture.Execute("CREATE TRIGGER reject_avatar BEFORE UPDATE ON customer FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Injected avatar assignment failure'");
+
+                var root = Path.Combine(Path.GetTempPath(), "warehouse_avatar_test_" + Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(root);
+                try
+                {
+                    var source = Path.Combine(root, "portrait.png");
+                    var uploadDirectory = Path.Combine(root, "uploads");
+                    File.WriteAllBytes(source, new byte[] { 1, 2, 3 });
+                    var storage = new AvatarStorage(fixture.Database, uploadDirectory);
+                    if (rejectAssignment)
+                    {
+                        var failure = Assert.Throws<InvalidOperationException>(() => storage.Upload(source, "LMC00999", true));
+                        var databaseFailure = Assert.IsType<MySqlException>(failure.InnerException);
+                        Assert.Equal(1644, databaseFailure.Number);
+                        Assert.Empty(Directory.GetFiles(uploadDirectory));
+                    }
+                    else
+                    {
+                        var id = storage.Upload(source, "LMC00999", true);
+                        Assert.True(id > 0);
+                        Assert.Equal(id, fixture.IntValue("SELECT imageID FROM customer WHERE customerID='LMC00999'"));
+                        Assert.Equal(new byte[] { 1, 2, 3 }, File.ReadAllBytes(Assert.Single(Directory.GetFiles(uploadDirectory))));
+                    }
+
+                    Assert.True(File.Exists(source));
+                    // Observe through another connection, so uncommitted writes cannot satisfy the check.
+                    using (var observer = new Database(fixture.ConnectionString))
+                    {
+                        Assert.Equal(rejectAssignment ? 0 : 1,
+                            Convert.ToInt32(observer.ExecuteScalarCommand("SELECT COUNT(*) FROM resource", null)));
+                        if (rejectAssignment)
+                            Assert.Equal(DBNull.Value, observer.ExecuteScalarCommand("SELECT imageID FROM customer", null));
+                    }
+                }
+                finally
+                {
+                    Directory.Delete(root, true);
+                }
             }
         }
 

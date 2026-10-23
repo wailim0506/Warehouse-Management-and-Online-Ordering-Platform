@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appSettings>
+    <!-- Copy to App.local.config, supply your own values, then build. -->
+    <add key="DevMode" value="False" />
+    <add key="ConnectionString1" value="" />
+    <add key="GoogleMapsApiKey" value="" />
+    <add key="UploadDirectory" value="" />
+    <!-- Optional demo shortcuts. Enable DevMode and configure only roles you use. -->
+    <add key="DemoLogin.Customer.UserId" value="" />
+    <add key="DemoLogin.Customer.Password" value="" />
+    <add key="DemoLogin.LmCustomer.UserId" value="" />
+    <add key="DemoLogin.LmCustomer.Password" value="" />
+    <add key="DemoLogin.SalesManager.UserId" value="" />
+    <add key="DemoLogin.SalesManager.Password" value="" />
+    <add key="DemoLogin.OrderClerk.UserId" value="" />
+    <add key="DemoLogin.OrderClerk.Password" value="" />
+    <add key="DemoLogin.Storeman.UserId" value="" />
+    <add key="DemoLogin.Storeman.Password" value="" />
+    <add key="DemoLogin.DepartmentManager.UserId" value="" />
+    <add key="DemoLogin.DepartmentManager.Password" value="" />
+    <add key="DemoLogin.Delivery.UserId" value="" />
+    <add key="DemoLogin.Delivery.Password" value="" />
+    <add key="DemoLogin.GoodsInward.UserId" value="" />
+    <add key="DemoLogin.GoodsInward.Password" value="" />
+</appSettings>

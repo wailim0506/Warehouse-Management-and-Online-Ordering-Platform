@@ -16,13 +16,13 @@ Run Docker commands from the repository root.
 ## Start Stack
 
 ```bash
-docker compose -f docker/Docker-compose.yml up --build
+docker compose --env-file docker/.env -f docker/Docker-compose.yml up --build
 ```
 
 ## Stop Stack
 
 ```bash
-docker compose -f docker/Docker-compose.yml down
+docker compose --env-file docker/.env -f docker/Docker-compose.yml down
 ```
 
 ## Build Wiki

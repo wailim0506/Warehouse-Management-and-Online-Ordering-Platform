@@ -412,3 +412,8 @@ fabric.properties
 .vshistory/
 AGENTS.md
 docs/templatev1-controller-ui-review.md
+
+# Per-install configuration and uploaded user files
+App.local.config
+.env
+Upload/

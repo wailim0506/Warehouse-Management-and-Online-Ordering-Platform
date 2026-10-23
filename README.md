@@ -86,7 +86,7 @@ The system includes modules for:
 The setup process involves:
 
 1. **Configuring Application Settings**
-   - Set up database connection strings
+   - Follow [Local configuration](docs/configuration.md) to set your own database connection string
    - Configure system parameters
 
 2. **Obtaining a Google Maps Static API Key**
@@ -96,13 +96,13 @@ The setup process involves:
 
 3. **Database Setup (Docker - Active Path)**
    - Install Docker Desktop
-   - Run the provided Docker Compose configuration:
-     `docker compose -f docker/Docker-compose.yml up --build`
+   - Copy `docker/.env.example` to `docker/.env` and choose a database password, then run:
+     `docker compose --env-file docker/.env -f docker/Docker-compose.yml up --build`
    - The database will be automatically set up with the required schema
 
 4. **Running the Application**
    - Launch the WinForms application
-   - Log in with the provided default credentials
+   - Log in with an account configured for your database
 
 For local setup, follow the Docker-first steps above.
 

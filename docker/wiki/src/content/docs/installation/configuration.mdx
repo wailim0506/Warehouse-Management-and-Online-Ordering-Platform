@@ -1,41 +1,20 @@
 ---
 title: Configuration
-description: Apply local Docker connection settings in App.config.
+description: Configure the WinForms app through environment variables or local settings.
 ---
 
-This page applies the local connection string used by the WinForms app.
+Set `WAREHOUSE_CONNECTION_STRING` in the environment launching the app, or set `ConnectionString1` in `templatev1/App.local.config` before building. Use the database password and port chosen in `docker/.env`, with schema `itp4915m_se1d_group4` for the supplied seed.
 
-## Context
+| Environment variable | Local setting |
+| --- | --- |
+| `WAREHOUSE_CONNECTION_STRING` | `ConnectionString1`, `ConnectionString2`, etc. |
+| `WAREHOUSE_GOOGLE_MAPS_API_KEY` | `GoogleMapsApiKey` |
+| `WAREHOUSE_DEV_MODE` | `DevMode` |
+| `WAREHOUSE_UPLOAD_DIRECTORY` | `UploadDirectory` |
 
-Use this page after containers are running and before launching the application.
+A nonblank environment value takes precedence. An explicit database environment setting is the only connection candidate. Otherwise, nonblank legacy connection settings are tried in configuration order. Invalid developer-mode values disable developer tools. Relative upload paths resolve against the working directory; changing the path does not move existing resources.
 
-## Steps
-
-1. Open local `App.config`.
-2. Replace `ConnectionString1` with the Docker local value.
-3. Save the file before launching the app.
-
-## Local Connection String
-
-```xml
-<add key="ConnectionString1" value="server=localhost;port=3306;user id=root;password=rootpassword;database=itp4915m_se1d_group4;charset=utf8;ConnectionTimeout=30"/>
-```
-
-## Value Mapping
-
-- `server=localhost`: connect to local Docker-exposed host.
-- `port=3306`: default MariaDB/MySQL local port.
-- `user id` and `password`: local database credentials.
-- `database=itp4915m_se1d_group4`: expected schema name.
-- `ConnectionTimeout=30`: timeout window for startup and retries.
-
-## Expected Result
-
-- Application startup can connect to the local database without connection errors.
-
-:::caution
-Keep production credentials out of local docs and source control.
-:::
+Developer shortcuts use `DemoLogin.<Role>.UserId` and `DemoLogin.<Role>.Password` pairs from local settings. See `templatev1/App.local.config.example` for the supported roles; missing pairs disable the corresponding buttons.
 
 Previous: [Database](/installation/database/)
 Next: [Running](/installation/running/)

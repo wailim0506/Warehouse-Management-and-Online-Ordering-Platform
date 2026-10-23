@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using System.Windows.Forms;
 using LMCIS.controller;
+using LMCIS.controller.Utilities;
 
 namespace LMCIS
 {
@@ -14,10 +14,17 @@ namespace LMCIS
 
         private void test_Database_and_Controller_Load(object sender, EventArgs e)
         {
-            DevTools dt = new DevTools(); 
+            if (!Configuration.IsDevMode())
+            {
+                MessageBox.Show("Developer tools are available only in development mode.");
+                Close();
+                return;
+            }
+
+            button1.Enabled = false;
+            button1.Visible = false;
         }
 
-        // hash password and copy to clipboard
         private void btnTest1_Click_1(object sender, EventArgs e)
         {
             string password = tbHashPassword.Text;
@@ -26,54 +33,33 @@ namespace LMCIS
             MessageBox.Show("Password hashed successfully and Copied to clipboard.");
         }
 
-        private void UpdateUsersPassword()
-        {
-            DevTools devTools = new DevTools();
-            var usersToUpdate = new Dictionary<string, string>
-            {
-                // Staff
-                { "LMS00001", "123456" },
-                { "LMS00002", "123456" },
-                { "LMS00003", "123456" },
-                { "LMS00004", "123456" },
-                { "LMS00005", "123456" },
-                { "LMS00006", "123456" },
-                { "LMS00007", "123456" },
-                { "LMS00008", "123456" },
-                { "LMS00009", "123456" },
-                { "LMS00010", "123456" },
-                { "LMS00011", "123456" },
-                // Customer
-                { "LMC00001", "123456" },
-                { "LMC00002", "123456" },
-                { "LMC00003", "123456" },
-                { "LMC00004", "123456" }
-            };
-
-            // update password
-            MessageBox.Show(devTools.UpdatePassword(usersToUpdate)
-                ? "Password updated successfully."
-                : $"not updated at {string.Join(", ", usersToUpdate.Keys)}");
-        }
-
         private void button1_Click(object sender, EventArgs e)
         {
-            //UpdateUsersPassword();
-            DevTools devTools = new DevTools();
-            devTools.UpdateDeveloperAccount();
-            MessageBox.Show("Password updated successfully.");
+            MessageBox.Show("Use the account ID and new password fields to update one account.");
         }
-
 
         private void button2_Click(object sender, EventArgs e)
         {
-            DevTools devTools = new DevTools();
-            string userid = textBox3.Text;
-            string newPassword = textBox1.Text;
+            if (!Configuration.IsDevMode())
+            {
+                MessageBox.Show("Password changes are available only in development mode.");
+                return;
+            }
 
-            MessageBox.Show(devTools.DeveloperToolForgetPassword(userid, newPassword)
-                ? "Password updated successfully."
-                : "Password not updated.");
+            string userId = textBox3.Text.Trim();
+            string newPassword = textBox1.Text;
+            if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(newPassword))
+            {
+                MessageBox.Show("Enter both an account ID and a new password.");
+                return;
+            }
+
+            using (var devTools = new DevTools())
+            {
+                MessageBox.Show(devTools.DeveloperToolForgetPassword(userId, newPassword)
+                    ? "Password updated successfully."
+                    : "Password not updated. Check the account ID and try again.");
+            }
         }
     }
 }

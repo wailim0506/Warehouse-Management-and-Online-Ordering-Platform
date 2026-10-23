@@ -2,9 +2,12 @@ using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
 using LMCIS.Utilities;
+using LMCIS.System_page;
+using LMCIS.controller;
 using Xunit;
 
 namespace TestController
@@ -74,6 +77,34 @@ namespace TestController
                 pictureBox.Dispose();
 
                 AssertDisposed(image);
+            });
+        }
+
+        [Fact]
+        public void RegistrationPreviewDoesNotPersistAnAvatarOrLockTheSource()
+        {
+            WithSta(() =>
+            {
+                var path = CreateImageFile();
+                var database = new RecordingDatabase();
+                try
+                {
+                    using (var form = new CreateCustomerAcc(new RecoveryController(null, database)))
+                    using (var dialog = new OpenFileDialog { FileName = path })
+                    {
+                        typeof(CreateCustomerAcc).GetMethod("UploadImage", BindingFlags.Instance | BindingFlags.NonPublic)
+                            .Invoke(form, new object[] { dialog });
+                        using (new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) { }
+                    }
+
+                    Assert.Empty(database.Commands);
+                    Assert.Empty(database.Queries);
+                    Assert.True(File.Exists(path));
+                }
+                finally
+                {
+                    File.Delete(path);
+                }
             });
         }
 

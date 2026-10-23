@@ -15,7 +15,7 @@ Use this flow at the end of a local testing or documentation session.
 2. Stop Docker services from repository root:
 
 ```bash
-docker compose -f docker/Docker-compose.yml down
+docker compose --env-file docker/.env -f docker/Docker-compose.yml down
 ```
 
 ## Expected Result

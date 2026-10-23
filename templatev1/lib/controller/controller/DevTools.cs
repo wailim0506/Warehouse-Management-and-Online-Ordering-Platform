@@ -1,122 +1,26 @@
-﻿
-
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.IO;
-using System.Security.Cryptography;
-using System.Windows.Forms;
 using LMCIS.controller.Utilities;
 
 namespace LMCIS.controller
 {
-    public class DevTools : abstractController
+    public class DevTools : abstractController, IDisposable
     {
-        private Database _db = new Database();
         private const string StaffAccountTable = "staff_account";
         private const string CustomerAccountTable = "customer_account";
         private const string StaffIdField = "staffID";
         private const string CustomerIdField = "customerID";
+        private readonly Func<bool> _isDevMode;
+        private bool _ownsDatabase;
 
-        public bool UpdatePassword(Dictionary<string, string> usersToUpdate)
+        public DevTools() : this(null, () => Configuration.IsDevMode())
         {
-            try
-            {
-                foreach (var user in usersToUpdate)
-                {
-                    var oldPassword = GetOldPassword(user.Key);
-                    var hashedPassword = HashPassword(oldPassword);
-                    var sqlQuery = ResolveUpdatePasswordQuery(user.Key);
-                    ExecuteNonQuery(sqlQuery, new Dictionary<string, object>
-                    {
-                        { "@password", hashedPassword },
-                        { "@userID", user.Key }
-                    });
-                }
-
-                return true;
-            }
-            catch (Exception e)
-            {
-                MessageBox.Show(e.Message);
-                return false;
-            }
         }
 
-        private string GetOldPassword(string userId)
+        public DevTools(IDatabase database, Func<bool> isDevMode)
         {
-            var selectQuery = ResolveSelectPasswordQuery(userId);
-            var dt = ExecuteSqlQuery(
-                selectQuery,
-                new Dictionary<string, object> { { "@userID", userId } });
-            var key = Convert.FromBase64String(dt.Rows[0]["pwdKEY"].ToString());
-            var iv = Convert.FromBase64String(dt.Rows[0]["pwdIV"].ToString());
-            var pwdbyte = Convert.FromBase64String(dt.Rows[0]["password"].ToString());
-            return Decrypt(pwdbyte, key, iv);
-        }
-
-        private string Decrypt(byte[] cipheredtext, byte[] key, byte[] iv)
-        {
-            using (Aes aes = Aes.Create())
-            {
-                ICryptoTransform decryptor = aes.CreateDecryptor(key, iv);
-                using (MemoryStream memoryStream = new MemoryStream(cipheredtext))
-                {
-                    using (CryptoStream cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read))
-                    {
-                        using (StreamReader streamReader = new StreamReader(cryptoStream))
-                        {
-                            return streamReader.ReadToEnd();
-                        }
-                    }
-                }
-            }
-        }
-
-        public bool DeveloperToolForgetPassword(string userid, string newPassword)
-        {
-            string password = HashPassword(newPassword);
-            string sqlQuery = ResolveUpdatePasswordQuery(userid);
-            ExecuteNonQuery(sqlQuery, new Dictionary<string, object> { { "@password", password }, { "@userID", userid } });
-            DataTable dt = ExecuteSqlQuery(
-                ResolveSelectPasswordQuery(userid),
-                new Dictionary<string, object> { { "@userID", userid } });
-            return dt.Rows.Count == 1;
-        }
-
-        private static string ResolveUpdatePasswordQuery(string userId)
-        {
-            return IsStaffUser(userId)
-                ? $"UPDATE {StaffAccountTable} SET password = @password WHERE {StaffIdField} = @userID"
-                : $"UPDATE {CustomerAccountTable} SET password = @password WHERE {CustomerIdField} = @userID";
-        }
-
-        private static string ResolveSelectPasswordQuery(string userId)
-        {
-            return IsStaffUser(userId)
-                ? $"SELECT * FROM {StaffAccountTable} WHERE {StaffIdField} = @userID"
-                : $"SELECT * FROM {CustomerAccountTable} WHERE {CustomerIdField} = @userID";
-        }
-
-        private static bool IsStaffUser(string userId)
-        {
-            return !string.IsNullOrWhiteSpace(userId) && userId.StartsWith("LMS");
-        }
-
-
-        private DataTable ExecuteSqlQuery(string sqlQuery)
-        {
-            return _db.ExecuteDataTable(sqlQuery, null);
-        }
-
-        private DataTable ExecuteSqlQuery(string sqlQuery, Dictionary<string, object> parameters)
-        {
-            return _db.ExecuteDataTable(sqlQuery, parameters);
-        }
-
-        private void ExecuteNonQuery(string sqlQuery, Dictionary<string, object> parameters)
-        {
-            _db.ExecuteNonQueryCommand(sqlQuery, parameters);
+            _db = database;
+            _isDevMode = isDevMode ?? throw new ArgumentNullException(nameof(isDevMode));
         }
 
         public static string HashPassword(string password)
@@ -124,38 +28,54 @@ namespace LMCIS.controller
             return RecoveryController.HashPassword(password);
         }
 
-        public void UpdateDeveloperAccount()
+        public bool DeveloperToolForgetPassword(string userId, string newPassword)
         {
-            var usersToUpdate = new Dictionary<string, string>
+            if (!_isDevMode()) return false;
+            if (!IsSupportedUserId(userId) || string.IsNullOrWhiteSpace(newPassword)) return false;
+
+            string passwordHash = HashPassword(newPassword);
+            string updateQuery = ResolveUpdatePasswordQuery(userId);
+            var parameters = new Dictionary<string, object>
             {
-                { "LMC00001", "password123" },
-                { "LMC00002", "password123" },
-                { "LMS00001", "password123" },
-                { "LMS00002", "abc123456" },
-                { "LMS00003", "xyz789!@#" },
-                { "LMS00004", "qwer5678" },
-                { "LMS00005", "asdf1234!" }
+                { "@password", passwordHash },
+                { "@userID", userId.Trim() }
             };
 
-            foreach (var user in usersToUpdate)
+            IDatabase database = GetDatabase();
+            database.ExecuteNonQueryCommand(updateQuery, parameters);
+            object affectedRows = database.ExecuteScalarCommand("SELECT ROW_COUNT()", null);
+            return affectedRows != null && Convert.ToInt32(affectedRows) > 0;
+        }
+
+        private IDatabase GetDatabase()
+        {
+            if (_db == null)
             {
-                MessageBox.Show(UpdatePasswordAndTestLogin(user.Key, user.Value)
-                    ? $"Password updated and login successful at {user.Key}"
-                    : $"Update or login failed at {user.Key}");
+                _db = new Database();
+                _ownsDatabase = true;
             }
+            return _db;
         }
 
-        private bool UpdatePasswordAndTestLogin(string userId, string newPassword)
+        private static bool IsSupportedUserId(string userId)
         {
-            if (!DeveloperToolForgetPassword(userId, newPassword)) return false;
-            return TestLogin(userId, newPassword);
+            return !string.IsNullOrWhiteSpace(userId) &&
+                   (userId.Trim().StartsWith("LMS", StringComparison.Ordinal) ||
+                    userId.Trim().StartsWith("LMC", StringComparison.Ordinal));
         }
 
-        private bool TestLogin(string userId, string password)
+        private static string ResolveUpdatePasswordQuery(string userId)
         {
-            var accountController = new AccountController();
-            var UIController = new UIController(accountController);
-            return accountController.Login(userId, password, UIController);
+            return userId.Trim().StartsWith("LMS", StringComparison.Ordinal)
+                ? $"UPDATE {StaffAccountTable} SET password = @password WHERE {StaffIdField} = @userID"
+                : $"UPDATE {CustomerAccountTable} SET password = @password WHERE {CustomerIdField} = @userID";
+        }
+
+        public void Dispose()
+        {
+            if (_ownsDatabase) _db?.Dispose();
+            _db = null;
+            _ownsDatabase = false;
         }
     }
 }

@@ -216,6 +216,7 @@
     <Compile Include="DevTools.cs" />
     <Compile Include="UserController.cs" />
     <Compile Include="Utilities\Configuration.cs" />
+    <Compile Include="Utilities\AvatarStorage.cs" />
     <Compile Include="Utilities\Database.cs" />
     <Compile Include="Utilities\dateHandler.cs" />
     <Compile Include="Utilities\IDatabase.cs" />

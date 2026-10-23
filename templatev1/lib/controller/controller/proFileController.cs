@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Dynamic;
@@ -360,51 +360,15 @@ namespace LMCIS.controller
         {
             try
             {
-                string path = Directory.GetCurrentDirectory() + "\\Upload\\";
-
-                if (!Directory.Exists(path))
-                {
-                    Directory.CreateDirectory(path);
-                }
-
-                string fileName = Path.GetFileName(filename);
-                string newfileName =
-                    "usr_" + userID + "_" + Guid.NewGuid().ToString("N") + "_" + fileName;
-                string newFilePath = path + newfileName;
-
-                if (!File.Exists(filename))
-                {
-                    throw new FileNotFoundException($"The source file {filename} does not exist.");
-                }
-
-                if (File.Exists(newFilePath))
-                {
-                    throw new IOException($"The destination file {newFilePath} already exists.");
-                }
-
-                File.Move(filename, newFilePath);
-
-                string sqlCmd = "SELECT id FROM resource WHERE id = (SELECT MAX(id) FROM resource)";
-                DataTable dt = _db.ExecuteDataTable(sqlCmd);
-                int imageID = int.Parse(dt.Rows[0]["id"].ToString()) + 1;
-
-                var parameters = new Dictionary<string, object> { { "@id", imageID } };
-                _db.ExecuteNonQueryCommand("INSERT INTO resource VALUES(@id, @name, @type, @path)", parameters);
-                _db.ExecuteNonQueryCommand("UPDATE customer SET imageID = @id WHERE customerID = @UID",
-                    new Dictionary<string, object> { { "@id", imageID.ToString() }, { "@UID", userID } });
-
-                Log.LogMessage(LogLevel.Debug, "profile Controller",
-                    $"UploadUserAvatar: New file path = {newFilePath}");
-
+                new AvatarStorage(_db).Upload(filename, userID, true);
                 return true;
             }
-            catch (Exception e)
+            catch (Exception exception)
             {
-                Log.LogException(e, "profile Controller - Upload User Avatar");
+                Log.LogException(exception, "profile Controller - Upload User Avatar");
                 return false;
             }
         }
-
         public bool DeleteUserAvatar(string userID)
         {
             string checkAvatarSql = "SELECT imageId FROM customer WHERE customerID = @UID";

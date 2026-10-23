@@ -1,42 +1,61 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using LMCIS.controller.Utilities;
 
 namespace LMCIS.controller
 {
-    public class feedbackController
+    public class feedbackController : IDisposable
     {
-        private readonly Database _db;
+        private readonly IDatabase _db;
+        private readonly bool _ownsDatabase;
+        private bool _disposed;
 
-        public feedbackController(Database database = null)
+        public feedbackController(IDatabase database = null)
         {
+            _ownsDatabase = database == null;
             _db = database ?? new Database();
+        }
+
+        internal feedbackController(Func<IDatabase> databaseFactory)
+        {
+            if (databaseFactory == null) throw new ArgumentNullException(nameof(databaseFactory));
+            _db = databaseFactory() ?? throw new InvalidOperationException("The database factory returned null.");
+            _ownsDatabase = true;
+        }
+
+        public void Dispose()
+        {
+            if (_disposed) return;
+            _disposed = true;
+            if (_ownsDatabase) _db.Dispose();
         }
 
         public int CountFeedback()
         {
-            //count how much feedback already in the database
-            int count = 0;
-            try
-            {
-                string sqlCmd = "SELECT COUNT(*) FROM feedback";
-                return int.Parse(_db.ExecuteDataTable(sqlCmd).Rows[0][0].ToString());
-            }
-            catch (Exception e)
-            {
-                // ignored
-            }
-
-            return count;
+            string sqlCmd = "SELECT COUNT(*) FROM feedback";
+            return Convert.ToInt32(_db.ExecuteDataTable(sqlCmd).Rows[0][0], CultureInfo.InvariantCulture);
         }
 
         public Boolean AddFeedback(string custID, string feedback, string orderID)
         {
+            if (string.IsNullOrWhiteSpace(custID) || string.IsNullOrWhiteSpace(feedback) ||
+                string.IsNullOrWhiteSpace(orderID))
+            {
+                return false;
+            }
+
+            if (!string.Equals(orderID, "N/A", StringComparison.Ordinal) &&
+                !getOrderID(custID).Contains(orderID))
+            {
+                return false;
+            }
+
             string feedbackID = FeedBackIdGenerator();
             string customerID = custID;
             string content = feedback;
-            string feedbackDate = DateTime.Now.ToString("dd/MM/yyyy"); //today date
+            DateTime feedbackDate = DateTime.Today;
 
             string sqlCmd = orderID != "N/A"
                 ? "INSERT INTO feedback (feedbackID, customerID, orderID, content, feedbackDate) VALUES (@feedbackID, @customerID, @orderID, @content, @feedbackDate)"
@@ -69,18 +88,41 @@ namespace LMCIS.controller
 
         public string FeedBackIdGenerator()
         {
-            int count = CountFeedback();
-            string feedbackID = "";
-            if (++count < 10)
+            string year = DateTime.Now.ToString("yy", CultureInfo.InvariantCulture);
+            string prefix = "FB" + year;
+            int highestSequence = HighestFeedbackSequence(prefix);
+            if (highestSequence >= 999)
             {
-                feedbackID = "FB2400" + count;
-            }
-            else
-            {
-                feedbackID = "FB240" + count;
+                throw new InvalidOperationException("The feedback ID range for this year is exhausted.");
             }
 
-            return feedbackID;
+            return prefix + (highestSequence + 1).ToString("D3", CultureInfo.InvariantCulture);
+        }
+
+        private int HighestFeedbackSequence(string feedbackPrefix)
+        {
+            string sqlCmd = "SELECT feedbackID FROM feedback WHERE feedbackID LIKE @feedbackPrefix";
+            var feedbackIds = _db.ExecuteDataTable(sqlCmd, new Dictionary<string, object>
+            {
+                { "@feedbackPrefix", feedbackPrefix + "%" }
+            });
+
+            int highestSequence = 0;
+            foreach (DataRow row in feedbackIds.Rows)
+            {
+                string feedbackId = Convert.ToString(row[0], CultureInfo.InvariantCulture);
+                if (feedbackId == null || feedbackId.Length != 7 ||
+                    !feedbackId.StartsWith(feedbackPrefix, StringComparison.Ordinal) ||
+                    !int.TryParse(feedbackId.Substring(4), NumberStyles.None, CultureInfo.InvariantCulture,
+                        out int sequence) || sequence < 1 || sequence > 999)
+                {
+                    continue;
+                }
+
+                if (sequence > highestSequence) highestSequence = sequence;
+            }
+
+            return highestSequence;
         }
 
         public List<string> getOrderID(string id) //customer id

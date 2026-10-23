@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Dynamic;
 using System.IO;
@@ -16,7 +16,7 @@ namespace LMCIS.System_page
     {
         RecoveryController recoveryController;
         Bitmap IMG;
-        bool IMGUploaded;
+        private string avatarSourcePath;
         dynamic value;
 
         public CreateCustomerAcc()
@@ -37,7 +37,7 @@ namespace LMCIS.System_page
         {
             Log.LogMessage(LogLevel.Information, "[View] Create Customer Account", $"Guest user is loaded the form.");
             IMG = null;
-            IMGUploaded = false;
+            avatarSourcePath = null;
             timer1.Enabled = true;
             lblUID.Text = "LMC" + recoveryController.getLMCID().ToString("D5");
             lblCrateDate.Text = DateTime.Now.ToString("yyyy/MM/dd");
@@ -52,7 +52,7 @@ namespace LMCIS.System_page
             if (checkInfo()) //Pass to controller and create account
             {
                 setValue(); //If passed set the value in to dynameic.
-                if (recoveryController.create(value))
+                if (recoveryController.create(value, avatarSourcePath))
                 {
                     MessageBox.Show(
                         "Create account success! Your UID is LMC" + (recoveryController.getLMCID() - 1).ToString("D5") +
@@ -102,6 +102,7 @@ namespace LMCIS.System_page
         {
             OwnedImage.Replace(picUserIMG, ref IMG, null);
             btnUploadIMG.Visible = true;
+            avatarSourcePath = null;
         }
 
         private void btnUploadIMG_Click(object sender, EventArgs e)
@@ -116,7 +117,7 @@ namespace LMCIS.System_page
                         if (new FileInfo(ofd.FileName).Length > 1000000) //File can't larger than 1MB
                         {
                             MessageBox.Show("File too large! Maximum 1MB.");
-                            IMGUploaded = false;
+                            avatarSourcePath = null;
                             Log.LogMessage(LogLevel.Warning, "[View] Create Customer Account", $"Guest user uploaded an image larger than 1MB.");
                         }
                         else
@@ -131,7 +132,7 @@ namespace LMCIS.System_page
             {
                 MessageBox.Show("Illegal operation, please retry.", "System error", MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
-                IMGUploaded = false;
+                avatarSourcePath = null;
                 Log.LogMessage(LogLevel.Critical, "[View] Create Customer Account", $"Guest user tried to upload an image, but failed.");
             }
         }
@@ -148,24 +149,19 @@ namespace LMCIS.System_page
 
         private void UploadImage(OpenFileDialog ofd)
         {
-            OwnedImage.Replace(picUserIMG, ref IMG, OwnedImage.LoadDetached(ofd.FileName));
-            btnUploadIMG.Visible = false;
-            IMGUploaded = true;
-
-            string path = Directory.GetCurrentDirectory() + "\\Upload\\";
-            if (!Directory.Exists(path))
+            Bitmap preview = OwnedImage.LoadDetached(ofd.FileName);
+            try
             {
-                Directory.CreateDirectory(path);
+                OwnedImage.Replace(picUserIMG, ref IMG, preview);
+                avatarSourcePath = ofd.FileName;
+                btnUploadIMG.Visible = false;
             }
-
-            string fileName = Path.GetFileName(ofd.FileName);
-            string newFileName = $"usr_{recoveryController.getLMCID():D5}_{fileName}";
-            string newPath = Path.Combine(path, newFileName);
-
-            File.Move(ofd.FileName, newPath);
-            recoveryController.UploadUserAvatar(newPath);
+            catch
+            {
+                preview.Dispose();
+                throw;
+            }
         }
-
         //Check the inputted data.
         private bool checkInfo()
         {
@@ -389,10 +385,7 @@ namespace LMCIS.System_page
             else
                 value.dateOfBirth = dtpDateOfBirth.Value.ToString("yyyy/MM/dd");
 
-            if (IMGUploaded)
-                value.IMG = "''";
-            else
-                value.IMG = "NULL";
+            value.IMG = DBNull.Value;
 
             value.payment = cmbPayment.SelectedItem.ToString();
             value.phone = tbPhone.Text;

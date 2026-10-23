@@ -522,6 +522,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Utilities\OwnedImage.cs" />
+    <Compile Include="Utilities\DevelopmentAccounts.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Online_Ordering_Platform\AddPartToExistingOrder.resx">
       <DependentUpon>AddPartToExistingOrder.cs</DependentUpon>
@@ -709,6 +710,10 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="App.local.config" Condition="Exists('App.local.config')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="App.local.config.example" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\home.png" />

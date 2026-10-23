@@ -11,22 +11,22 @@ From PowerShell at the repository root:
 
 The script restores packages, builds the solution, executes xUnit, and checks the generated TRX report. Test failures, failed stages, and zero discovered tests produce an error. Reports are saved in dated directories under `TestResults` by default.
 
-Ordinary controller and form tests use recording adapters and do not connect to MySQL. WinForms tests run on STA threads with bounded waits and cover offline login loading, background authentication, retry/disposal, catalog rendering, and image ownership. Logging tests use isolated application domains and temporary directories. See [performance.md](performance.md) for the data-driven scenarios and aggregate timing workflow.
+Ordinary controller and form tests use recording adapters and do not connect to MySQL. WinForms tests run on STA threads with bounded waits and cover offline login loading, background authentication, retry/disposal, catalog rendering, and image ownership. Configuration tests supply settings and environment readers directly; they do not mutate process environment variables. Developer-login and feedback tests cover configuration gating, authenticated customer identity, order ownership, and database ownership. Logging tests use isolated application domains and temporary directories. See [performance.md](performance.md) for the data-driven scenarios and aggregate timing workflow.
 
 ## Database integration tests
 
-Database integration tests are skipped unless `WAREHOUSE_TEST_CONNECTION_STRING` is set. They cover adapter commit/rollback and command paths, nested-transaction rejection, simultaneous shipping requests, simultaneous order additions, replayed restocks, rollback after injected shipping/restock failures, and the joined catalog query.
+Database integration tests are skipped unless `WAREHOUSE_TEST_CONNECTION_STRING` is set. They cover adapter commit/rollback and command paths, nested-transaction rejection, simultaneous shipping requests, simultaneous order additions, replayed restocks, rollback after injected shipping/restock failures, and the joined catalog query. Avatar tests verify generated resource IDs, customer assignment, and copied-file cleanup after rollback. Registration tests check committed rows from another connection and inject account/address failures, with and without an avatar. Feedback allocation is checked against a sequence containing gaps.
 
-Start a disposable MySQL/MariaDB development instance. For the existing Compose setup, run this from a WSL shell at the repository root, keeping the WSL session open while the Windows tests run:
+Start a disposable MySQL/MariaDB development instance. See [configuration.md](configuration.md) to create `docker/.env` with your own password. For the existing Compose setup, run this from a WSL shell at the repository root, keeping the WSL session open while the Windows tests run:
 
 ```bash
-docker compose -f docker/Docker-compose.yml up -d
+docker compose --env-file docker/.env -f docker/Docker-compose.yml up -d
 ```
 
-Set the connection string in the Windows PowerShell session running the tests. This example uses the Compose development defaults; adjust the port and credentials for your instance:
+Set the connection string in the Windows PowerShell session running the tests. Supply the password chosen in `docker/.env`; adjust the port and account for your instance:
 
 ```powershell
-$env:WAREHOUSE_TEST_CONNECTION_STRING = 'Server=127.0.0.1;Port=3306;User ID=root;Password=rootpassword;SslMode=None'
+$env:WAREHOUSE_TEST_CONNECTION_STRING = 'Server=127.0.0.1;Port=3306;User ID=root;Password=YOUR_PASSWORD;SslMode=None'
 try {
     .\scripts\test.ps1 -Configuration Release
 } finally {
@@ -34,11 +34,15 @@ try {
 }
 ```
 
-The supplied account needs privileges to create/drop databases and create triggers. Each test creates an isolated schema named `warehouse_test_<guid>` or `catalog_test_<guid>`, then removes it. The database named in the connection string is never selected or modified. The test fixtures impose short connection/command timeouts and disable pooling so their connections close before schema cleanup.
+The supplied account needs privileges to create/drop databases and create triggers. Each test creates an isolated schema named `warehouse_test_<guid>`, `catalog_test_<guid>`, or `warehouse_registration_<guid>`, then removes it. The database named in the connection string is never selected or modified. The test fixtures impose short connection/command timeouts and disable pooling so their connections close before schema cleanup.
 
 The inventory fixture includes the columns and keys used by the tested operations; it does not replace validation of the complete seed, schema relationships, or interactive application workflows.
 
 ## Verified results
+
+On 2026-10-23, the hardcoding and repeated-logic refinement restored and built Debug and Release, then passed all 135 tests in each configuration with no skips. Sixteen tests in each run used live MariaDB in WSL Docker. Registration/avatar rollback, borrowed database lifetimes, API-key placeholder rejection, and sparse feedback IDs have regression coverage. Compose configuration validation covered a missing-password failure, matching service credentials, custom ports, and localhost binding without restarting the existing database. The optional local configuration file was checked through an actual build and .NET configuration read, both present and absent. The wiki build generated 20 pages. The verified Release app was launched with per-process database settings; Windows UI Automation confirmed its login window, enabled login control, user-ID label, and responsiveness.
+
+Feedback IDs use the highest valid current-year suffix, preserving the seven-character schema and rejecting exhaustion. Simultaneous feedback submissions can still select the same next ID. Customer registration retains the legacy count-based ID lookup, which can collide after deletion or during concurrent registration; failed transactions leave no partial account. These allocators need a separate schema-backed concurrency design. Existing profile-avatar removal behavior and full interactive workflows were not changed or exhaustively tested by this refinement.
 
 On 2026-10-23, the performance refinement restored and built both Debug and Release, then passed all 81 tests in each configuration with no skipped tests. Nine tests in each run exercised live MariaDB using Docker in WSL, including the new catalog join. The performance-summary script was also checked with single/zero-valued measurements, multiple row-count groups, percentile examples, and an empty input; its normal path ran under Windows PowerShell 5.1 as well as PowerShell 7.
 

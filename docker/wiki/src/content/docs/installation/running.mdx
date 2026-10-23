@@ -14,7 +14,7 @@ Use this page after setup, API key, database, and config are complete.
 1. Start Docker services from repository root:
 
 ```bash
-docker compose -f docker/Docker-compose.yml up --build
+docker compose --env-file docker/.env -f docker/Docker-compose.yml up --build
 ```
 
 2. Confirm container health in Docker Desktop or compose logs.

@@ -17,7 +17,7 @@ Use this page when setup or runtime checks fail and you need direct verification
 4. Rebuild services after config or bootstrap changes:
 
 ```bash
-docker compose -f docker/Docker-compose.yml up --build
+docker compose --env-file docker/.env -f docker/Docker-compose.yml up --build
 ```
 
 5. Re-test service endpoints from [Services](/installation/services/).

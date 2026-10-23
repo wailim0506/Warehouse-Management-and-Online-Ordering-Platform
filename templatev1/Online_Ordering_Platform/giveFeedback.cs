@@ -10,7 +10,6 @@ using LMCIS.Properties;
 using LMCIS.Stock_Manag;
 using LMCIS.System_page;
 using LMCIS.User_Manag;
-using LMCIS.Properties;
 
 namespace LMCIS.Online_Ordering_Platform
 {
@@ -19,23 +18,43 @@ namespace LMCIS.Online_Ordering_Platform
         private string uName, UID;
         AccountController accountController;
         UIController UIController;
+        private feedbackController feedbackRepository;
+        private Func<feedbackController> feedbackRepositoryFactory;
+        private bool ownsFeedbackRepository = true;
 
-        public giveFeedback()
-        {
-            InitializeComponent();
-        }
+        public giveFeedback() : this(null, null, (feedbackController)null) { }
 
         public giveFeedback(AccountController accountController, UIController UIController)
+            : this(accountController, UIController, (feedbackController)null)
+        {
+        }
+
+        public giveFeedback(AccountController accountController, UIController UIController,
+            feedbackController feedbackRepository)
         {
             InitializeComponent();
             this.accountController = accountController;
             this.UIController = UIController;
-            UID = accountController.GetUid();
+            this.feedbackRepository = feedbackRepository;
+            ownsFeedbackRepository = feedbackRepository == null;
+            UID = accountController?.GetUid();
             lblUid.Text = $"Uid: {UID}";
             palSelect1.Visible =
                 palSelect2.Visible = palSelect3.Visible = palSelect4.Visible = palSelect5.Visible = false;
-            hideButton();
-            setIndicator(UIController.getIndicator("Give Feedback"));
+            if (UIController != null)
+            {
+                hideButton();
+                setIndicator(UIController.getIndicator("Give Feedback"));
+            }
+            Disposed += DisposeOwnedFeedbackRepository;
+        }
+
+        internal giveFeedback(AccountController accountController, UIController UIController,
+            Func<feedbackController> feedbackRepositoryFactory)
+            : this(accountController, UIController, (feedbackController)null)
+        {
+            this.feedbackRepositoryFactory = feedbackRepositoryFactory ??
+                                             throw new ArgumentNullException(nameof(feedbackRepositoryFactory));
         }
 
         private void btnSend_Click(object sender, EventArgs e)
@@ -55,10 +74,7 @@ namespace LMCIS.Online_Ordering_Platform
             }
             else
             {
-                feedbackController
-                    controller = new feedbackController(); //create controller object
-                Boolean addFeedback = controller.AddFeedback("LMC00001", feedback, orderID);
-                if (addFeedback)
+                if (SubmitFeedback())
                 {
                     tbFB.Text = "";
                     lblWordCount.Text = "Word Count: 0";
@@ -66,6 +82,31 @@ namespace LMCIS.Online_Ordering_Platform
                     MessageBox.Show("Feedback Sent.\nThank you for your feedback.");
                 }
             }
+        }
+
+        internal bool SubmitFeedback()
+        {
+            string customerId = accountController?.GetUid();
+            if (accountController == null || !accountController.IsLogin ||
+                string.IsNullOrWhiteSpace(customerId) ||
+                !customerId.StartsWith("LMC", StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            return FeedbackRepository.AddFeedback(customerId, tbFB.Text, cmbOrder.Text);
+        }
+
+        private feedbackController FeedbackRepository =>
+            feedbackRepository ?? (feedbackRepository = feedbackRepositoryFactory == null
+                ? new feedbackController()
+                : feedbackRepositoryFactory());
+
+        private void DisposeOwnedFeedbackRepository(object sender, EventArgs e)
+        {
+            if (!ownsFeedbackRepository || feedbackRepository == null) return;
+            feedbackRepository.Dispose();
+            feedbackRepository = null;
         }
 
         private void btnClear_Click(object sender, EventArgs e)
@@ -116,16 +157,25 @@ namespace LMCIS.Online_Ordering_Platform
         {
             timer1.Enabled = true; //timer
             //lblUid.Text = $"Uid: {accountController.getUID()}";  //not linked yet
-            LoadComboBox();
-            cmbOrder.SelectedIndex = 0;
+            if (accountController != null && accountController.IsLogin &&
+                !string.IsNullOrWhiteSpace(UID) && UID.StartsWith("LMC", StringComparison.Ordinal))
+            {
+                LoadComboBox();
+                cmbOrder.SelectedIndex = 0;
+            }
         }
 
         private void LoadComboBox()
         {
+            if (accountController == null || !accountController.IsLogin ||
+                string.IsNullOrWhiteSpace(UID) || !UID.StartsWith("LMC", StringComparison.Ordinal))
+            {
+                return;
+            }
+
             List<string> order = new List<string> { "N/A" };
 
-            feedbackController controller = new feedbackController(); //create controller object
-            List<string> d = controller.getOrderID(UID);
+            List<string> d = FeedbackRepository.getOrderID(UID);
 
             foreach (string x in d)
             {

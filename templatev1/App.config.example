@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
     <configSections>
-        <sectionGroup name="userSettings"
-                      type="System.Configuration.UserSettingsGroup, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-            <section name="LMCIS.Properties.Settings"
-                     type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
-                     allowExeDefinition="MachineToLocalUser" requirePermission="false"/>
+        <sectionGroup name="userSettings" type="System.Configuration.UserSettingsGroup, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+            <section name="LMCIS.Properties.Settings" type="System.Configuration.ClientSettingsSection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" allowExeDefinition="MachineToLocalUser" requirePermission="false" />
         </sectionGroup>
     </configSections>
     <startup>
-        <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.2"/>
+        <supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.2" />
     </startup>
     <userSettings>
         <LMCIS.Properties.Settings>
             <setting name="Usesrname" serializeAs="String">
-                <value/>
+                <value />
             </setting>
             <setting name="Password" serializeAs="String">
-                <value/>
+                <value />
             </setting>
             <setting name="bgColor" serializeAs="String">
                 <value>Control</value>
@@ -54,38 +51,32 @@
     <runtime>
         <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
             <dependentAssembly>
-                <assemblyIdentity name="System.Memory" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral"/>
-                <bindingRedirect oldVersion="0.0.0.0-4.0.1.2" newVersion="4.0.1.2"/>
+                <assemblyIdentity name="System.Memory" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+                <bindingRedirect oldVersion="0.0.0.0-4.0.1.2" newVersion="4.0.1.2" />
             </dependentAssembly>
             <dependentAssembly>
-                <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a"
-                                  culture="neutral"/>
-                <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0"/>
+                <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="b03f5f7f11d50a3a" culture="neutral" />
+                <bindingRedirect oldVersion="0.0.0.0-6.0.0.0" newVersion="6.0.0.0" />
             </dependentAssembly>
             <dependentAssembly>
-                <assemblyIdentity name="Microsoft.Extensions.Logging.Abstractions" publicKeyToken="adb9793829ddae60"
-                                  culture="neutral"/>
-                <bindingRedirect oldVersion="0.0.0.0-8.0.0.0" newVersion="8.0.0.0"/>
+                <assemblyIdentity name="Microsoft.Extensions.Logging.Abstractions" publicKeyToken="adb9793829ddae60" culture="neutral" />
+                <bindingRedirect oldVersion="0.0.0.0-8.0.0.0" newVersion="8.0.0.0" />
             </dependentAssembly>
             <dependentAssembly>
-                <assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="cc7b13ffcd2ddd51"
-                                  culture="neutral"/>
-                <bindingRedirect oldVersion="0.0.0.0-8.0.0.0" newVersion="8.0.0.0"/>
+                <assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="cc7b13ffcd2ddd51" culture="neutral" />
+                <bindingRedirect oldVersion="0.0.0.0-8.0.0.0" newVersion="8.0.0.0" />
             </dependentAssembly>
         </assemblyBinding>
     </runtime>
-    <appSettings>
-        <add key="DevMode" value="True"/>
-        <!-- <add key="DevMode" value="False"/> -->
-        <add key="GoogleMapsApiKey" value="AIzaSyCvDbMpDYOev7-eygdiIP0e9xG-gPV18H8"/>
-        <add key="ConnectionString1"
-             value="server=localhost;port=3306;user id=root; password=;database=itp4915m_se1d_group4;charset=utf8;ConnectionTimeout=30"/>
-        <add key="ConnectionString2"
-             value="server=localhost;port=3306;user id=root; password=rootpassword;database=itp4915m_se1d_group4;charset=utf8;ConnectionTimeout=30"/>
+    <appSettings file="App.local.config">
+        <!-- Override locally or with WAREHOUSE_* environment variables. -->
+        <add key="DevMode" value="False" />
+        <add key="GoogleMapsApiKey" value="" />
+        <add key="DataBaseMode" value="Hybrid" />
+        <add key="ConnectionString1" value="" />
+        <add key="UploadDirectory" value="" />
     </appSettings>
     <connectionStrings>
-        <add name="LMCIS.Properties.Settings.itp4915m_se1d_group4ConnectionString"
-             connectionString="Dsn=localhost;charset=utf8;database=itp4915m_se1d_group4;db=itp4915m_se1d_group4;no_schema=1;password=report;port=3306;pwd=report;server=127.0.0.1;uid=report;user=report"
-             providerName="System.Data.Odbc"/>
+        <add name="LMCIS.Properties.Settings.itp4915m_se1d_group4ConnectionString" connectionString="" providerName="System.Data.Odbc" />
     </connectionStrings>
 </configuration>

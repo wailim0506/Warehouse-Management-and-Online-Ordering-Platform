@@ -13,7 +13,7 @@ services:
   db-master:
     image: mariadb:10.5
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: ${WAREHOUSE_DB_PASSWORD:?Set WAREHOUSE_DB_PASSWORD}
       MYSQL_DATABASE: itp4915m_se1d_group4
     ports:
       - "3306:3306"
@@ -23,14 +23,14 @@ services:
   db-slave1:
     image: mariadb:10.5
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: ${WAREHOUSE_DB_PASSWORD:?Set WAREHOUSE_DB_PASSWORD}
     ports:
       - "3307:3306"
 
   db-slave2:
     image: mariadb:10.5
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: ${WAREHOUSE_DB_PASSWORD:?Set WAREHOUSE_DB_PASSWORD}
     ports:
       - "3308:3306"
 
