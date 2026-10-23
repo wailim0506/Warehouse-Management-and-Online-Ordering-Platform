@@ -2,6 +2,7 @@ using System;
 using System.Collections.Specialized;
 using LMCIS.controller.Utilities;
 using Xunit;
+using Microsoft.Extensions.Logging;
 
 namespace TestController
 {
@@ -83,6 +84,32 @@ namespace TestController
                 _ => null, @"C:\warehouse"));
             Assert.Equal(@"C:\warehouse\Upload", Configuration.GetUploadDirectory(new NameValueCollection(),
                 _ => null, @"C:\warehouse"));
+        }
+
+        [Fact]
+        public void ConsoleFlagUsesExplicitEnvironmentOverrideAndDefaultsToHidden()
+        {
+            var enabled = Settings("ShowConsole", "true");
+            Assert.True(Configuration.GetShowConsole(enabled, _ => null));
+            Assert.True(Configuration.GetShowConsole(new NameValueCollection(),
+                name => name == "WAREHOUSE_SHOW_CONSOLE" ? "true" : null));
+            Assert.False(Configuration.GetShowConsole(enabled,
+                name => name == "WAREHOUSE_SHOW_CONSOLE" ? "false" : null));
+            Assert.False(Configuration.GetShowConsole(enabled,
+                name => name == "WAREHOUSE_SHOW_CONSOLE" ? "invalid" : null));
+            Assert.False(Configuration.GetShowConsole(new NameValueCollection(), _ => null));
+        }
+
+        [Fact]
+        public void LogLevelSupportsEnvironmentOverrideAndRejectsInvalidNumericLevels()
+        {
+            var configured = Settings("LogMinimumLevel", "Warning");
+            Assert.Equal(LogLevel.Warning, Configuration.GetLogMinimumLevel(configured, _ => null));
+            Assert.Equal(LogLevel.Debug, Configuration.GetLogMinimumLevel(configured,
+                name => name == "WAREHOUSE_LOG_LEVEL" ? "debug" : null));
+            Assert.Equal(LogLevel.Information, Configuration.GetLogMinimumLevel(configured,
+                name => name == "WAREHOUSE_LOG_LEVEL" ? "99" : null));
+            Assert.Equal(LogLevel.Information, Configuration.GetLogMinimumLevel(new NameValueCollection(), _ => null));
         }
 
         private static NameValueCollection Settings(params string[] keyValues)

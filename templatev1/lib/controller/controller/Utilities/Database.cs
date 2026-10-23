@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 using MySql.Data.MySqlClient;
 
@@ -103,40 +104,48 @@ namespace LMCIS.controller.Utilities
 
         public object ExecuteScalarCommand(string sqlQuery, Dictionary<string, object> queryParameters)
         {
-            return ExecuteCommand(sqlQuery, queryParameters, command => command.ExecuteScalar());
+            return ExecuteCommandCore("ExecuteScalarCommand", sqlQuery, queryParameters,
+                command => command.ExecuteScalar());
         }
 
         // Execute a non-query command and return the number of affected rows
         public virtual void ExecuteNonQueryCommand(string sqlQuery, Dictionary<string, object> queryParameters)
         {
-            Log.LogMessage(LogLevel.Debug, "Database",
-                $"ExecuteNonQueryCommand : {sqlQuery + queryParameters}");
-            ExecuteCommand(sqlQuery, queryParameters, command => command.ExecuteNonQuery());
+            ExecuteCommandCore("ExecuteNonQueryCommand", sqlQuery, queryParameters,
+                command => command.ExecuteNonQuery());
         }
 
         public MySqlDataReader ExecuteReaderCommand(string sqlQuery, Dictionary<string, object> queryParameters)
         {
-            Log.LogMessage(LogLevel.Debug, "Database",
-                $"ExecuteReaderCommand : {sqlQuery + queryParameters}");
-            return (MySqlDataReader)ExecuteCommand(sqlQuery, queryParameters, command => command.ExecuteReader());
+            return (MySqlDataReader)ExecuteCommandCore("ExecuteReaderCommand", sqlQuery, queryParameters,
+                command => command.ExecuteReader());
         }
 
         public object ExecuteCommand(string sqlQuery, Dictionary<string, object> queryParameters,
             Func<MySqlCommand, object> execute)
         {
             if (execute == null) throw new ArgumentNullException(nameof(execute));
-            using (var command = CreateCommand(sqlQuery, queryParameters))
+            return ExecuteCommandCore("ExecuteCommand", sqlQuery, queryParameters, execute);
+        }
+
+        private object ExecuteCommandCore(string operation, string sqlQuery,
+            Dictionary<string, object> queryParameters, Func<MySqlCommand, object> execute)
+        {
+            return ExecuteWithDiagnostics(operation, () =>
             {
-                try
+                using (var command = CreateCommand(sqlQuery, queryParameters))
                 {
-                    return execute(command);
+                    try
+                    {
+                        return execute(command);
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.LogException(ex, "Database");
+                        throw new InvalidOperationException("Database command failed.", ex);
+                    }
                 }
-                catch (Exception ex)
-                {
-                    Log.LogException(ex, "Database");
-                    throw new InvalidOperationException("Database command failed.", ex);
-                }
-            }
+            });
         }
 
         public MySqlCommand CreateCommand(string query, Dictionary<string, object> parameters)
@@ -152,22 +161,25 @@ namespace LMCIS.controller.Utilities
                 }
             }
 
-            Log.LogMessage(LogLevel.Debug, "Database", $"CreateCommand : {command.CommandText}");
             return command;
         }
 
         public void ExecuteNonQuery(MySqlCommand command)
         {
-            if (command == null) throw new ArgumentNullException(nameof(command));
-            if (command.Connection != _connection)
-                throw new ArgumentException("The command must use this database connection.", nameof(command));
-            command.Transaction = _transaction;
-            command.ExecuteNonQuery();
+            ExecuteWithDiagnostics("ExecuteNonQuery", () =>
+            {
+                if (command == null) throw new ArgumentNullException(nameof(command));
+                if (command.Connection != _connection)
+                    throw new ArgumentException("The command must use this database connection.", nameof(command));
+                command.Transaction = _transaction;
+                command.ExecuteNonQuery();
+                return true;
+            });
         }
 
         public virtual DataTable ExecuteDataTable(string sqlQuery, Dictionary<string, object> queryParameters)
         {
-            return (DataTable)ExecuteCommand(sqlQuery, queryParameters, command =>
+            return (DataTable)ExecuteCommandCore("ExecuteDataTable", sqlQuery, queryParameters, command =>
             {
                 using (var reader = command.ExecuteReader())
                 {
@@ -186,20 +198,38 @@ namespace LMCIS.controller.Utilities
         // Execute a scalar command and return the result
         public object ExecuteScalar(string sqlCmd)
         {
-            using (var command = CreateCommand(sqlCmd, null))
+            return ExecuteWithDiagnostics("ExecuteScalar", () =>
             {
-                Log.LogMessage(LogLevel.Debug, "Database", $"ExecuteScalar : {sqlCmd}");
-                return command.ExecuteScalar();
-            }
+                using (var command = CreateCommand(sqlCmd, null)) return command.ExecuteScalar();
+            });
         }
 
         // Execute a scalar command and return the result as a string
         public string ExecuteScalarCommand(string sqlQuery)
         {
-            using (var command = CreateCommand(sqlQuery, null))
+            return ExecuteWithDiagnostics("ExecuteScalarCommand", () =>
             {
-                Log.LogMessage(LogLevel.Debug, "Database", $"ExecuteScalarCommand : {sqlQuery}");
-                return command.ExecuteScalar().ToString();
+                using (var command = CreateCommand(sqlQuery, null)) return command.ExecuteScalar().ToString();
+            });
+        }
+
+        private static T ExecuteWithDiagnostics<T>(string operation, Func<T> action)
+        {
+            var stopwatch = Stopwatch.StartNew();
+            try
+            {
+                var result = action();
+                stopwatch.Stop();
+                Log.LogMessage(LogLevel.Debug, "Database",
+                    $"Database operation={operation} status=success elapsedMs={stopwatch.ElapsedMilliseconds}");
+                return result;
+            }
+            catch
+            {
+                stopwatch.Stop();
+                Log.LogMessage(LogLevel.Debug, "Database",
+                    $"Database operation={operation} status=failure elapsedMs={stopwatch.ElapsedMilliseconds}");
+                throw;
             }
         }
     }

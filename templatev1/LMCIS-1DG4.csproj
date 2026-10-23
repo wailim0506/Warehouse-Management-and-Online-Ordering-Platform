@@ -210,6 +210,7 @@
     <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
     </Reference>
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -523,6 +524,9 @@
     <Compile Include="Program.cs" />
     <Compile Include="Utilities\OwnedImage.cs" />
     <Compile Include="Utilities\DevelopmentAccounts.cs" />
+    <Compile Include="Utilities\DevelopmentAccountStore.cs" />
+    <Compile Include="Utilities\DevelopmentAccountsPanel.cs" />
+    <Compile Include="Utilities\WinFormsDiagnostics.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Online_Ordering_Platform\AddPartToExistingOrder.resx">
       <DependentUpon>AddPartToExistingOrder.cs</DependentUpon>

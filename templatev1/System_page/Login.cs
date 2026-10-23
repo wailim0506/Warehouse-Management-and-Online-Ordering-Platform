@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Drawing;
 using System.Diagnostics;
-using ConfigurationManager = System.Configuration.ConfigurationManager;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -26,6 +26,31 @@ namespace LMCIS.System_page
         private Task<bool> loginTask;
         private bool loginPending;
         private bool closed;
+        private bool assigningDevelopmentCredentials;
+        private bool developmentPasswordUnmodified;
+        private readonly Func<bool> developmentMode = Configuration.IsDevMode;
+        private readonly Func<string, DevelopmentLogin> developmentLogin = role =>
+            DevelopmentAccountStore.Default.Get(role, Configuration.IsDevMode());
+        private readonly Action<string> configureDevelopmentLogin;
+        private readonly Action<string, string> persistRememberedCredentials;
+        private Dictionary<string, Button> developmentButtons;
+        private readonly Dictionary<string, string> developmentButtonLabels = new Dictionary<string, string>();
+        private ToolTip developmentTooltips;
+
+        internal Login(Func<bool> developmentMode, Func<string, DevelopmentLogin> developmentLogin,
+            Action<string> configureDevelopmentLogin)
+            : this(developmentMode, developmentLogin, configureDevelopmentLogin, null)
+        {
+        }
+
+        internal Login(Func<bool> developmentMode, Func<string, DevelopmentLogin> developmentLogin,
+            Action<string> configureDevelopmentLogin, Action<string, string> persistRememberedCredentials) : this()
+        {
+            this.developmentMode = developmentMode ?? throw new ArgumentNullException(nameof(developmentMode));
+            this.developmentLogin = developmentLogin ?? throw new ArgumentNullException(nameof(developmentLogin));
+            this.configureDevelopmentLogin = configureDevelopmentLogin;
+            this.persistRememberedCredentials = persistRememberedCredentials ?? SaveRememberedCredentials;
+        }
 
         public Login() : this(null, null, () => new Database())
         {
@@ -46,6 +71,11 @@ namespace LMCIS.System_page
                 throw new ArgumentException("Both authentication controllers must be supplied together.");
             this.createDatabase = createDatabase ?? throw new ArgumentNullException(nameof(createDatabase));
             InitializeComponent();
+            persistRememberedCredentials = SaveRememberedCredentials;
+            tbPassword.TextChanged += (sender, args) =>
+            {
+                if (!assigningDevelopmentCredentials) developmentPasswordUnmodified = false;
+            };
             this.accountController = accountController;
             UIController = uiController;
             Disposed += (sender, args) => ReleaseDatabaseAfterLogin();
@@ -58,9 +88,8 @@ namespace LMCIS.System_page
             timer1.Enabled = true;
             tbPassword.PasswordChar = '*';
             rememberMe();
-            grpDevTools.Visible = Configuration.IsDevMode();
             ConfigureDevelopmentShortcuts();
-            if (Configuration.IsDevMode())
+            if (developmentMode())
                 Log.LogMessage(LogLevel.Information, "[View] Login", "Development mode is enabled.");
             Log.LogMessage(LogLevel.Information, "[View] Login", "Guest user is Loaded the login page.");
         }
@@ -101,6 +130,7 @@ namespace LMCIS.System_page
 
                 if (!authenticated)
                 {
+                    Log.LogMessage(LogLevel.Warning, "Authentication", "Sign-in was rejected.");
                     tbPassword.Clear();
                     lblPasswordMsg.Text = "Invalid username or password.";
                     tbUsername.Select();
@@ -108,6 +138,7 @@ namespace LMCIS.System_page
                 }
 
                 IsLogin = true;
+                Log.LogMessage(LogLevel.Information, "Authentication", "Sign-in succeeded.");
                 rememberMe();
                 Log.LogMessage(LogLevel.Information, "[View] Login", "Guest user is logging in.");
                 using (var home = new Home(accountController, UIController))
@@ -194,11 +225,10 @@ namespace LMCIS.System_page
         {
             if (IsLogin)
             {
+                if (developmentPasswordUnmodified) return;
                 if (chkRememberMe.Checked == true) //Store to local
                 {
-                    LMCIS.Properties.Settings.Default.Usesrname = tbUsername.Text;
-                    LMCIS.Properties.Settings.Default.Password = tbPassword.Text;
-                    LMCIS.Properties.Settings.Default.Save();
+                    persistRememberedCredentials(tbUsername.Text, tbPassword.Text);
                 }
                 else
                     LMCIS.Properties.Settings.Default.Reset(); //Clean local data
@@ -213,6 +243,13 @@ namespace LMCIS.System_page
                     btnLogin.Select();
                 }
             }
+        }
+
+        private static void SaveRememberedCredentials(string username, string password)
+        {
+            LMCIS.Properties.Settings.Default.Usesrname = username;
+            LMCIS.Properties.Settings.Default.Password = password;
+            LMCIS.Properties.Settings.Default.Save();
         }
 
         //Forget password.
@@ -306,15 +343,9 @@ namespace LMCIS.System_page
 
         private void btnText7_Click(object sender, EventArgs e)
         {
-            if (!Configuration.IsDevMode()) return;
-            Log.LogMessage(LogLevel.Information, "[View] Login", "Developer tool is loaded.");
-            //Redirect to test tools
-            Form DevTool = new DevTool();
-            //Swap the current form to another.
-            DevTool.StartPosition = FormStartPosition.Manual;
-            DevTool.Location = new Point(100, 100);
-            DevTool.Size = Size;
-            DevTool.ShowDialog();
+            if (!developmentMode() || loginPending) return;
+            OpenDevelopmentTools(null);
+            ConfigureDevelopmentShortcuts();
         }
         
 
@@ -325,32 +356,76 @@ namespace LMCIS.System_page
 
         private void ConfigureDevelopmentShortcuts()
         {
-            btnTest1.Enabled = HasDevelopmentLogin("Customer");
-            button1.Enabled = HasDevelopmentLogin("LmCustomer");
-            btnTest2.Enabled = HasDevelopmentLogin("SalesManager");
-            btnTest3.Enabled = HasDevelopmentLogin("OrderClerk");
-            btnTest4.Enabled = HasDevelopmentLogin("Storeman");
-            btnTest5.Enabled = HasDevelopmentLogin("DepartmentManager");
-            btnTest6.Enabled = HasDevelopmentLogin("Delivery");
-            button2.Enabled = HasDevelopmentLogin("GoodsInward");
+            if (developmentButtons == null)
+            {
+                developmentButtons = new Dictionary<string, Button>
+                {
+                    ["Customer"] = btnTest1, ["LmCustomer"] = button1,
+                    ["SalesManager"] = btnTest2, ["OrderClerk"] = btnTest3,
+                    ["Storeman"] = btnTest4, ["DepartmentManager"] = btnTest5,
+                    ["Delivery"] = btnTest6, ["GoodsInward"] = button2
+                };
+                developmentTooltips = new ToolTip();
+                Disposed += (sender, args) => developmentTooltips.Dispose();
+                foreach (var item in developmentButtons) developmentButtonLabels[item.Key] = item.Value.Text;
+            }
+
+            bool enabled = developmentMode();
+            grpDevTools.Visible = enabled;
+            grpDevTools.Enabled = enabled && !loginPending;
+            foreach (var item in developmentButtons)
+            {
+                bool configured = enabled && ReadDevelopmentLogin(item.Key) != null;
+                item.Value.Enabled = enabled;
+                item.Value.AutoEllipsis = true;
+                item.Value.Text = developmentButtonLabels[item.Key] + (enabled && !configured ? " (set up)" : "");
+                developmentTooltips.SetToolTip(item.Value, configured
+                    ? "Fill the saved local account credentials. Sign in normally to authenticate."
+                    : "Set up a local account shortcut in Developer Tools.");
+            }
         }
 
-        private bool HasDevelopmentLogin(string role)
+        private DevelopmentLogin ReadDevelopmentLogin(string role)
         {
-            DevelopmentLogin login;
-            return DevelopmentAccounts.TryGetLogin(ConfigurationManager.AppSettings, role,
-                Configuration.IsDevMode(), out login);
+            try { return developmentLogin(role); }
+            catch (Exception error)
+            {
+                Log.LogException(error, "Development shortcuts");
+                return null;
+            }
         }
 
         private void SetDevelopmentLogin(string role)
         {
-            DevelopmentLogin login;
-            if (!DevelopmentAccounts.TryGetLogin(ConfigurationManager.AppSettings, role,
-                    Configuration.IsDevMode(), out login))
-                return;
+            if (!developmentMode() || loginPending) return;
+            var login = ReadDevelopmentLogin(role);
+            if (login == null)
+            {
+                if (configureDevelopmentLogin != null) configureDevelopmentLogin(role);
+                else OpenDevelopmentTools(role);
+                login = ReadDevelopmentLogin(role);
+                ConfigureDevelopmentShortcuts();
+            }
+            if (login == null) return;
 
-            tbUsername.Text = login.UserId;
-            tbPassword.Text = login.Password;
+            assigningDevelopmentCredentials = true;
+            try
+            {
+                tbUsername.Text = login.UserId;
+                tbPassword.Text = login.Password;
+            }
+            finally
+            {
+                assigningDevelopmentCredentials = false;
+            }
+            developmentPasswordUnmodified = true;
+            btnLogin.Select();
+        }
+
+        private void OpenDevelopmentTools(string role)
+        {
+            Log.LogMessage(LogLevel.Information, "Navigation", "Developer Tools opened.");
+            using (var tools = new DevTool(role)) tools.ShowDialog(this);
         }
     }
 }

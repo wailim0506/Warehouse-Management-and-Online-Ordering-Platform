@@ -7,9 +7,11 @@ The committed configuration contains no database password, API key, or demo logi
 | Application database | `WAREHOUSE_CONNECTION_STRING` | `ConnectionString1`, `ConnectionString2`, etc. | Unconfigured |
 | Google Maps | `WAREHOUSE_GOOGLE_MAPS_API_KEY` | `GoogleMapsApiKey` | Unconfigured; needed for maps |
 | Developer tools | `WAREHOUSE_DEV_MODE` | `DevMode` | `false` |
+| Developer console | `WAREHOUSE_SHOW_CONSOLE` | `ShowConsole` | `false` |
+| Minimum log level | `WAREHOUSE_LOG_LEVEL` | `LogMinimumLevel` | `Information` |
 | Avatar files | `WAREHOUSE_UPLOAD_DIRECTORY` | `UploadDirectory` | `Upload` under the working directory |
 
-A nonblank environment value takes precedence over local settings. An explicit database environment value is the only connection candidate; a failure does not silently connect to a different database. Otherwise, nonblank legacy `ConnectionString*` settings are tried in configuration order. Blank database, API-key, and upload-path environment values fall back to settings. Any explicit invalid developer-mode override, including a blank value, disables developer tools.
+A nonblank environment value takes precedence over local settings. An explicit database environment value is the only connection candidate; a failure does not silently connect to a different database. Otherwise, nonblank legacy `ConnectionString*` settings are tried in configuration order. Blank database, API-key, and upload-path environment values fall back to settings. Any explicit invalid developer-mode or console override, including a blank value, disables that option. An invalid log-level override uses `Information`.
 
 Set a database connection string using your instance's host, port, account, password, and schema. For the supplied seed, the schema is `itp4915m_se1d_group4`. For example, in the PowerShell session that launches the app:
 
@@ -20,7 +22,9 @@ $env:WAREHOUSE_CONNECTION_STRING = 'Server=127.0.0.1;Port=3306;User ID=YOUR_USER
 
 Relative upload directories resolve against the working directory. Set an absolute directory when launching from different locations. Existing database resource rows retain their stored paths; changing the setting does not migrate old files.
 
-Developer shortcuts require both developer mode and a configured `DemoLogin.<Role>.UserId` / `DemoLogin.<Role>.Password` pair. Roles are `Customer`, `LmCustomer`, `SalesManager`, `OrderClerk`, `Storeman`, `DepartmentManager`, `Delivery`, and `GoodsInward`. Missing pairs disable their buttons. Shortcuts still authenticate through the normal login path. The optional developer password reset uses the account and password entered in the tool; no bulk account reset is shipped.
+The login screen offers a role button marked “(set up)” when that role has no shortcut yet. Select it to enter a user ID and password, then save or clear the shortcut. Saved credentials are protected with Windows DPAPI for the current Windows user and stored at `%LOCALAPPDATA%\LMCIS\Development\accounts.dat`. A shortcut saved on one Windows account is not shared with another. The app also accepts existing `DemoLogin.<Role>.UserId` / `DemoLogin.<Role>.Password` appSettings pairs as a fallback when no local shortcut exists. Supported roles are `Customer`, `LmCustomer`, `SalesManager`, `OrderClerk`, `Storeman`, `DepartmentManager`, `Delivery`, and `GoodsInward`. Quick login always uses the normal authentication path.
+
+Developer tools require `DevMode` (or `WAREHOUSE_DEV_MODE`) to be enabled. They include a database connectivity check that runs `SELECT 1`, a recent-log view with a text filter, and a show/hide console checkbox. `ShowConsole` defaults to `false`, and `LogMinimumLevel` defaults to `Information`; set `WAREHOUSE_SHOW_CONSOLE` or `WAREHOUSE_LOG_LEVEL` to override those settings for the process. Valid log levels are `Trace`, `Debug`, `Information`, `Warning`, `Error`, `Critical`, and `None`. Changing the minimum level affects new entries; the Contains field filters the recent entries already recorded. The optional developer password reset uses the account and password entered in the tool; no bulk account reset is shipped.
 
 The legacy typed ODBC report adapters read the named `LMCIS.Properties.Settings.itp4915m_se1d_group4ConnectionString` entry in `LMCIS.exe.config`. Its default is empty. Configure that connection string explicitly if using those adapters; MySQL application settings do not configure ODBC or install an ODBC driver.
 

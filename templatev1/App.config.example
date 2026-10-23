@@ -71,6 +71,8 @@
     <appSettings file="App.local.config">
         <!-- Override locally or with WAREHOUSE_* environment variables. -->
         <add key="DevMode" value="False" />
+        <add key="ShowConsole" value="False" />
+        <add key="LogMinimumLevel" value="Information" />
         <add key="GoogleMapsApiKey" value="" />
         <add key="DataBaseMode" value="Hybrid" />
         <add key="ConnectionString1" value="" />

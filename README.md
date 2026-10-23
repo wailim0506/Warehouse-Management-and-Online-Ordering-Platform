@@ -68,6 +68,11 @@ The system includes modules for:
 - Track invoice status
 - Process payments
 
+### Developer diagnostics
+- Configure quick role shortcuts from the login screen by choosing a role marked “(set up)”; shortcuts continue through normal authentication
+- Use developer tools when `DevMode` is enabled to check the database with `SELECT 1`, inspect recent logs, filter log entries, and control the console
+- Store shortcut credentials per Windows user with DPAPI protection
+
 ## System Requirements
 
 ### Hardware Requirements
@@ -113,6 +118,8 @@ For detailed setup and workflow documentation, use the Docker wiki as the active
 - Wiki home and commands: [docker/wiki/README.md](docker/wiki/README.md)
 - Installation roadmap content: `docker/wiki/src/content/docs/installation/**`
 - User workflow content: `docker/wiki/src/content/docs/user-guide/**`
+
+For local developer shortcuts, diagnostics, console, and logging settings, see [Local configuration](docs/configuration.md).
 
 ## Testing
 

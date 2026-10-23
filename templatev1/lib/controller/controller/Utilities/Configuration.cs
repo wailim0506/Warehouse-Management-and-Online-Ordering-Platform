@@ -5,6 +5,7 @@ using System.Configuration;
 using System.IO;
 using System.Linq;
 using MySql.Data.MySqlClient;
+using Microsoft.Extensions.Logging;
 
 namespace LMCIS.controller.Utilities
 {
@@ -114,6 +115,28 @@ namespace LMCIS.controller.Utilities
 
         public static bool IsDevMode() => GetDevMode(ConfigurationManager.AppSettings,
             Environment.GetEnvironmentVariable);
+
+        public static bool ShowConsole => GetShowConsole(ConfigurationManager.AppSettings,
+            Environment.GetEnvironmentVariable);
+
+        public static LogLevel LogMinimumLevel => GetLogMinimumLevel(ConfigurationManager.AppSettings,
+            Environment.GetEnvironmentVariable);
+
+        internal static bool GetShowConsole(NameValueCollection appSettings, Func<string, string> getEnvironment)
+        {
+            string value = getEnvironment == null ? null : getEnvironment("WAREHOUSE_SHOW_CONSOLE");
+            if (value == null) value = appSettings["ShowConsole"];
+            return bool.TryParse(value, out var enabled) && enabled;
+        }
+
+        internal static LogLevel GetLogMinimumLevel(NameValueCollection appSettings,
+            Func<string, string> getEnvironment)
+        {
+            string value = getEnvironment == null ? null : getEnvironment("WAREHOUSE_LOG_LEVEL");
+            if (value == null) value = appSettings["LogMinimumLevel"];
+            return Enum.TryParse(value, true, out LogLevel level) && Enum.IsDefined(typeof(LogLevel), level)
+                ? level : LogLevel.Information;
+        }
 
         internal static bool GetDevMode(NameValueCollection appSettings, Func<string, string> getEnvironment)
         {

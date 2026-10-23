@@ -2,6 +2,8 @@
 <appSettings>
     <!-- Copy to App.local.config, supply your own values, then build. -->
     <add key="DevMode" value="False" />
+    <add key="ShowConsole" value="False" />
+    <add key="LogMinimumLevel" value="Information" />
     <add key="ConnectionString1" value="" />
     <add key="GoogleMapsApiKey" value="" />
     <add key="UploadDirectory" value="" />

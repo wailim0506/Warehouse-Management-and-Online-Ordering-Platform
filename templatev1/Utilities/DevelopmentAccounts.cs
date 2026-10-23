@@ -18,17 +18,13 @@ namespace LMCIS
 
     public static class DevelopmentAccounts
     {
-        private static readonly HashSet<string> SupportedRoles = new HashSet<string>(StringComparer.Ordinal)
+        public static IReadOnlyList<string> Roles { get; } = Array.AsReadOnly(new[]
         {
-            "Customer",
-            "LmCustomer",
-            "SalesManager",
-            "OrderClerk",
-            "Storeman",
-            "DepartmentManager",
-            "Delivery",
-            "GoodsInward"
-        };
+            "Customer", "LmCustomer", "SalesManager", "OrderClerk", "Storeman",
+            "DepartmentManager", "Delivery", "GoodsInward"
+        });
+
+        private static readonly HashSet<string> SupportedRoles = new HashSet<string>(Roles, StringComparer.Ordinal);
 
         public static bool TryGetLogin(NameValueCollection settings, string role, bool enabled,
             out DevelopmentLogin login)

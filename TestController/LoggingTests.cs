@@ -35,6 +35,12 @@ namespace TestController
         }
 
         [Fact]
+        public void DefaultLoggerUsesConsoleWriterInstalledAfterInitialization()
+        {
+            WithIsolatedLog((probe, directory) => Assert.True(probe.ConsoleWriterReceivesLaterLogs()));
+        }
+
+        [Fact]
         public void AnUnavailableLogFileDoesNotInterruptTheCaller()
         {
             WithIsolatedLog((probe, directory) =>
@@ -70,6 +76,60 @@ namespace TestController
                 Assert.Contains("InvalidOperationException", content);
                 Assert.DoesNotContain("private-password-value", content);
             });
+        }
+
+        [Fact]
+        public void ExceptionDiagnosticsIncludeSafeTechnicalDetails()
+        {
+            WithIsolatedLog((probe, directory) =>
+            {
+                probe.Initialize();
+                probe.WriteDetailedException();
+                var content = File.ReadAllText(Directory.GetFiles(Path.Combine(directory, "Logs")).Single());
+                Assert.Contains("HRESULT", content);
+                Assert.Contains("at ", content);
+                Assert.Contains("ArgumentException", content);
+                Assert.DoesNotContain("private-password-value", content);
+            });
+        }
+
+        [Fact]
+        public void RecentEntriesAreBoundedAndMinimumLevelCanBeChanged()
+        {
+            WithIsolatedLog((probe, directory) =>
+            {
+                probe.Initialize();
+                probe.SetMinimumLevel(LogLevel.Warning);
+                probe.WriteAt(LogLevel.Information, "filtered diagnostic");
+                probe.WriteAt(LogLevel.Warning, "retained diagnostic");
+                Assert.DoesNotContain(probe.ReadRecentEntries(20), line => line.Contains("filtered diagnostic"));
+                Assert.Contains(probe.ReadRecentEntries(1), line => line.Contains("retained diagnostic"));
+                Assert.EndsWith(Path.GetFileName(Directory.GetFiles(Path.Combine(directory, "Logs")).Single()),
+                    probe.GetLogFilePath());
+            });
+        }
+
+        [Fact]
+        public void TraceOutputIsCapturedAndDebugOutputIsCapturedInDebugBuilds()
+        {
+            WithIsolatedLog((probe, directory) =>
+            {
+                probe.Initialize();
+                probe.SetMinimumLevel(LogLevel.Debug);
+                probe.WriteTraceOutput();
+                var entries = probe.ReadRecentEntries(20);
+                Assert.Contains(entries, line => line.Contains("trace output"));
+#if DEBUG
+                Assert.Contains(entries, line => line.Contains("debug output"));
+#endif
+                Assert.Single(entries.Where(line => line.Contains("trace output")));
+            });
+        }
+
+        [Fact]
+        public void RepeatedLogConstructionDoesNotReplayPreviouslyLoggedMessages()
+        {
+            WithIsolatedLog((probe, directory) => Assert.Equal(1, probe.RepeatedConstructionDiagnosticCount()));
         }
 
         private static void WithIsolatedLog(Action<LoggingProbe, string> check)
@@ -113,6 +173,65 @@ namespace TestController
         {
             Log.LogException(new InvalidOperationException("private-password-value"), "Tests");
         }
+        public void WriteDetailedException()
+        {
+            var inner = new ArgumentException("private-password-value");
+            try { throw new InvalidOperationException("private-password-value", inner); }
+            catch (Exception exception) { Log.LogException(exception, "Tests"); }
+        }
+        public void SetMinimumLevel(LogLevel level) { Log.MinimumLevel = level; }
+        public void WriteAt(LogLevel level, string message) { Log.LogMessage(level, "Tests", message); }
+        public void WriteTraceOutput()
+        {
+            System.Diagnostics.Trace.WriteLine("trace output");
+            System.Diagnostics.Debug.WriteLine("debug output");
+        }
+        public string[] ReadRecentEntries(int maxEntries) { return Log.ReadRecentEntries(maxEntries); }
+        public string GetLogFilePath() { return Log.CurrentLogFilePath; }
+        public int RepeatedConstructionDiagnosticCount()
+        {
+            var logger = new CountingLogger();
+            new Log(logger);
+            Log.LogMessage(LogLevel.Information, "Tests", "single diagnostic");
+            new Log(logger);
+            return logger.SingleDiagnosticCount;
+        }
+        public bool ConsoleWriterReceivesLaterLogs()
+        {
+            new Log();
+            var writer = new RecordingTextWriter();
+            Console.SetOut(writer);
+            Log.LogMessage(LogLevel.Information, "Tests", "writer rebound diagnostic");
+            return writer.WaitForMessage("writer rebound diagnostic", TimeSpan.FromSeconds(3));
+        }
         public override object InitializeLifetimeService() { return null; }
+
+        private sealed class CountingLogger : ILogger<Log>
+        {
+            public int SingleDiagnosticCount;
+            public IDisposable BeginScope<TState>(TState state) { return null; }
+            public bool IsEnabled(LogLevel logLevel) { return true; }
+            public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception,
+                Func<TState, Exception, string> formatter)
+            {
+                if (formatter(state, exception).Contains("single diagnostic")) SingleDiagnosticCount++;
+            }
+        }
+
+        private sealed class RecordingTextWriter : StringWriter
+        {
+            private readonly System.Threading.ManualResetEvent messageWritten = new System.Threading.ManualResetEvent(false);
+            private string lastLine;
+            public override void WriteLine(string value)
+            {
+                lastLine = value;
+                if (value != null && value.Contains("writer rebound diagnostic")) messageWritten.Set();
+                base.WriteLine(value);
+            }
+            public bool WaitForMessage(string expected, TimeSpan timeout)
+            {
+                return messageWritten.WaitOne(timeout) && lastLine != null && lastLine.Contains(expected);
+            }
+        }
     }
 }
