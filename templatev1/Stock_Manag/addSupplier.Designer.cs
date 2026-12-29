@@ -266,7 +266,7 @@ namespace LMCIS.Stock_Manag
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 49);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction5
@@ -561,10 +561,10 @@ namespace LMCIS.Stock_Manag
             this.Controls.Add(this.palTime);
             this.Controls.Add(this.palNav);
             this.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "addSupplier";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.addSupplier_Load);
             this.palLoc.ResumeLayout(false);
             this.palLoc.PerformLayout();

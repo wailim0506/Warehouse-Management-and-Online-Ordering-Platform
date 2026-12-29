@@ -140,7 +140,7 @@
             this.lblSystemTitle1.Name = "lblSystemTitle1";
             this.lblSystemTitle1.Size = new System.Drawing.Size(380, 49);
             this.lblSystemTitle1.TabIndex = 19;
-            this.lblSystemTitle1.Text = "Legend Motor Company";
+            this.lblSystemTitle1.Text = global::LMCIS.Catalog.Profile.company;
             // 
             // btnLogin
             // 
@@ -211,7 +211,7 @@
             this.lblSystemTitle2.Name = "lblSystemTitle2";
             this.lblSystemTitle2.Size = new System.Drawing.Size(380, 49);
             this.lblSystemTitle2.TabIndex = 22;
-            this.lblSystemTitle2.Text = "Integrated system";
+            this.lblSystemTitle2.Text = global::LMCIS.Catalog.Profile.system;
             // 
             // lblUsernameMsg
             // 
@@ -371,10 +371,10 @@
             this.Controls.Add(this.palTime);
             this.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ForeColor = System.Drawing.Color.Black;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "Login";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.Form1_Load);
             this.palTime.ResumeLayout(false);
             this.palTime.PerformLayout();

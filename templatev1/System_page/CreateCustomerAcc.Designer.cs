@@ -697,10 +697,10 @@
             this.Controls.Add(this.palLoc);
             this.Controls.Add(this.palTIME);
             this.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "CreateCustomerAcc";
-            this.Text = "Legend Motor Company Integrated system";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.Form1_Load);
             this.palTIME.ResumeLayout(false);
             this.palTIME.PerformLayout();

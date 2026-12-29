@@ -153,7 +153,7 @@
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 49);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction5
@@ -394,7 +394,7 @@
             this.lblSysName.Name = "lblSysName";
             this.lblSysName.Size = new System.Drawing.Size(353, 26);
             this.lblSysName.TabIndex = 33;
-            this.lblSysName.Text = "Legend Motor Company Integrated System";
+            this.lblSysName.Text = global::LMCIS.Catalog.Title;
             this.lblSysName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // lblVer
@@ -432,10 +432,10 @@
             this.DataBindings.Add(new System.Windows.Forms.Binding("BackColor", global::LMCIS.Properties.Settings.Default, "bgColor", true, System.Windows.Forms.DataSourceUpdateMode.OnPropertyChanged));
             this.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ForeColor = global::LMCIS.Properties.Settings.Default.textColor;
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "About";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.Form1_Load);
             this.palNav.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.picBWMode)).EndInit();
