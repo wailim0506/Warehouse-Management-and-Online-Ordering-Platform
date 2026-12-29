@@ -63,3 +63,15 @@ On 2026-10-23, the performance refinement restored and built both Debug and Rele
 The Release executable was launched and its login window, enabled login action, user-ID label, and UI responsiveness were verified through Windows UI Automation. Full interactive desktop workflows were not exercised during that pass. Compiler warnings retained by that baseline are addressed by the subsequent warning cleanup. VM workflow changes are outside this refinement's scope.
 
 The preceding SQL-hardening baseline passed all 50 tests in both configurations, including eight integration tests on MariaDB 10.5.29 and separately MariaDB 11.4.5. That baseline also verified the Compose seed with 33 tables, phpMyAdmin HTTP 200, and a 20-page wiki build; those checks were not repeated by this performance-only refinement.
+
+## Build from a Mac with Parallels
+
+From the repository root, supply the UUID of your Windows VM. The helper starts the VM if needed, sets up a share and resolves the guest path. It restores NuGet packages, then builds the controller and test projects. Run the Windows test script above for full solution and test coverage.
+
+```bash
+bash scripts/parallels-vm-build-check.sh --vm-id "<vm-uuid>" --repo-path "$PWD"
+```
+
+- Use `--skip-share` when the VM already has access to the repository.
+- Use `--skip-test-build` to build only the controller.
+- Use `--log-file <path>` to save the build log locally.
