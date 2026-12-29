@@ -11,7 +11,7 @@ namespace LMCIS.controller
         public orderListController(Database db = null)
         {
             _db = db ?? new Database();
-            _ac = new AccountController();
+            _ac = new AccountController(_db);
         }
 
         public string GetCustomerAccountId(string id) //id = customerID

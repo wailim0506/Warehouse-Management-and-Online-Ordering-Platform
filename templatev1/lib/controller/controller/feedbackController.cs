@@ -145,7 +145,7 @@ namespace LMCIS.controller
 
         public DataTable getAllFeedback(bool isManager, string staffID)
         {
-            string sqlCmd = "SELECT x.feedbackID, x.customerID, x.orderID, x.content, x.feedbackDate " +
+            string sqlCmd = "SELECT x.feedbackID, x.customerID, x.orderID, x.content, x.feedbackDate, x.staffID " +
                             "FROM feedback x LEFT JOIN order_ z ON x.orderID = z.orderID LEFT JOIN " +
                             "staff_account y ON y.staffAccountID = z.staffAccountID";
             Dictionary<string, object> parameters = null;
@@ -160,6 +160,14 @@ namespace LMCIS.controller
             }
 
             return _db.ExecuteDataTable(sqlCmd, parameters);
+        }
+
+        public bool AssignToSelf(string feedbackId, string staffId)
+        {
+            return (int)_db.ExecuteCommand(
+                "UPDATE feedback SET staffID=@staff WHERE feedbackID=@id AND staffID IS NULL",
+                new Dictionary<string, object> { { "@staff", staffId }, { "@id", feedbackId } },
+                command => command.ExecuteNonQuery()) == 1;
         }
 
         public DataTable getFeedbackDetail(string feedbackID)

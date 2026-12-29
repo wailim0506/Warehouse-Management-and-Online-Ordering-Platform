@@ -226,9 +226,9 @@ namespace LMCIS.controller
                     if (!CheckStatus(orderID)) return;
 
                     DataTable lines = _db.ExecuteDataTable(
-                        "SELECT OL.partNumber, OL.quantity, SP.quantity AS availableQuantity " +
-                        "FROM order_line OL LEFT JOIN spare_part SP ON SP.partNumber = OL.partNumber " +
-                        "WHERE OL.orderID = @orderID ORDER BY OL.partNumber FOR UPDATE",
+                        "SELECT OL.partNumber, OL.quantity, " +
+                        "(SELECT SP.quantity FROM spare_part SP WHERE SP.partNumber=OL.partNumber FOR UPDATE) AS availableQuantity " +
+                        "FROM order_line OL WHERE OL.orderID = @orderID ORDER BY OL.partNumber LOCK IN SHARE MODE",
                         new Dictionary<string, object> { { "@orderID", orderID } });
                     if (lines.Rows.Count == 0) return;
 
@@ -269,6 +269,16 @@ namespace LMCIS.controller
             }
         }
 
+
+        public bool ConfirmPending(string orderId, string staffAccountId, bool manager)
+        {
+            return (int)_db.ExecuteCommand(
+                "UPDATE order_ SET status = 'Processing' WHERE orderID = @id AND status = 'Pending' " +
+                "AND (staffAccountID = @account OR @manager = 1) " +
+                "AND EXISTS (SELECT 1 FROM shipping_detail WHERE orderID = @id)",
+                new Dictionary<string, object> { { "@id", orderId }, { "@account", staffAccountId },
+                    { "@manager", manager ? 1 : 0 } }, command => command.ExecuteNonQuery()) == 1;
+        }
 
         public bool confirmOrder(string orderID)
         {

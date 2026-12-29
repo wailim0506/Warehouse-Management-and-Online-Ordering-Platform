@@ -599,7 +599,7 @@
         "customerAccountID": "CA00001",
         "orderID": "OD2600001",
         "invoiceNumber": "INV000001",
-        "status": "Unpaid"
+        "status": null
       },
       {
         "customerAccountID": "CA00002",
@@ -629,6 +629,14 @@
         "shippingDate": "$today",
         "remark": "Demo parcel shipped",
         "expressNumber": "DEMO000003",
+        "shippingAddress": "22 Sample Street"
+      },
+      {
+        "orderID": "OD2600001",
+        "delivermanID": "DM0001",
+        "shippingDate": "$today",
+        "remark": "Awaiting confirmation",
+        "expressNumber": null,
         "shippingAddress": "22 Sample Street"
       }
     ],

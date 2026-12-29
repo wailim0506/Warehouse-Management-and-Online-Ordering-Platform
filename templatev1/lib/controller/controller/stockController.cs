@@ -202,14 +202,32 @@ namespace LMCIS.controller
             _db.ExecuteNonQueryCommand(sqlStr, reorderParams);
         }
 
-        public void CancelReorder(string reorderID)
+        public void CancelReorder(string reorderID) => TryCancelReorder(reorderID);
+
+        public bool TryCancelReorder(string reorderID)
         {
-            _db.ExecuteNonQueryCommand("UPDATE reorder_request SET status = 'cancelled' WHERE reorderID = @reorderID",
-                new Dictionary<string, object> { { "@reorderID", reorderID } });
+            return (int)_db.ExecuteCommand(
+                "UPDATE reorder_request SET status = 'cancelled' WHERE reorderID = @reorderID AND status = 'processing'",
+                new Dictionary<string, object> { { "@reorderID", reorderID } }, command => command.ExecuteNonQuery()) == 1;
+        }
+
+        public bool UpdateLevels(string part, int reorder, int danger)
+        {
+            if (danger < 1 || reorder < danger || reorder > 99999) return false;
+            return (int)_db.ExecuteCommand(
+                "UPDATE spare_part SET reorderLevel=@reorder, dangerLevel=@danger, lastModified=@staff WHERE partNumber=@part",
+                new Dictionary<string, object> { { "@part", part }, { "@reorder", reorder }, { "@danger", danger },
+                    { "@staff", accountController.GetUid() } }, command => command.ExecuteNonQuery()) == 1;
         }
 
         public void AcceptReorderANDRestock(string PartID, string reorderQty, string reorderID)
         {
+            TryReceive(PartID, reorderID);
+        }
+
+        public bool TryReceive(string PartID, string reorderID)
+        {
+            bool received = false;
             _db.ExecuteInTransaction(() =>
             {
                 DataTable reorder = _db.ExecuteDataTable(
@@ -234,7 +252,9 @@ namespace LMCIS.controller
                 _db.ExecuteNonQueryCommand(
                     "UPDATE reorder_request SET status = 'finished' WHERE reorderID = @reorderID AND status = 'processing'",
                     new Dictionary<string, object> { { "@reorderID", reorderID } });
+                received = true;
             });
+            return received;
         }
 
         public void SetModifyPartID(string PartID)
@@ -421,6 +441,14 @@ namespace LMCIS.controller
         {
             return _db.ExecuteDataTable("SELECT * FROM supplier WHERE supplierID = @supplierID",
                 new Dictionary<string, object> { { "@supplierID", SupplierID } });
+        }
+
+        public bool UpdateSupplierContact(string id, string name, string phone, string address)
+        {
+            return (int)_db.ExecuteCommand(
+                "UPDATE supplier SET name=@name, phone=@phone, address=@address WHERE supplierID=@id",
+                new Dictionary<string, object> { { "@id", id }, { "@name", name },
+                    { "@phone", phone }, { "@address", address } }, command => command.ExecuteNonQuery()) == 1;
         }
 
         public bool ModifySupplierInfo(dynamic SupplierInfo)

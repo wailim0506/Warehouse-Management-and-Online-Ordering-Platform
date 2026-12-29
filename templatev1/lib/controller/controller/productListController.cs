@@ -12,6 +12,17 @@ namespace LMCIS.controller
             _db = database ?? new Database();
         }
 
+        public DataTable GetCustomerProducts()
+        {
+            return _db.ExecuteDataTable(
+                "SELECT p.itemID, p.partNumber, p.onSaleQty, p.LM_onSaleQty, p.price, " +
+                "s.name, s.quantity, COALESCE(c.type, p.category) AS category " +
+                "FROM product p JOIN spare_part s ON s.partNumber = p.partNumber " +
+                "LEFT JOIN category c ON c.categoryID = p.category " +
+                "WHERE p.status = @status AND s.status = @status ORDER BY p.partNumber",
+                new Dictionary<string, object> { { "@status", "Enable" } });
+        }
+
         public DataTable getProductList(string kwType, string kw, string category, string status, string sortBy)
         {
             string sqlCmd =

@@ -156,9 +156,9 @@ namespace LMCIS.controller
                     throw new notEnoughException();
                 }
             }
-            catch (notEnoughException e)
+            catch (notEnoughException)
             {
-                throw e;
+                throw;
             }
 
 
@@ -343,6 +343,71 @@ namespace LMCIS.controller
             return true;
         }
 
+        // Use the same MySQL transaction for the reservation and its cart row.
+        private void LockCart(string id)
+        {
+            var rows = _db.ExecuteDataTable(
+                "SELECT c.cartID FROM cart c JOIN customer_account a ON c.customerAccountID=a.customerAccountID " +
+                "WHERE a.customerID=@uid LOCK IN SHARE MODE",
+                new Dictionary<string, object> { { "@uid", id } }).Rows;
+            if (rows.Count != 1) throw new notEnoughException();
+            _db.ExecuteDataTable("SELECT itemID FROM product_in_cart WHERE cartID=@cart FOR UPDATE",
+                new Dictionary<string, object> { { "@cart", rows[0]["cartID"] } });
+        }
+
+        internal bool ChangeReservation(string id, string num, bool isLM, int quantity, Func<bool> reserve)
+        {
+            try
+            {
+                _db.ExecuteInTransaction(() =>
+                {
+                    LockCart(id);
+                    var args = new Dictionary<string, object> { { "@num", num } };
+                    var rows = _db.ExecuteDataTable(
+                        "SELECT status, onSaleQty, LM_onSaleQty FROM product WHERE partNumber=@num FOR UPDATE", args).Rows;
+                    var parts = _db.ExecuteDataTable(
+                        "SELECT status, quantity FROM spare_part WHERE partNumber=@num LOCK IN SHARE MODE", args).Rows;
+                    if (rows.Count != 1 || parts.Count != 1) throw new notEnoughException();
+                    var row = rows[0];
+                    var current = 0;
+                    foreach (DataRow item in getCartItem(id).Rows)
+                        if (string.Equals(item["partNumber"].ToString(), num, StringComparison.OrdinalIgnoreCase))
+                            current = Convert.ToInt32(item["quantity"]);
+                    if (quantity > 0)
+                    {
+                        if (row["status"].ToString() != "Enable" || parts[0]["status"].ToString() != "Enable" ||
+                            quantity > Convert.ToInt32(parts[0]["quantity"]) - current ||
+                            Convert.ToInt32(row[isLM ? "LM_onSaleQty" : "onSaleQty"]) < quantity || !reserve())
+                            throw new notEnoughException();
+                    }
+                    else if (quantity != 0 || current <= 0 || !addQtyBack(num, current, 0, isLM) || !RemovePart(num, id))
+                        throw new notEnoughException();
+                });
+                return true;
+            }
+            catch (notEnoughException) { return false; }
+        }
+
+        public bool RemoveReservation(string id, string num, bool isLM) =>
+            ChangeReservation(id, num, isLM, 0, null);
+
+        public bool Checkout(string id, string shippingDate, string shippingAddress)
+        {
+            try
+            {
+                _db.ExecuteInTransaction(() =>
+                {
+                    LockCart(id);
+                    if (getCartItem(id).Rows.Count == 0 || !CreateOrder(id, shippingDate, shippingAddress))
+                        throw new notEnoughException();
+                    ClearCustomerCartAfterCreateOrder(id);
+                });
+                return true;
+            }
+            catch (notEnoughException) { return false; }
+        }
+
+
         public Boolean CreateOrder(string id, string shippingDate, string shippingAddress) //customerID
         {
             //get the customer account id first
@@ -409,10 +474,10 @@ namespace LMCIS.controller
             string sqlCmd = $"INSERT INTO order_line VALUES(@partNum,@orderID,@qty,@price)";
                 var parameters = new Dictionary<string, object>
                 {
-                    { "@partNum", dt.Rows[i][6].ToString() },
+                    { "@partNum", dt.Rows[i]["partNumber"].ToString() },
                     { "@orderID", id },
-                    { "@qty", dt.Rows[i][2].ToString() },
-                    { "@price", dt.Rows[i][10].ToString() }
+                    { "@qty", dt.Rows[i]["quantity"].ToString() },
+                    { "@price", dt.Rows[i]["price"].ToString() }
                 };
 
                 try

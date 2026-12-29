@@ -334,6 +334,17 @@ namespace LMCIS.controller
         }
 
 
+        public bool FinishAssignedDelivery(string orderId, string staffId)
+        {
+            return (int)_db.ExecuteCommand(
+                "UPDATE order_ o JOIN shipping_detail d ON d.orderID=o.orderID " +
+                "JOIN staff s ON s.delivermanID=d.delivermanID SET o.status='Shipped' " +
+                "WHERE o.orderID=@id AND s.staffID=@staff AND o.status='Ready to Ship' " +
+                "AND d.shippingDate <= @today",
+                new Dictionary<string, object> { { "@id", orderId }, { "@staff", staffId }, { "@today", DateTime.Today } },
+                command => command.ExecuteNonQuery()) == 1;
+        }
+
         //for deliverman
         public bool DelivermanJobFinished(string id) //order id
         {

@@ -56,9 +56,9 @@ namespace LMCIS.controller
                 cc.addQtyBack(num, currentOrderQty, desiredQty, isLM);
                 return true;
             }
-            catch (notEnoughException e)
+            catch (notEnoughException)
             {
-                throw e;
+                throw;
             }
         }
 

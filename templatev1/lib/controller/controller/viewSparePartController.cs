@@ -50,6 +50,12 @@ namespace LMCIS.controller
 
         public Boolean AddToCart(string id, string num, int qty, Boolean isLM) //customer id,part num, quantity
         {
+            return qty > 0 && new cartController(_database).ChangeReservation(id, num, isLM, qty,
+                () => Reserve(id, num, qty, isLM));
+        }
+
+        private bool Reserve(string id, string num, int qty, bool isLM)
+        {
             //get cart id of the customer first
             _sqlCmd =
                 "SELECT cartID FROM cart x, customer_account y " +
