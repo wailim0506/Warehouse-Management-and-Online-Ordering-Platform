@@ -1,0 +1,182 @@
+[
+  {
+    "sku": "A00001",
+    "name": "Tinned Plate",
+    "category": "Sheet Metal",
+    "stock": 27,
+    "price": 50000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "A00002",
+    "name": "Car Door",
+    "category": "Sheet Metal",
+    "stock": 497,
+    "price": 80000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "A00003",
+    "name": "Premium Car Door",
+    "category": "Sheet Metal",
+    "stock": 198,
+    "price": 100000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "A00004",
+    "name": "Hood Cover",
+    "category": "Sheet Metal",
+    "stock": 300,
+    "price": 36000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "A00005",
+    "name": "Trunk Lid",
+    "category": "Sheet Metal",
+    "stock": 250,
+    "price": 21400,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "B00001",
+    "name": "Engine Cooling",
+    "category": "Major Assemblies",
+    "stock": 850,
+    "price": 44000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "B00002",
+    "name": "Car Engine Disassembled",
+    "category": "Major Assemblies",
+    "stock": 1000,
+    "price": 70000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "B00003",
+    "name": "Gear",
+    "category": "Major Assemblies",
+    "stock": 430,
+    "price": 50000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "B00004",
+    "name": "Brake Calipers",
+    "category": "Major Assemblies",
+    "stock": 430,
+    "price": 56000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "B00005",
+    "name": "Air Suspension Compressor",
+    "category": "Major Assemblies",
+    "stock": 500,
+    "price": 14500,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "C00001",
+    "name": "Silver Light Halogen Bulbs",
+    "category": "Light Components",
+    "stock": 320,
+    "price": 34000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "C00002",
+    "name": "Tail Light",
+    "category": "Light Components",
+    "stock": 230,
+    "price": 65000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "C00003",
+    "name": "Headlight",
+    "category": "Light Components",
+    "stock": 500,
+    "price": 20000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "C00004",
+    "name": "Interior Dome Light",
+    "category": "Light Components",
+    "stock": 500,
+    "price": 30000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "C00005",
+    "name": "Front Headlight",
+    "category": "Light Components",
+    "stock": 460,
+    "price": 10000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "D00001",
+    "name": "Tire Pressure Monitor",
+    "category": "Accessories",
+    "stock": 300,
+    "price": 34000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "D00002",
+    "name": "USB Car Charger",
+    "category": "Accessories",
+    "stock": 500,
+    "price": 80000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "D00003",
+    "name": "Car Cover",
+    "category": "Accessories",
+    "stock": 240,
+    "price": 45500,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "D00004",
+    "name": "Car Vent Charger",
+    "category": "Accessories",
+    "stock": 500,
+    "price": 20000,
+    "unit": "pc",
+    "threshold": 20
+  },
+  {
+    "sku": "D00005",
+    "name": "Phone Holder",
+    "category": "Accessories",
+    "stock": 600,
+    "price": 50000,
+    "unit": "pc",
+    "threshold": 20
+  }
+]

@@ -1,0 +1,5 @@
+[
+  {"sku":"PEN-01","name":"Graphite pencil set","category":"Writing","unit":"box","stock":12,"threshold":3,"price":850},
+  {"sku":"A5-LINE","name":"Lined notebook","category":"Paper","unit":"book","stock":4,"threshold":5,"price":1250},
+  {"sku":"KRAFT_2","name":"Kraft wrapping paper","category":"Paper","unit":"roll","stock":0,"threshold":2,"price":600}
+]

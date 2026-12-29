@@ -525,6 +525,15 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Utilities\OwnedImage.cs" />
+    <Compile Include="Utilities\Catalog.cs" />
+    <Content Include="..\catalog\products\*.png">
+      <Link>catalog\products\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\catalog\brand.json">
+      <Link>catalog\brand.json</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Compile Include="Utilities\DevelopmentAccounts.cs" />
     <Compile Include="Utilities\DevelopmentAccountStore.cs" />
     <Compile Include="Utilities\DevelopmentAccountsPanel.cs" />
@@ -748,26 +757,6 @@
     <None Include="Resources\tick.png" />
     <None Include="Resources\bin.png" />
     <None Include="Resources\refreshbtn.png" />
-    <None Include="Resources\A00001.png" />
-    <None Include="Resources\A00002.png" />
-    <None Include="Resources\A00003.png" />
-    <None Include="Resources\A00004.png" />
-    <None Include="Resources\A00005.png" />
-    <None Include="Resources\B00001.png" />
-    <None Include="Resources\B00002.png" />
-    <None Include="Resources\B00003.png" />
-    <None Include="Resources\B00004.png" />
-    <None Include="Resources\B00005.png" />
-    <None Include="Resources\C00001.png" />
-    <None Include="Resources\C00002.png" />
-    <None Include="Resources\C00003.png" />
-    <None Include="Resources\C00004.png" />
-    <None Include="Resources\C00005.png" />
-    <None Include="Resources\D00001.png" />
-    <None Include="Resources\D00002.png" />
-    <None Include="Resources\D00003.png" />
-    <None Include="Resources\D00004.png" />
-    <None Include="Resources\D00005.png" />
     <Content Include=".gitignore" />
     <Content Include="App.config.example" />
     <Content Include="READMDE.md" />

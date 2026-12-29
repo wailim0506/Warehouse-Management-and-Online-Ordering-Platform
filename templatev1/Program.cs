@@ -38,7 +38,7 @@ namespace LMCIS
             {
                 Log.LogException(error, "LMCIS");
                 MessageBox.Show("The application could not start. Please check the application log.",
-                    "Legend Motor Company Integrated System", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    "Warehouse", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
