@@ -54,7 +54,7 @@ namespace LMCIS.Online_Ordering_Platform
             palSelect1.Visible =
                 palSelect2.Visible = palSelect3.Visible = palSelect4.Visible = palSelect5.Visible = false;
             hideButton();
-            setIndicator(UIController.getIndicator("Spare Part"));
+            setIndicator(UIController.getIndicator(global::LMCIS.controller.UIController.ProductPage));
         }
 
         private void load_data()
@@ -67,7 +67,7 @@ namespace LMCIS.Online_Ordering_Platform
             lblCountry.Text = dt.Rows[0][5].ToString();
             lblPrice.Text = dt.Rows[0][6].ToString();
             lblOnSaleQty.Text = isLM ? dt.Rows[0][8].ToString() : dt.Rows[0][7].ToString();
-            picSpare.Image = imageString(partNum);
+            Catalog.SetPhoto(picSpare, partNum);
 
             dt = controller.GetEditableOrderId(UID);
             for (int i = 0; i < dt.Rows.Count; i++)
@@ -149,12 +149,6 @@ namespace LMCIS.Online_Ordering_Platform
         }
 
 
-        private static Image imageString(string imageName)
-        {
-            PropertyInfo property =
-                typeof(Resources).GetProperty(imageName, BindingFlags.NonPublic | BindingFlags.Static);
-            return property?.GetValue(null, null) as Image;
-        }
 
 
         private void lblAddToOrder_Click(object sender, EventArgs e)
@@ -342,7 +336,7 @@ namespace LMCIS.Online_Ordering_Platform
                     }
 
                     break;
-                case "Spare Part":
+                case global::LMCIS.controller.UIController.ProductPage:
                     next = new sparePartList(accountController, UIController);
                     break;
                 case "Cart":

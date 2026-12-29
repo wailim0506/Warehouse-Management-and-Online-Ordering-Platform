@@ -127,7 +127,7 @@ namespace LMCIS.Online_Ordering_Platform
             this.grpSparePartInfo.Size = new System.Drawing.Size(830, 384);
             this.grpSparePartInfo.TabIndex = 84;
             this.grpSparePartInfo.TabStop = false;
-            this.grpSparePartInfo.Text = "Spare Part Info";
+            this.grpSparePartInfo.Text = "Product Info";
             // 
             // lblDescription
             // 
@@ -407,7 +407,7 @@ namespace LMCIS.Online_Ordering_Platform
             this.lblLoc.Name = "lblLoc";
             this.lblLoc.Size = new System.Drawing.Size(93, 22);
             this.lblLoc.TabIndex = 0;
-            this.lblLoc.Text = "Spare Part";
+            this.lblLoc.Text = "Product";
             // 
             // palDate
             // 
@@ -572,7 +572,7 @@ namespace LMCIS.Online_Ordering_Platform
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 52);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction4
@@ -618,7 +618,7 @@ namespace LMCIS.Online_Ordering_Platform
             this.btnFunction2.Name = "btnFunction2";
             this.btnFunction2.Size = new System.Drawing.Size(198, 55);
             this.btnFunction2.TabIndex = 12;
-            this.btnFunction2.Text = "Spare Part";
+            this.btnFunction2.Text = global::LMCIS.controller.UIController.ProductPage;
             this.btnFunction2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnFunction2.UseVisualStyleBackColor = false;
             this.btnFunction2.Click += new System.EventHandler(this.btnFunction2_Click);
@@ -672,9 +672,9 @@ namespace LMCIS.Online_Ordering_Platform
             this.Controls.Add(this.btnMinusQty);
             this.Controls.Add(this.lblQty);
             this.Controls.Add(this.btnAddQty);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "viewSparePart";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.viewSparePart_Load);
             this.grpSparePartInfo.ResumeLayout(false);
             this.grpSparePartInfo.PerformLayout();

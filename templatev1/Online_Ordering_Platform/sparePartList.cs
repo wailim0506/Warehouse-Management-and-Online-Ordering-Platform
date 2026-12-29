@@ -26,8 +26,6 @@ namespace LMCIS.Online_Ordering_Platform
         spareListController controller;
         private bool isInitializingCatalog;
         private Font catalogFont;
-        private static readonly object CatalogImageSync = new object();
-        private static readonly Dictionary<string, Image> CatalogImages = new Dictionary<string, Image>(StringComparer.Ordinal);
 
         public sparePartList()
         {
@@ -75,7 +73,7 @@ namespace LMCIS.Online_Ordering_Platform
             palSelect1.Visible =
                 palSelect2.Visible = palSelect3.Visible = palSelect4.Visible = palSelect5.Visible = false;
             hideButton();
-            setIndicator(UIController.getIndicator("Spare Part"));
+            setIndicator(UIController.getIndicator(global::LMCIS.controller.UIController.ProductPage));
         }
 
 
@@ -149,7 +147,7 @@ namespace LMCIS.Online_Ordering_Platform
                         PictureBox picPartImage = new PictureBox
                         {
                             Size = new Size(275, 186), Location = new Point(3, 16),
-                            SizeMode = PictureBoxSizeMode.Zoom, Image = imageString($"{dt.Rows[currentGrpBox][0]}")
+                            SizeMode = PictureBoxSizeMode.Zoom
                         };
                         Label lblCategoryLabel = new Label
                         {
@@ -219,6 +217,7 @@ namespace LMCIS.Online_Ordering_Platform
                         btnAddCart.Click += addCart;
                         tbQty.KeyPress += qtyBox_KeyPress;
 
+                        Catalog.SetPhoto(picPartImage, $"{dt.Rows[currentGrpBox][0]}");
                         grpSpareBox.Controls.Add(picPartImage);
                         grpSpareBox.Controls.Add(lblCategoryLabel);
                         grpSpareBox.Controls.Add(lblPartNumLabel);
@@ -425,21 +424,6 @@ namespace LMCIS.Online_Ordering_Platform
             tbKW.Text = "";
         }
 
-        private Image imageString(string imageName)
-        {
-            lock (CatalogImageSync)
-            {
-                if (CatalogImages.TryGetValue(imageName, out var cachedImage))
-                    return cachedImage;
-
-                PropertyInfo property =
-                    typeof(Resources).GetProperty(imageName, BindingFlags.NonPublic | BindingFlags.Static);
-                var image = property?.GetValue(null, null) as Image;
-                if (image != null)
-                    CatalogImages.Add(imageName, image);
-                return image;
-            }
-        }
 
         private void BWMode()
         {
@@ -501,7 +485,7 @@ namespace LMCIS.Online_Ordering_Platform
                     }
 
                     break;
-                case "Spare Part":
+                case global::LMCIS.controller.UIController.ProductPage:
                     next = new sparePartList(accountController, UIController);
                     break;
                 case "Cart":

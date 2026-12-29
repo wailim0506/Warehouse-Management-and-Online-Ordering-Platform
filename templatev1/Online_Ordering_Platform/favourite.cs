@@ -55,7 +55,7 @@ namespace LMCIS.Online_Ordering_Platform
 
         public void load_part(DataTable dt)
         {
-            pnlSP.Controls.Clear();
+            while (pnlSP.Controls.Count > 0) pnlSP.Controls[0].Dispose();
             int grpBoxNeeded = countSparePart(dt);
             int columnPerRow = 3;
             int rowNeed = divideRoundUp(grpBoxNeeded, columnPerRow);
@@ -100,7 +100,7 @@ namespace LMCIS.Online_Ordering_Platform
                     PictureBox picPartImage = new PictureBox
                     {
                         Size = new Size(275, 186), Location = new Point(3, 16),
-                        SizeMode = PictureBoxSizeMode.Zoom, Image = imageString($"{dt.Rows[currentGrpBox][4]}")
+                        SizeMode = PictureBoxSizeMode.Zoom
                     };
                     Label lblCategoryLabel = new Label
                     {
@@ -162,6 +162,7 @@ namespace LMCIS.Online_Ordering_Platform
                     btnView.Click += viewPart;
                     btnRemove.Click += removeFavourite;
 
+                    Catalog.SetPhoto(picPartImage, $"{dt.Rows[currentGrpBox][4]}");
                     grpSpareBox.Controls.Add(picPartImage);
                     grpSpareBox.Controls.Add(lblCategoryLabel);
                     grpSpareBox.Controls.Add(lblPartNumLabel);
@@ -299,12 +300,6 @@ namespace LMCIS.Online_Ordering_Platform
             lblTimeDate.Text = DateTime.Now.ToString("yyyy/MM/dd   HH:mm:ss");
         }
 
-        private Image imageString(string imageName)
-        {
-            PropertyInfo property =
-                typeof(Resources).GetProperty(imageName, BindingFlags.NonPublic | BindingFlags.Static);
-            return property?.GetValue(null, null) as Image;
-        }
 
         private void tbKW_TextChanged(object sender, EventArgs e)
         {
@@ -482,7 +477,7 @@ namespace LMCIS.Online_Ordering_Platform
                     }
 
                     break;
-                case "Spare Part":
+                case global::LMCIS.controller.UIController.ProductPage:
                     next = new sparePartList(accountController, UIController);
                     break;
                 case "Cart":

@@ -457,10 +457,9 @@ namespace LMCIS.Online_Ordering_Platform
                         $"Confrim the following detail:\nShipping Date: {dtpShippingDate.SelectionStart.ToString("yyyy-MM-dd")}\nShipping Address: {tbAddress.Text}, {tbProvince.Text}, {tbCity.Text}",
                         "Create Order", MessageBoxButtons.YesNo);
                     if (dialogResult != DialogResult.Yes) return;
-                    if (controller.CreateOrder(UID, dtpShippingDate.SelectionStart.ToString("yyyy-MM-dd"),
+                    if (controller.Checkout(UID, dtpShippingDate.SelectionStart.ToString("yyyy-MM-dd"),
                             shippingAddress))
                     {
-                        controller.ClearCustomerCartAfterCreateOrder(UID);
                         DialogResult dialogResult2 = MessageBox.Show("Order created\nBrowse other spare part?",
                             "Create Order", MessageBoxButtons.YesNo);
                         if (dialogResult2 == DialogResult.Yes)
@@ -552,7 +551,7 @@ namespace LMCIS.Online_Ordering_Platform
                     }
 
                     break;
-                case "Spare Part":
+                case global::LMCIS.controller.UIController.ProductPage:
                     next = new sparePartList(accountController, UIController);
                     break;
                 case "Cart":
