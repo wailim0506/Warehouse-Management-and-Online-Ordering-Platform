@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RunWorkingDirectory>$(MSBuildProjectDirectory)/..</RunWorkingDirectory>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="9.5.0" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <EmbeddedResource Include="../../docker/demo/data.json" LogicalName="LMCIS.controller.Demo.data.json" />
+    <EmbeddedResource Include="../../docker/sql-scripts/zz-order-discount.sql" LogicalName="LMCIS.controller.Demo.order-discount.sql" />
+    <EmbeddedResource Include="../../docker/demo/schema.sql" LogicalName="LMCIS.controller.Demo.schema.sql" />
+    <Compile Include="../../*/lib/controller/controller/abstractController.cs" />
+    <Compile Include="../../*/lib/controller/controller/AccountController.cs" />
+    <Compile Include="../../*/lib/controller/controller/UIController.cs" />
+    <Compile Include="../../*/lib/controller/controller/Utilities/Database.cs" />
+    <Compile Include="../../*/lib/controller/controller/Utilities/IDatabase.cs" />
+    <Compile Include="../../*/lib/controller/controller/Utilities/Validator.cs" />
+    <Compile Include="../../*/lib/controller/controller/Development/DemoDatabaseSeeder.cs" />
+    <Compile Include="../../*/lib/controller/controller/Development/DemoDataSet.cs" />
+    <Compile Include="../../*/lib/controller/controller/UserController.cs" />
+    <Compile Include="../../*/lib/controller/controller/stockController.cs" />
+    <Compile Include="../../*/lib/controller/controller/cartController.cs" />
+    <Compile Include="../../*/lib/controller/controller/viewSparePartController.cs" />
+    <Compile Include="../../*/lib/controller/controller/productListController.cs" />
+    <Compile Include="../../*/lib/controller/controller/favouriteController.cs" />
+    <Compile Include="../../*/lib/controller/controller/orderListController.cs" />
+    <Compile Include="../../*/lib/controller/controller/feedbackController.cs" />
+    <Compile Include="../../*/lib/controller/controller/viewOrderController.cs" />
+    <Compile Include="../../*/lib/controller/controller/viewInvoiceController.cs" />
+    <Compile Include="../../*/lib/controller/controller/spareListController.cs" />
+    <Compile Include="../../*/lib/controller/controller/editOrderController.cs" />
+    <Compile Include="../../*/lib/controller/controller/staffViewOrderController.cs" />
+    <Compile Include="../../*/lib/controller/controller/staffOrderListController.cs" />
+
+    <Compile Include="../../*/lib/controller/controller/staffInvoiceListController.cs" />
+    <Compile Include="../../*/lib/controller/controller/delivermanOrderListController.cs" />
+    <Compile Include="../../*/lib/controller/controller/OnSaleProductController.cs" />
+    <Compile Include="../../*/lib/controller/controller/OrderAnalysisReportController.cs" />
+  </ItemGroup>
+</Project>
