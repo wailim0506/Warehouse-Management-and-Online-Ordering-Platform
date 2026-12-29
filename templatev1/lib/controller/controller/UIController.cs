@@ -6,13 +6,14 @@ namespace LMCIS.controller
 {
     public class UIController : abstractController
     {
+        public const string ProductPage = "Product";
         //For DataBase
         private IDatabase DB;
 
         private bool BWMode;
         private bool showbtn1, showbtn2, showbtn3, showbtn4, showbtn5; //whether the button is visible.
-        private static string funbtn1, funbtn2, funbtn3, funbtn4, funbtn5; //Text in the button.
-        private static string AccountType, permission;
+        private string funbtn1, funbtn2, funbtn3, funbtn4, funbtn5; //Text in the button.
+        private string AccountType, permission;
 
         private AccountController accountController;
 
@@ -29,14 +30,35 @@ namespace LMCIS.controller
             AccountType = UserID.StartsWith("LMC") ? "Customer" : "Staff";
             string permissionIDQuery =
                 "SELECT permissionID FROM staff_account_permission SP, staff_account S WHERE SP.staffAccountID = S.staffAccountID AND S.staffID = @staffID";
-            permission = AccountType.Equals("Customer")
-                ? "C"
-                : DB.ExecuteDataTable(permissionIDQuery, new Dictionary<string, object>
+            permission = null;
+            showbtn1 = showbtn2 = showbtn3 = showbtn4 = showbtn5 = false;
+            funbtn1 = funbtn2 = funbtn3 = funbtn4 = funbtn5 = null;
+            if (AccountType == "Customer") permission = "C";
+            else
+            {
+                var rows = DB.ExecuteDataTable(permissionIDQuery, new Dictionary<string, object>
                 {
                     { "@staffID", UserID }
-                }).Rows[0]["permissionID"].ToString();
+                }).Rows;
+                if (rows.Count != 1) throw new System.InvalidOperationException("Expected one staff permission.");
+                var code = rows[0]["permissionID"].ToString();
+                if (code == "C") throw new System.InvalidOperationException("Invalid staff permission.");
+                permission = code;
+            }
             DetermineFun(permission);
+            if (!showbtn1)
+            {
+                permission = null;
+                throw new System.InvalidOperationException("Unknown permission.");
+            }
         }
+
+        public string PermissionCode => permission;
+        public bool SalesManager => permission == "MP01";
+        public bool DeliveryStaff => permission == "MP04";
+        public bool GoodsInward => permission == "MP05";
+        public bool CanConfirmOrders => SalesManager || permission == "MP06";
+        public bool CanViewStaffOrders => CanConfirmOrders || ModifyStore();
 
         public void SetAccountType(string accType)
         {
@@ -49,13 +71,13 @@ namespace LMCIS.controller
             {
                 case "C": //Customer
                     //showbtn1 = showbtn2 = true;
-                    //funbtn1 = "Spare Part";
+                    //funbtn1 = global::LMCIS.controller.UIController.ProductPage;
                     //funbtn2 = "Invoice Management";
 
                     //my version, I think
                     showbtn1 = showbtn2 = showbtn3 = showbtn4 = showbtn5 = true;
                     funbtn1 = "Order Management";
-                    funbtn2 = "Spare Part";
+                    funbtn2 = global::LMCIS.controller.UIController.ProductPage;
                     funbtn3 = "Cart";
                     funbtn4 = "Favourite";
                     funbtn5 = "Give Feedback";

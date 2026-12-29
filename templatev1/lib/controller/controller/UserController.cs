@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+#if !NET
 using System.Windows.Forms;
+#endif
 using LMCIS.controller.Utilities;
 
 namespace LMCIS.controller
@@ -26,6 +28,7 @@ namespace LMCIS.controller
             return dt.AsEnumerable().Select(row => row["name"].ToString()).ToList();
         }
 
+#if !NET
         public void StatusAcc(string type, string Uid, int status)
         {
             try
@@ -40,6 +43,16 @@ namespace LMCIS.controller
                 MessageBox.Show("System Error! Please Contact The Help Desk.", "System error", MessageBoxButtons.OK,
                     MessageBoxIcon.Warning);
             }
+        }
+
+#endif
+        public bool ChangeStatus(string type, string uid, bool enable)
+        {
+            if (type != "Staff" && type != "Customer") return false;
+            var (query, parameters) = GetAccTypeQuery(type, uid, enable ? 0 : 1);
+            parameters.Add("@previous", enable ? "disable" : "active");
+            return (int)db.ExecuteCommand(query + " AND status = @previous", parameters,
+                command => command.ExecuteNonQuery()) == 1;
         }
 
         private (string, Dictionary<string, object>) GetAccTypeQuery(string type, string Uid, int status)

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Data;
-using System.Windows.Forms;
+
 using LMCIS.controller.Utilities;
 using Microsoft.Extensions.Logging;
 
@@ -30,10 +30,10 @@ namespace LMCIS.controller
             try
             {
                 // avoid sql injection
-                if (validator.IsValidUsername(UID) == false || validator.IsValidPassword(Pass) == false)
+                if (validator.IsValidUsername(UID) == false || !validator.IsValidPassword(Pass) || System.Text.Encoding.UTF8.GetByteCount(Pass) > 72)
                 {
                     Log.LogMessage(LogLevel.Critical, "AccountController",
-                        $"Login method User id: {UID} has invalid credentials format.");
+                        "Account sign-in rejected.");
                     return false;
                 }
 
@@ -41,10 +41,10 @@ namespace LMCIS.controller
                 var dt = ExecuteSqlQuery(query, parameters);
 
                 // Account not found
-                if (dt.Rows.Count < 1)
+                if (dt.Rows.Count != 1)
                 {
                     Log.LogMessage(LogLevel.Debug, "AccountController",
-                        $"Login method User id: {UID} Account not found.");
+                        "Account sign-in rejected.");
                     return false;
                 }
 
@@ -52,6 +52,7 @@ namespace LMCIS.controller
                     IsAccountActive(dt.Rows[0]["status"].ToString()))
                 {
                     SetLoginStatus(UID, UI);
+                    SessionCredential = dt.Rows[0]["password"].ToString();
                 }
 
                 return IsLogin;
@@ -64,11 +65,37 @@ namespace LMCIS.controller
             }
         }
 
+        // The web host retains this value only in its server-side session cache.
+        internal string SessionCredential { get; private set; }
+        internal string AccountId => accountID;
+
+        internal bool Resume(string uid, string expectedCredential, string expectedAccount, string expectedRole, UIController ui)
+        {
+            ResetLoginState();
+            try
+            {
+                var (query, parameters) = GetAccountDataQuery(uid);
+                var rows = ExecuteSqlQuery(query, parameters).Rows;
+                if (rows.Count != 1 || !IsAccountActive(rows[0]["status"].ToString()) ||
+                    rows[0]["password"].ToString() != expectedCredential) return false;
+                SetLoginStatus(uid, ui);
+                if (accountID == expectedAccount && ui.PermissionCode == expectedRole) return true;
+            }
+            catch
+            {
+                ResetLoginState();
+                throw;
+            }
+            ResetLoginState();
+            return false;
+        }
+
         private void ResetLoginState()
         {
             IsLogin = false;
             isLM = false;
             accountID = firstName = lastName = UserID = AccountType = null;
+            SessionCredential = null;
             UIController = null;
         }
 
@@ -91,7 +118,7 @@ namespace LMCIS.controller
             if (!isValid)
             {
                 Log.LogMessage(LogLevel.Debug, "AccountController",
-                    $"Login method User id: {UserID} supplied an incorrect password.");
+                    "Account sign-in rejected.");
             }
 
             return isValid;
@@ -101,27 +128,18 @@ namespace LMCIS.controller
 
         private void SetLoginStatus(string UID, UIController UI)
         {
-            try
+            if (UID.StartsWith("LMC"))
             {
-                var dt = ExecuteSqlQuery("SELECT isLM from customer_account WHERE customerID = @uid",
-                    new System.Collections.Generic.Dictionary<string, object> { { "@uid", UID } });
-                if (dt.Rows[0][0].ToString() == "Y")
-                {
-                    isLM = true;
-                }
-            }
-            catch (Exception)
-            {
-                //if it is a staff account, it will not have data on dt.Rows[0][0]
-                //ignore it
+                var rows = ExecuteSqlQuery("SELECT isLM from customer_account WHERE customerID = @uid",
+                    new System.Collections.Generic.Dictionary<string, object> { { "@uid", UID } }).Rows;
+                isLM = rows.Count == 1 && rows[0][0].ToString() == "Y";
             }
 
-
-            IsLogin = true;
             UserID = UID;
             UIController = UI;
             UserInfo();
             UIController.SetPermission(UserID);
+            IsLogin = true;
         }
 
         private void UserInfo()
