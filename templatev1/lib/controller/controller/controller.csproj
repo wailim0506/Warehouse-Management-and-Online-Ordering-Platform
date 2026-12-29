@@ -239,6 +239,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="..\..\..\..\docker\sql-scripts\zz-order-discount.sql">
+      <Link>Development\order-discount.sql</Link>
+      <LogicalName>LMCIS.controller.Demo.order-discount.sql</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="..\..\..\..\docker\demo\schema.sql">
       <Link>Development\schema.sql</Link>
       <LogicalName>LMCIS.controller.Demo.schema.sql</LogicalName>

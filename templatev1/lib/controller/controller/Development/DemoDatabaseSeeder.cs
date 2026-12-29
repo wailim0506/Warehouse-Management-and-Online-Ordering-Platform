@@ -83,6 +83,7 @@ namespace LMCIS.controller.Development
                 {
                     connection.Open();
                     new MySqlScript(connection, schemaSql ?? data.SchemaSql).Execute();
+                    new MySqlScript(connection, DemoDataSet.DiscountMigrationSql).Execute();
                     CreateMarkerTable(connection);
                     var rowCounts = Seed(connection, data, passwordHash);
                     return new DemoSeedResult

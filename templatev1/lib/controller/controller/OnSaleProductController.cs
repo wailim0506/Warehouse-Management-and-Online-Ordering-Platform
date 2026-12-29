@@ -104,6 +104,16 @@ namespace LMCIS.controller
             return db.ExecuteDataTable(sqlStr, new Dictionary<string, object> { { "@itemID", ItemID } });
         }
 
+        public bool ChangeListing(string id, bool enable)
+        {
+            return (int)db.ExecuteCommand(
+                "UPDATE product p JOIN spare_part s ON p.partNumber=s.partNumber " +
+                "SET p.status=@status, p.lastModified=@staff WHERE p.itemID=@id " +
+                "AND p.status<>@status AND (@status='Disable' OR s.status='Enable')",
+                new Dictionary<string, object> { { "@id", id }, { "@status", enable ? "Enable" : "Disable" },
+                    { "@staff", accountController.GetUid() } }, command => command.ExecuteNonQuery()) == 1;
+        }
+
         public void RemoveFromShelve(string ItemID)
         {
             sqlStr =
@@ -284,6 +294,8 @@ namespace LMCIS.controller
                     { "@endDate", modifyDiscountInfo.endDate }
                 };
 
+                // Refuse edits against legacy databases that still calculate invoices from live rates.
+                db.ExecuteDataTable("SELECT appliedDiscountPercent FROM order_ LIMIT 0");
                 sqlStr =
                     "UPDATE discount SET percentage = @percentage, discountRange = @discountRange, endDate = @endDate " +
                     "WHERE discountID = @discountID";

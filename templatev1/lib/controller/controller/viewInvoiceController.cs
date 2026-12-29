@@ -91,18 +91,32 @@ namespace LMCIS.controller
                 .ToString().Split(' ')[0];
         }
 
-        public Boolean ConfirmInvoice(string num) //invoice num
+        public DataTable CustomerInvoices(string customer)
         {
-            try
-            {
-                _db.ExecuteNonQueryCommand("UPDATE invoice SET status = @status WHERE invoiceNumber = @num",
-                    new Dictionary<string, object> { { "@status", "confirmed" }, { "@num", num } });
-                return true;
-            }
-            catch (Exception)
-            {
-                return false;
-            }
+            return _db.ExecuteDataTable(
+                "SELECT i.orderID,i.invoiceNumber,i.status,o.orderDate FROM invoice i " +
+                "JOIN order_ o ON o.orderID=i.orderID AND o.customerAccountID=i.customerAccountID " +
+                "JOIN customer_account a ON a.customerAccountID=i.customerAccountID " +
+                "WHERE a.customerID=@customer AND o.status='Shipped' ORDER BY o.orderDate DESC",
+                new Dictionary<string, object> { { "@customer", customer } });
+        }
+
+        public bool ConfirmInvoice(string order, string customer)
+        {
+            return (int)_db.ExecuteCommand(
+                "UPDATE invoice i JOIN order_ o ON o.orderID=i.orderID AND o.customerAccountID=i.customerAccountID " +
+                "JOIN customer_account a ON a.customerAccountID=i.customerAccountID SET i.status='confirmed' " +
+                "WHERE i.orderID=@order AND a.customerID=@customer AND o.status='Shipped' AND i.status IS NULL",
+                new Dictionary<string, object> { { "@order", order }, { "@customer", customer } },
+                command => command.ExecuteNonQuery()) == 1;
+        }
+
+        public decimal OrderDiscount(string order)
+        {
+            var row = _db.ExecuteDataTable(
+                "SELECT appliedDiscountPercent FROM order_ WHERE orderID=@order",
+                new Dictionary<string, object> { { "@order", order } }).Rows[0];
+            return Convert.ToDecimal(row[0]);
         }
     }
 }

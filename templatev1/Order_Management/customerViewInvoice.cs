@@ -101,7 +101,7 @@ namespace LMCIS.Order_Management
 
         private void btnConfirm_Click(object sender, EventArgs e)
         {
-            if (controller.ConfirmInvoice(lblInvoiceNum.Text))
+            if (controller.ConfirmInvoice(orderID, UID))
             {
                 MessageBox.Show("Invoice confirmed", "Confirm Invoice");
             }
@@ -274,7 +274,7 @@ namespace LMCIS.Order_Management
                     }
 
                     break;
-                case "Spare Part":
+                case global::LMCIS.controller.UIController.ProductPage:
                     next = new sparePartList(accountController, UIController);
                     break;
                 case "Cart":

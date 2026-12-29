@@ -44,6 +44,9 @@ namespace LMCIS.controller.Development
         public IReadOnlyList<DemoTable> Tables { get; private set; }
         public string SchemaSql { get; private set; }
 
+        internal static string DiscountMigrationSql => ReadResource(
+            typeof(DemoDataSet).GetTypeInfo().Assembly, "LMCIS.controller.Demo.order-discount.sql");
+
         public static DemoDataSet LoadDefault(DateTime? referenceDate = null)
         {
             var assembly = typeof(DemoDataSet).GetTypeInfo().Assembly;
