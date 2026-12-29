@@ -417,3 +417,8 @@ docs/templatev1-controller-ui-review.md
 App.local.config
 .env
 Upload/
+
+# Local web inventory and orders
+.warehouse/
+/web/dist/
+/web/test-results/
