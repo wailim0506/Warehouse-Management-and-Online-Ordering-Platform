@@ -463,7 +463,7 @@ namespace LMCIS.Order_Management
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(327, 19);
             this.label3.TabIndex = 2;
-            this.label3.Text = "Tel: 133 808 12345\t                    Grams: LegendMC";
+            this.label3.Text = global::LMCIS.Catalog.Profile.contact;
             // 
             // label2
             // 
@@ -473,7 +473,7 @@ namespace LMCIS.Order_Management
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(229, 19);
             this.label2.TabIndex = 1;
-            this.label2.Text = "SMLC District, Tienhou, Guangzhou";
+            this.label2.Text = global::LMCIS.Catalog.Profile.address;
             // 
             // label1
             // 
@@ -483,7 +483,7 @@ namespace LMCIS.Order_Management
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(277, 26);
             this.label1.TabIndex = 0;
-            this.label1.Text = "Legend MOTOR Co. Ltd.";
+            this.label1.Text = global::LMCIS.Catalog.Profile.invoiceName;
             // 
             // btnPDF
             // 
@@ -718,7 +718,7 @@ namespace LMCIS.Order_Management
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 49);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction5
@@ -813,9 +813,9 @@ namespace LMCIS.Order_Management
             this.Controls.Add(this.btnPDF);
             this.Controls.Add(this.btnPrint);
             this.Controls.Add(this.btnReturn);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "staffViewInvoice";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.staffViewInvoice_Load);
             this.grpDeliveryDate.ResumeLayout(false);
             this.grpDeliveryDate.PerformLayout();

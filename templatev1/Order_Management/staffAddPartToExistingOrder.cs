@@ -85,7 +85,7 @@ namespace LMCIS.Order_Management
             lblCountry.Text = dt.Rows[0][5].ToString();
             lblPrice.Text = dt.Rows[0][6].ToString();
             lblOnSaleQty.Text = isLMOrder ? dt.Rows[0][8].ToString() : dt.Rows[0][7].ToString();
-            picSpare.Image = imageString(cmbSparePartSelection.Text);
+            Catalog.SetPhoto(picSpare, cmbSparePartSelection.Text);
         }
 
         public void hideButton()
@@ -268,7 +268,7 @@ namespace LMCIS.Order_Management
                     }
 
                     break;
-                case "Spare Part":
+                case global::LMCIS.controller.UIController.ProductPage:
                     next = new sparePartList(accountController, UIController);
                     break;
                 case "Cart":
@@ -382,11 +382,5 @@ namespace LMCIS.Order_Management
         }
 
 
-        private static Image imageString(string imageName)
-        {
-            PropertyInfo property =
-                typeof(Resources).GetProperty(imageName, BindingFlags.NonPublic | BindingFlags.Static);
-            return property?.GetValue(null, null) as Image;
-        }
     }
 }

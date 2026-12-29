@@ -432,7 +432,7 @@
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 52);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction4
@@ -478,7 +478,7 @@
             this.btnFunction2.Name = "btnFunction2";
             this.btnFunction2.Size = new System.Drawing.Size(198, 55);
             this.btnFunction2.TabIndex = 12;
-            this.btnFunction2.Text = "Spare Part";
+            this.btnFunction2.Text = global::LMCIS.controller.UIController.ProductPage;
             this.btnFunction2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnFunction2.UseVisualStyleBackColor = false;
             this.btnFunction2.Click += new System.EventHandler(this.btnFunction2_Click);
@@ -537,10 +537,10 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.lblTitTime);
             this.Font = new System.Drawing.Font("Times New Roman", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "deliverman";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.Form1_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox2.ResumeLayout(false);

@@ -474,7 +474,7 @@ namespace LMCIS.Order_Management
                     }
 
                     break;
-                case "Spare Part":
+                case global::LMCIS.controller.UIController.ProductPage:
                     next = new sparePartList(_accountController, _uiController);
                     break;
                 case "Cart":

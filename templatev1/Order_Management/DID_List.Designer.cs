@@ -111,7 +111,7 @@ namespace LMCIS.Order_Management
             this.lblPartName.Name = "lblPartName";
             this.lblPartName.Size = new System.Drawing.Size(242, 18);
             this.lblPartName.TabIndex = 173;
-            this.lblPartName.Text = "Spare Part Name";
+            this.lblPartName.Text = "Product Name";
             this.lblPartName.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label1
@@ -402,7 +402,7 @@ namespace LMCIS.Order_Management
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 49);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction5
@@ -504,9 +504,9 @@ namespace LMCIS.Order_Management
             this.Controls.Add(this.lblPartName);
             this.Controls.Add(this.lblPartNum);
             this.Controls.Add(this.groupBox1);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "DID_List";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.DID_List_Load);
             this.groupBox1.ResumeLayout(false);
             this.palLoc.ResumeLayout(false);

@@ -193,7 +193,7 @@ namespace LMCIS.Order_Management
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(142, 21);
             this.label1.TabIndex = 179;
-            this.label1.Text = "Select Spare Part:";
+            this.label1.Text = "Select Product:";
             // 
             // lblCountry
             // 
@@ -354,7 +354,7 @@ namespace LMCIS.Order_Management
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(140, 21);
             this.label8.TabIndex = 195;
-            this.label8.Text = "Spare Part Name:";
+            this.label8.Text = "Product Name:";
             // 
             // lblPartName
             // 
@@ -608,7 +608,7 @@ namespace LMCIS.Order_Management
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 49);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction5
@@ -731,9 +731,9 @@ namespace LMCIS.Order_Management
             this.Controls.Add(this.label9);
             this.Controls.Add(this.lblOrderID);
             this.Controls.Add(this.label3);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "staffAddPartToExistingOrder";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.staffAddPartToExistingOrder_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picSpare)).EndInit();
             this.palLoc.ResumeLayout(false);

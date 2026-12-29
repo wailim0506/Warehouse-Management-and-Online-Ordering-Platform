@@ -175,7 +175,7 @@ namespace LMCIS.Order_Management
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(232, 52);
             this.label2.TabIndex = 0;
-            this.label2.Text = "From: Sales Office\r\nTo: Spare Parts Stores\r\n";
+            this.label2.Text = "From: Sales Office\r\nTo: Products Stores\r\n";
             // 
             // groupBox4
             // 
@@ -655,7 +655,7 @@ namespace LMCIS.Order_Management
             this.lblCorpName.Name = "lblCorpName";
             this.lblCorpName.Size = new System.Drawing.Size(163, 49);
             this.lblCorpName.TabIndex = 10;
-            this.lblCorpName.Text = "Legend Motor Company";
+            this.lblCorpName.Text = global::LMCIS.Catalog.Profile.company;
             this.lblCorpName.Click += new System.EventHandler(this.lblCorpName_Click);
             // 
             // btnFunction5
@@ -751,9 +751,9 @@ namespace LMCIS.Order_Management
             this.Controls.Add(this.btnPDF);
             this.Controls.Add(this.btnPrint);
             this.Controls.Add(this.btnReturn);
-            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Icon = global::LMCIS.Catalog.WindowIcon ?? ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "DID";
-            this.Text = "Legend Motor Company Integrated System";
+            this.Text = global::LMCIS.Catalog.Title;
             this.Load += new System.EventHandler(this.DID_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
