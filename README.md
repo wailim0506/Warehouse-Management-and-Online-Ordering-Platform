@@ -1,4 +1,20 @@
-# Legend Motor Company Integrated System
+# Warehouse inventory and ordering
+
+[Run the React web app](docs/catalog.md) · [Customize branding and products](docs/catalog.md#switch-stores) · [Windows setup](#try-it-on-windows)
+
+The React app uses the Windows application's C# controllers, MySQL accounts and permissions. Customers can reserve inventory, place orders, confirm delivered invoices and send feedback. Staff can take orders through delivery, manage stock and supplier contacts, update listings and discounts, assign feedback, print invoices and reports, and control account access. See [actions by role](docs/catalog.md#staff-workflows).
+
+With Node.js 24, .NET 11, Docker and OpenSSL installed, run this from the repository root in a POSIX shell.
+
+```sh
+cd web
+npm ci
+npm run demo
+```
+
+Open [the demo](http://127.0.0.1:4178/). Use a [sample ID](docs/demo-data.md) and the generated password in `web/.warehouse/demo-password`. Stopping the demo discards the temporary MySQL database. The [standalone catalog preview](docs/catalog.md#switch-stores) supports stationery and other product types in a separate SQLite store.
+
+## Windows desktop edition
 
 A Windows Forms application for ordering spare parts. Customers can save items and track orders. Staff manage stock, sales listings and invoices from the same catalog.
 
