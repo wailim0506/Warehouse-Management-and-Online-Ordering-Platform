@@ -53,11 +53,13 @@ namespace TestController
                     form.load_part(rows);
                     var catalogPanel = form.Controls.Find("pnlSP", true).OfType<Panel>().Single();
                     var previousCards = GetGroupBoxes(catalogPanel).ToArray();
-                    var sharedImage = cardCount > 0 ? GetPictureBoxes(previousCards[0]).Single().Image : null;
+                    var original = previousCards.SelectMany(GetPictureBoxes).Select(box => box.Image).ToArray();
+                    var sizes = original.Select(image => image?.Size).ToArray();
 
                     Assert.Equal(cardCount, GetGroupBoxes(catalogPanel).Count());
                     if (cardCount > 0)
                     {
+                        Assert.NotNull(original[0]);
                         Assert.Contains(GetLabels(form).Select(label => label.Text), text => text == "B - Brakes");
                         Assert.Contains(GetLabels(form).Select(label => label.Text), text => text == "125.50");
                         var card = GetGroupBoxes(catalogPanel).First();
@@ -66,22 +68,28 @@ namespace TestController
                     }
 
                     form.load_part(rows);
-                    if (cardCount > 0)
-                        Assert.Same(sharedImage, GetPictureBoxes(GetGroupBoxes(catalogPanel).First()).Single().Image);
+                    Assert.All(previousCards, card => Assert.True(card.IsDisposed));
+                    var refreshed = GetGroupBoxes(catalogPanel).SelectMany(GetPictureBoxes)
+                        .Select(box => box.Image).ToArray();
+                    Assert.Equal(cardCount, refreshed.Length);
+                    for (var i = 0; i < refreshed.Length; i++)
+                    {
+                        Assert.Equal(sizes[i], refreshed[i]?.Size);
+                        if (original[i] == null) continue;
+                        Assert.NotSame(original[i], refreshed[i]);
+                        Assert.Throws<ArgumentException>(() => original[i].Width);
+                    }
 
                     form.load_part(rows.Clone());
                     Assert.Empty(GetGroupBoxes(catalogPanel));
-                    if (sharedImage != null)
-                        Assert.True(sharedImage.Width > 0);
+                    foreach (var image in refreshed.Where(image => image != null))
+                        Assert.Throws<ArgumentException>(() => image.Width);
 
-                    Assert.All(previousCards, card => Assert.True(card.IsDisposed));
                     Assert.Empty(database.Queries);
                     var fontField = typeof(sparePartList).GetField("catalogFont",
                         System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
                     form.Dispose();
                     Assert.Null(fontField.GetValue(form));
-                    if (sharedImage != null)
-                        Assert.True(sharedImage.Width > 0);
                 }
             });
         }
