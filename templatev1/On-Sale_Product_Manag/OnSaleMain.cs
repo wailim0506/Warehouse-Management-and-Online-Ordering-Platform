@@ -46,6 +46,7 @@ namespace LMCIS.On_Sale_Product_Manag
             lblUid.Text = "UID: " + UID;
             lblTitTotalNoItem.Text = "No. of Items in the system: " + onSaleProductController.GetTotalProductQty();
 
+            WindowLayout.SizeRows(dgvProduct);
             dgvProduct.DataSource = onSaleProductController.GetProduct();
             DgvIndicator();
             dgvProduct.ColumnHeadersDefaultCellStyle.Font
@@ -355,6 +356,15 @@ namespace LMCIS.On_Sale_Product_Manag
         //Color the data grid view.
         private void DgvIndicator()
         {
+            // Rebinding the search results recreates the generated columns.
+            dgvProduct.Columns["itemID"].HeaderText = "Item ID";
+            dgvProduct.Columns["type"].HeaderText = "Part type";
+            dgvProduct.Columns["type"].FillWeight = 165;
+            dgvProduct.Columns["onSaleQty"].HeaderText = "On sale";
+            dgvProduct.Columns["LM_onSaleQty"].HeaderText = "LM on sale";
+            dgvProduct.Columns["price"].HeaderText = "Price";
+            dgvProduct.Columns["status"].HeaderText = "Status";
+            dgvProduct.Columns["onShelvesDate"].HeaderText = "On shelves";
             dgvProduct.ClearSelection();
             //If status is enable color it to green otherwise red.
             for (int r = 0; r < dgvProduct.RowCount; r++)

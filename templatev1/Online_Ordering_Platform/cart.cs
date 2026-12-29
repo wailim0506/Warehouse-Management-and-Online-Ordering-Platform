@@ -45,6 +45,7 @@ namespace LMCIS.Online_Ordering_Platform
 
         private void cart_Load(object sender, EventArgs e)
         {
+            WindowLayout.FitToWorkArea(this);
             timer1.Enabled = true;
             load_part(controller.getCartItem(UID));
             load_customer_address(controller.GetCustomerAddress(UID));
@@ -157,6 +158,19 @@ namespace LMCIS.Online_Ordering_Platform
                     AutoSize = false, Size = new Size(64, 28), Cursor = Cursors.Hand
                 };
                 btnView.Click += btnView_Click;
+
+                // Generated rows are created after WinForms scales the designer headers.
+                var cells = new Control[] { checkBox, lblCategory, lblPartNum, lblPartName,
+                    lblQty, lblUnitPrice, lblRowTotalPrice };
+                var headings = new Control[] { chkAll, lblDBCat, label1, lblDBSpartPartName,
+                    lblDBQty, lblDBUnitPrice, lblDBTotal };
+                for (int column = 0; column < cells.Length; column++)
+                {
+                    var header = headings[column];
+                    cells[column].Left = header.Left - groupBox1.Left - pnlSP.Left;
+                    cells[column].Width = header.Width;
+                }
+                btnView.Left = lblRowTotalPrice.Right + 6;
 
                 pnlSP.Controls.Add(checkBox);
                 pnlSP.Controls.Add(lblCategory);
@@ -566,9 +580,7 @@ namespace LMCIS.Online_Ordering_Platform
             }
 
             Hide();
-            next.StartPosition = FormStartPosition.Manual;
-            next.Location = Location;
-            next.Size = Size;
+            WindowLayout.SetNavigationBounds(this, next);
             next.ShowDialog();
             Close();
         }
@@ -654,9 +666,7 @@ namespace LMCIS.Online_Ordering_Platform
             Form about = new About(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            about.StartPosition = FormStartPosition.Manual;
-            about.Location = Location;
-            about.Size = Size;
+            WindowLayout.SetNavigationBounds(this, about);
             about.ShowDialog();
             Close();
         }

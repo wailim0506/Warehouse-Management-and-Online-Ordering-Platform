@@ -1224,14 +1224,16 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1170, 941);
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(1170, 941);
+            this.ClientSize = this.AutoScrollMinSize;
             this.Controls.Add(this.palOrder);
             this.Controls.Add(this.palStore);
             this.Controls.Add(this.lblID);
             this.Controls.Add(this.chkAdvancedSearch);
             this.Controls.Add(this.grpAdvancedSearch);
             this.Controls.Add(this.picSearch);
-            this.Controls.Add(this.palOutOfStock);
+            // Stock card is used only for printing.
             this.Controls.Add(this.tbSearch);
             this.Controls.Add(this.palLoc);
             this.Controls.Add(this.palTime);

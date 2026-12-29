@@ -82,7 +82,7 @@ namespace LMCIS.Order_Management
             // grpOrder
             // 
             this.grpOrder.Controls.Add(this.pnlOrder);
-            this.grpOrder.Location = new System.Drawing.Point(211, 159);
+            this.grpOrder.Location = new System.Drawing.Point(211, 193);
             this.grpOrder.Name = "grpOrder";
             this.grpOrder.Size = new System.Drawing.Size(921, 680);
             this.grpOrder.TabIndex = 31;
@@ -99,7 +99,7 @@ namespace LMCIS.Order_Management
             // lblOrderID
             // 
             this.lblOrderID.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOrderID.Location = new System.Drawing.Point(227, 142);
+            this.lblOrderID.Location = new System.Drawing.Point(227, 176);
             this.lblOrderID.Name = "lblOrderID";
             this.lblOrderID.Size = new System.Drawing.Size(109, 18);
             this.lblOrderID.TabIndex = 28;
@@ -109,7 +109,7 @@ namespace LMCIS.Order_Management
             // lblOrderDate
             // 
             this.lblOrderDate.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblOrderDate.Location = new System.Drawing.Point(342, 142);
+            this.lblOrderDate.Location = new System.Drawing.Point(342, 176);
             this.lblOrderDate.Name = "lblOrderDate";
             this.lblOrderDate.Size = new System.Drawing.Size(112, 18);
             this.lblOrderDate.TabIndex = 29;
@@ -119,7 +119,7 @@ namespace LMCIS.Order_Management
             // lblStaff
             // 
             this.lblStaff.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStaff.Location = new System.Drawing.Point(460, 142);
+            this.lblStaff.Location = new System.Drawing.Point(460, 176);
             this.lblStaff.Name = "lblStaff";
             this.lblStaff.Size = new System.Drawing.Size(180, 20);
             this.lblStaff.TabIndex = 30;
@@ -129,7 +129,7 @@ namespace LMCIS.Order_Management
             // lblStaffContact
             // 
             this.lblStaffContact.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStaffContact.Location = new System.Drawing.Point(646, 142);
+            this.lblStaffContact.Location = new System.Drawing.Point(646, 176);
             this.lblStaffContact.Name = "lblStaffContact";
             this.lblStaffContact.Size = new System.Drawing.Size(219, 18);
             this.lblStaffContact.TabIndex = 32;
@@ -139,7 +139,7 @@ namespace LMCIS.Order_Management
             // lblStatus
             // 
             this.lblStatus.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblStatus.Location = new System.Drawing.Point(871, 142);
+            this.lblStatus.Location = new System.Drawing.Point(871, 176);
             this.lblStatus.Name = "lblStatus";
             this.lblStatus.Size = new System.Drawing.Size(115, 18);
             this.lblStatus.TabIndex = 33;
@@ -150,7 +150,7 @@ namespace LMCIS.Order_Management
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Times New Roman", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(966, 143);
+            this.label4.Location = new System.Drawing.Point(733, 141);
             this.label4.Margin = new System.Windows.Forms.Padding(3, 0, 0, 0);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(47, 17);
@@ -170,7 +170,7 @@ namespace LMCIS.Order_Management
             "Processing",
             "Pending",
             "Cancelled"});
-            this.cmbSortOrder.Location = new System.Drawing.Point(1023, 137);
+            this.cmbSortOrder.Location = new System.Drawing.Point(790, 137);
             this.cmbSortOrder.Name = "cmbSortOrder";
             this.cmbSortOrder.Size = new System.Drawing.Size(109, 25);
             this.cmbSortOrder.TabIndex = 85;
@@ -180,7 +180,7 @@ namespace LMCIS.Order_Management
             // 
             this.lblNumberOfOrderShown.AutoSize = true;
             this.lblNumberOfOrderShown.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNumberOfOrderShown.Location = new System.Drawing.Point(342, 843);
+            this.lblNumberOfOrderShown.Location = new System.Drawing.Point(342, 877);
             this.lblNumberOfOrderShown.Name = "lblNumberOfOrderShown";
             this.lblNumberOfOrderShown.Size = new System.Drawing.Size(0, 20);
             this.lblNumberOfOrderShown.TabIndex = 101;
@@ -189,7 +189,7 @@ namespace LMCIS.Order_Management
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(207, 842);
+            this.label1.Location = new System.Drawing.Point(207, 876);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(144, 20);
             this.label1.TabIndex = 100;
@@ -503,7 +503,9 @@ namespace LMCIS.Order_Management
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1170, 941);
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(1170, 975);
+            this.ClientSize = this.AutoScrollMinSize;
             this.Controls.Add(this.palLoc);
             this.Controls.Add(this.palDate);
             this.Controls.Add(this.pnlNav);

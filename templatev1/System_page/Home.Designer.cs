@@ -438,7 +438,9 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
-            this.ClientSize = new System.Drawing.Size(1170, 941);
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(1170, 941);
+            this.ClientSize = this.AutoScrollMinSize;
             this.Controls.Add(this.btnReport);
             this.Controls.Add(this.tbMessage);
             this.Controls.Add(this.btnViewFullRec);

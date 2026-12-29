@@ -43,6 +43,7 @@ namespace LMCIS.Order_Management
 
         private void staffOrderList_Load(object sender, EventArgs e)
         {
+            WindowLayout.FitToWorkArea(this);
             timer1.Enabled = true;
             palSelect1.Visible =
                 palSelect2.Visible = palSelect3.Visible = palSelect4.Visible = palSelect5.Visible = false;
@@ -86,7 +87,6 @@ namespace LMCIS.Order_Management
                     break;
             }
 
-            int yPosition = 9;
             lblNumberOfOrderShown.Text = $"{dt.Rows.Count}";
             for (int i = 0; i < dt.Rows.Count; i++)
             {
@@ -104,45 +104,35 @@ namespace LMCIS.Order_Management
                 {
                     Name = $"lblOrderID{i}",
                     Text = $"{dt.Rows[i][0]}",
-                    Location = new Point(10, yPosition),
                     Font = new Font("Times New Roman", 12),
-                    Size = new Size(128, 20),
                     TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblOrderDate = new Label
                 {
                     Name = $"lblOrderDate{i}",
                     Text = $"{orderDate}",
-                    Location = new Point(164, yPosition),
                     Font = new Font("Times New Roman", 12),
-                    Size = new Size(153, 20),
                     TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblCustomerId = new Label
                 {
                     Name = $"lblCustomerId{i}",
                     Text = $"{dt.Rows[i][2]}",
-                    Location = new Point(347, yPosition),
                     Font = new Font("Times New Roman", 12),
-                    Size = new Size(141, 20),
                     TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblDeliveryDate = new Label
                 {
                     Name = $"lblDeliveryDate{i}",
                     Text = $"{deliveryDate}",
-                    Location = new Point(516, yPosition),
                     Font = new Font("Times New Roman", 12),
-                    Size = new Size(152, 20),
                     TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblStatus = new Label
                 {
                     Name = $"lblStatus{i}",
                     Text = $"{dt.Rows[i][4]}",
-                    Location = new Point(697, yPosition),
                     Font = new Font("Times New Roman", 12),
-                    Size = new Size(115, 20),
                     TextAlign = ContentAlignment.MiddleCenter
                 };
 
@@ -150,13 +140,15 @@ namespace LMCIS.Order_Management
                 {
                     Name = $"btnView{i}",
                     Text = "View Order",
-                    Location = new Point(835, yPosition - 5),
                     Font = new Font("Times New Roman", 12),
                     TextAlign = ContentAlignment.MiddleCenter,
-                    AutoSize = true,
                     Cursor = Cursors.Hand
                 };
                 btnView.Click += btnView_Click;
+
+                OrderRowLayout.Position(pnlOrder, i,
+                    new Control[] { this.lblOrderID, this.lblOrderDate, lblStaff, lblStaffContact, this.lblStatus },
+                    new Control[] { lblOrderID, lblOrderDate, lblCustomerId, lblDeliveryDate, lblStatus }, btnView);
 
                 pnlOrder.Controls.Add(lblOrderID);
                 pnlOrder.Controls.Add(lblOrderDate);
@@ -165,7 +157,6 @@ namespace LMCIS.Order_Management
                 pnlOrder.Controls.Add(lblStatus);
                 pnlOrder.Controls.Add(btnView);
 
-                yPosition += 50;
             }
         }
 
@@ -321,9 +312,7 @@ namespace LMCIS.Order_Management
             }
 
             Hide();
-            next.StartPosition = FormStartPosition.Manual;
-            next.Location = Location;
-            next.Size = Size;
+            WindowLayout.SetNavigationBounds(this, next);
             next.ShowDialog();
             Close();
         }
@@ -399,9 +388,7 @@ namespace LMCIS.Order_Management
             Form about = new About(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            about.StartPosition = FormStartPosition.Manual;
-            about.Location = Location;
-            about.Size = Size;
+            WindowLayout.SetNavigationBounds(this, about);
             about.ShowDialog();
             Close();
         }

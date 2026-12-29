@@ -562,7 +562,9 @@ namespace LMCIS.Order_Management
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1170, 941);
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(1170, 941);
+            this.ClientSize = this.AutoScrollMinSize;
             this.Controls.Add(this.palLoc);
             this.Controls.Add(this.palDate);
             this.Controls.Add(this.pnlNav);

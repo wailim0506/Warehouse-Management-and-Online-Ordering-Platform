@@ -33,6 +33,8 @@ namespace LMCIS.Stock_Manag
         public StockMgmt(AccountController accountController, UIController UIController)
         {
             InitializeComponent();
+            // The stock card is used only for printing.
+            Disposed += delegate { palOutOfStock.Dispose(); };
             this.accountController = accountController;
             this.UIController = UIController;
             stockController = new stockController(accountController);
@@ -41,6 +43,7 @@ namespace LMCIS.Stock_Manag
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            WindowLayout.FitToWorkArea(this);
             Initialization();
         }
 
@@ -60,6 +63,8 @@ namespace LMCIS.Stock_Manag
             cmbSupplier.Items.AddRange(stockController.GetAllSupplier().ToArray());
 
             //Datagridview properties
+            WindowLayout.SizeRows(dgvStock);
+            WindowLayout.SizeRows(dgvReorder);
             dgvReorder.DataSource = stockController.GetReorder();
             dgvStock.DataSource = stockController.GetPart();
             dgvReorder.ColumnHeadersDefaultCellStyle.Font = dgvStock.ColumnHeadersDefaultCellStyle.Font
@@ -171,9 +176,7 @@ namespace LMCIS.Stock_Manag
             }
 
             Hide();
-            next.StartPosition = FormStartPosition.Manual;
-            next.Location = Location;
-            next.Size = Size;
+            WindowLayout.SetNavigationBounds(this, next);
             next.ShowDialog();
             Close();
         }
@@ -207,9 +210,7 @@ namespace LMCIS.Stock_Manag
             Form home = new Home(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            home.StartPosition = FormStartPosition.Manual;
-            home.Location = Location;
-            home.Size = Size;
+            WindowLayout.SetNavigationBounds(this, home);
             home.ShowDialog();
             Close();
         }
@@ -223,9 +224,7 @@ namespace LMCIS.Stock_Manag
             Form proFile = new proFileMain(accountController, UIController, proFileController);
             Hide();
             //Swap the current form to another.
-            proFile.StartPosition = FormStartPosition.Manual;
-            proFile.Location = Location;
-            proFile.Size = Size;
+            WindowLayout.SetNavigationBounds(this, proFile);
             proFile.ShowDialog();
             Close();
         }
@@ -235,9 +234,7 @@ namespace LMCIS.Stock_Manag
             Form login = new Login();
             Hide();
             //Swap the current form to another.
-            login.StartPosition = FormStartPosition.Manual;
-            login.Location = Location;
-            login.Size = Size;
+            WindowLayout.SetNavigationBounds(this, login);
             login.ShowDialog();
             Close();
         }
@@ -247,9 +244,7 @@ namespace LMCIS.Stock_Manag
             Form about = new About(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            about.StartPosition = FormStartPosition.Manual;
-            about.Location = Location;
-            about.Size = Size;
+            WindowLayout.SetNavigationBounds(this, about);
             about.ShowDialog();
             Close();
         }
@@ -323,9 +318,7 @@ namespace LMCIS.Stock_Manag
                 Log.LogMessage(LogLevel.Information, "[View] Spare Part Management", $"User: {UID} is going to the modify spare part page.");
                 Hide();
                 //Swap the current form to another.
-                StockModify.StartPosition = FormStartPosition.Manual;
-                StockModify.Location = Location;
-                StockModify.Size = Size;
+                WindowLayout.SetNavigationBounds(this, StockModify);
                 StockModify.ShowDialog();
                 Close();
             }
@@ -340,9 +333,7 @@ namespace LMCIS.Stock_Manag
             Form StockAdd = new StockAdd(accountController, UIController, stockController);
             Hide();
             //Swap the current form to another.
-            StockAdd.StartPosition = FormStartPosition.Manual;
-            StockAdd.Location = Location;
-            StockAdd.Size = Size;
+            WindowLayout.SetNavigationBounds(this, StockAdd);
             StockAdd.ShowDialog();
             Close();
         }
@@ -632,9 +623,7 @@ namespace LMCIS.Stock_Manag
             Form viewSupplier = new viewSupplier(accountController, UIController, stockController);
             Hide();
             //Swap the current form to another.
-            viewSupplier.StartPosition = FormStartPosition.Manual;
-            viewSupplier.Location = Location;
-            viewSupplier.Size = Size;
+            WindowLayout.SetNavigationBounds(this, viewSupplier);
             viewSupplier.ShowDialog();
             Close();
         }

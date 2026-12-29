@@ -329,6 +329,8 @@
     <Compile Include="Order_Management\customerEditOrder.Designer.cs">
       <DependentUpon>customerEditOrder.cs</DependentUpon>
     </Compile>
+    <Compile Include="WindowLayout.cs" />
+    <Compile Include="Order_Management\OrderRowLayout.cs" />
     <Compile Include="Order_Management\customerOrderList.cs">
       <SubType>Form</SubType>
     </Compile>

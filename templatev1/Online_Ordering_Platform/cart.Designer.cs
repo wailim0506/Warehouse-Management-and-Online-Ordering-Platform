@@ -437,13 +437,13 @@ namespace LMCIS.Online_Ordering_Platform
             // 
             this.btnRemoveItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             this.btnRemoveItem.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRemoveItem.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRemoveItem.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRemoveItem.Location = new System.Drawing.Point(237, 560);
             this.btnRemoveItem.Name = "btnRemoveItem";
-            this.btnRemoveItem.Size = new System.Drawing.Size(146, 50);
+            this.btnRemoveItem.Size = new System.Drawing.Size(160, 50);
             this.btnRemoveItem.TabIndex = 82;
             this.btnRemoveItem.TabStop = false;
-            this.btnRemoveItem.Text = "Remove Item(s)";
+            this.btnRemoveItem.Text = "Remove selected";
             this.btnRemoveItem.UseVisualStyleBackColor = false;
             this.btnRemoveItem.Click += new System.EventHandler(this.btnRemoveItem_Click);
             // 
@@ -586,11 +586,11 @@ namespace LMCIS.Online_Ordering_Platform
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Times New Roman", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(947, 84);
+            this.label6.Location = new System.Drawing.Point(880, 104);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(220, 21);
             this.label6.TabIndex = 105;
-            this.label6.Text = "*All items in cart is reserved";
+            this.label6.Text = "Cart items are reserved";
             // 
             // label2
             // 
@@ -698,7 +698,9 @@ namespace LMCIS.Online_Ordering_Platform
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1170, 941);
+            this.AutoScroll = true;
+            this.AutoScrollMinSize = new System.Drawing.Size(1170, 941);
+            this.ClientSize = this.AutoScrollMinSize;
             this.Controls.Add(this.label6);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.lblEditQty);

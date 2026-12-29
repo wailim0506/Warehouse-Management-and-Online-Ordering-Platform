@@ -35,6 +35,7 @@ namespace LMCIS.System_page
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            WindowLayout.FitToWorkArea(this);
             Initialization();
             if (accountController.GetAccountType() == "Customer")
             {
@@ -156,9 +157,7 @@ namespace LMCIS.System_page
 
             Log.LogMessage(LogLevel.Information, "[View] Home", $"User: {UID} is going to the {Function} page.");
             Hide();
-            next.StartPosition = FormStartPosition.Manual;
-            next.Location = Location;
-            next.Size = Size;
+            WindowLayout.SetNavigationBounds(this, next);
             next.ShowDialog();
             Close();
         }
@@ -170,9 +169,7 @@ namespace LMCIS.System_page
             Form login = new Login();
             Hide();
             //Swap the current form to another.
-            login.StartPosition = FormStartPosition.Manual;
-            login.Location = Location;
-            login.Size = Size;
+            WindowLayout.SetNavigationBounds(this, login);
             login.ShowDialog();
             Close();
         }
@@ -183,9 +180,7 @@ namespace LMCIS.System_page
             Form about = new About(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            about.StartPosition = FormStartPosition.Manual;
-            about.Location = Location;
-            about.Size = Size;
+            WindowLayout.SetNavigationBounds(this, about);
             about.ShowDialog();
             Close();
         }
@@ -232,9 +227,7 @@ namespace LMCIS.System_page
             Form proFile = new proFileMain(accountController, UIController, proFileController);
             Hide();
             //Swap the current form to another.
-            proFile.StartPosition = FormStartPosition.Manual;
-            proFile.Location = Location;
-            proFile.Size = Size;
+            WindowLayout.SetNavigationBounds(this, proFile);
             proFile.ShowDialog();
             Close();
         }
@@ -248,9 +241,7 @@ namespace LMCIS.System_page
             Form proFile = new proFileMain(accountController, UIController, proFileController);
             Hide();
             //Swap the current form to another.
-            proFile.StartPosition = FormStartPosition.Manual;
-            proFile.Location = Location;
-            proFile.Size = Size;
+            WindowLayout.SetNavigationBounds(this, proFile);
             proFile.ShowDialog();
             Close();
         }
@@ -261,9 +252,7 @@ namespace LMCIS.System_page
             Form LogHis = new LogHis(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            LogHis.StartPosition = FormStartPosition.Manual;
-            LogHis.Location = Location;
-            LogHis.Size = Size;
+            WindowLayout.SetNavigationBounds(this, LogHis);
             LogHis.ShowDialog();
             Close();
         }
@@ -274,9 +263,7 @@ namespace LMCIS.System_page
             Form home = new Home(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            home.StartPosition = FormStartPosition.Manual;
-            home.Location = Location;
-            home.Size = Size;
+            WindowLayout.SetNavigationBounds(this, home);
             home.ShowDialog();
             Close();
         }
@@ -292,9 +279,7 @@ namespace LMCIS.System_page
             Form report = new staffViewReport(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            report.StartPosition = FormStartPosition.Manual;
-            report.Location = Location;
-            report.Size = Size;
+            WindowLayout.SetNavigationBounds(this, report);
             report.ShowDialog();
             Close();
         }

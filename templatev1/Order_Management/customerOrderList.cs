@@ -47,6 +47,7 @@ namespace LMCIS.Order_Management
 
         private void customerOrderList_Load(object sender, EventArgs e)
         {
+            WindowLayout.FitToWorkArea(this);
             palSelect1.Visible =
                 palSelect2.Visible = palSelect3.Visible = palSelect4.Visible = palSelect5.Visible = false;
             hideButton();
@@ -64,7 +65,6 @@ namespace LMCIS.Order_Management
             dtOrder = controller.GetOrder(UID, sortBy, tbKW.Text);
 
             //create label
-            int yPosition = 6;
             lblNumberOfOrderShown.Text = $"{dtOrder.Rows.Count}";
             for (int i = 1; i <= numOfOrder; i++)
             {
@@ -78,40 +78,40 @@ namespace LMCIS.Order_Management
                 Label lblID = new Label
                 {
                     Name = $"lblID{i}", Text = $"{dtOrder.Rows[i - 1][0]}",
-                    Location = new Point(10, yPosition), Font = new Font("Times New Roman", 12),
-                    Size = new Size(109, 20), TextAlign = ContentAlignment.MiddleCenter
+                    Font = new Font("Times New Roman", 12), TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblDate = new Label
                 {
-                    Name = $"lblDate{i}", Text = $"{orderDate}", Location = new Point(125, yPosition),
-                    Font = new Font("Times New Roman", 12), Size = new Size(112, 20),
+                    Name = $"lblDate{i}", Text = $"{orderDate}",
+                    Font = new Font("Times New Roman", 12),
                     TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblStaff = new Label
                 {
                     Name = $"lblStaff{i}", Text = controller.GetStaffName(staffAccountID),
-                    Location = new Point(243, yPosition), Font = new Font("Times New Roman", 12),
-                    Size = new Size(180, 20), TextAlign = ContentAlignment.MiddleCenter
+                    Font = new Font("Times New Roman", 12), TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblContact = new Label
                 {
                     Name = $"lblContact{i}", Text = controller.GetStaffContact(staffAccountID),
-                    Location = new Point(429, yPosition), Font = new Font("Times New Roman", 12),
-                    Size = new Size(219, 20), TextAlign = ContentAlignment.MiddleCenter
+                    Font = new Font("Times New Roman", 12), TextAlign = ContentAlignment.MiddleCenter
                 };
                 Label lblStatus = new Label
                 {
                     Name = $"lblStatus{i}", Text = $"{dtOrder.Rows[i - 1][6]}",
-                    Location = new Point(654, yPosition), Font = new Font("Times New Roman", 12),
-                    Size = new Size(115, 20), TextAlign = ContentAlignment.MiddleCenter
+                    Font = new Font("Times New Roman", 12), TextAlign = ContentAlignment.MiddleCenter
                 };
                 Button btnView = new Button
                 {
-                    Name = $"btnView{i}", Text = "View Order", Location = new Point(810, yPosition - 3),
+                    Name = $"btnView{i}", Text = "View Order",
                     Font = new Font("Times New Roman", 12), TextAlign = ContentAlignment.MiddleCenter,
-                    AutoSize = true, Cursor = Cursors.Hand
+                    Cursor = Cursors.Hand
                 };
                 btnView.Click += btnView_Click;
+
+                OrderRowLayout.Position(pnlOrder, i - 1,
+                    new Control[] { lblOrderID, lblOrderDate, this.lblStaff, lblStaffContact, this.lblStatus },
+                    new Control[] { lblID, lblDate, lblStaff, lblContact, lblStatus }, btnView);
 
                 pnlOrder.Controls.Add(lblID);
                 pnlOrder.Controls.Add(lblDate);
@@ -119,7 +119,6 @@ namespace LMCIS.Order_Management
                 pnlOrder.Controls.Add(lblContact);
                 pnlOrder.Controls.Add(lblStatus);
                 pnlOrder.Controls.Add(btnView);
-                yPosition += 50;
             }
         }
 
@@ -273,9 +272,7 @@ namespace LMCIS.Order_Management
 
             Log.LogMessage(LogLevel.Information, "[View] Order Management", $"User: {UID} is going to the {Function} page.");
             Hide();
-            next.StartPosition = FormStartPosition.Manual;
-            next.Location = Location;
-            next.Size = Size;
+            WindowLayout.SetNavigationBounds(this, next);
             next.ShowDialog();
             Close();
         }
@@ -343,9 +340,7 @@ namespace LMCIS.Order_Management
             Form about = new About(accountController, UIController);
             Hide();
             //Swap the current form to another.
-            about.StartPosition = FormStartPosition.Manual;
-            about.Location = Location;
-            about.Size = Size;
+            WindowLayout.SetNavigationBounds(this, about);
             about.ShowDialog();
             Close();
         }
